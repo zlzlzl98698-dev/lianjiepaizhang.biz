@@ -8,10 +8,11 @@
 
 故障诊断百科 · 代理客户端技术中心 · 服务商实测与冲突审计实验室
 
-[![Astro](https://img.shields.io/badge/Astro-5.17.1-BC52EE?logo=astro&logoColor=white)](https://astro.build/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Pagefind](https://img.shields.io/badge/Search-Pagefind_Static-173B57)](https://pagefind.app/)
+[![Astro](https://img.shields.io/badge/Astro-7.4.13-BC52EE?logo=astro&logoColor=white)](https://astro.build/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-22.23.4%2B_%2F_24-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Pagefind](https://img.shields.io/badge/Search-Pagefind_1.6-173B57)](https://pagefind.app/)
 [![Static Build](https://img.shields.io/badge/Pages-242_HTML-16A34A)](#全站规模与自动化质检)
 
 [在线主域 `lianjiepaizhang.biz`](https://lianjiepaizhang.biz/) · [项目构建与脚本说明](#快速开始与常用命令) · [目录架构](#项目目录结构)
@@ -91,7 +92,7 @@ lianjiepaizhang.biz/
 
 ### 环境要求
 
-- **Node.js** `18.17.1+` / `20+`（推荐 LTS）
+- **Node.js** `22.23.4+` / `24 LTS`（已在 `.node-version` 锁定 `24`）
 - **npm**（随附 `package-lock.json` 锁定依赖）
 
 ### 本地开发与构建
