@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import dataSources from '../../data/data-sources.json';
+
+const title = '编辑准则与冲突数据透明记录｜链接排障';
+const description = '公开链接排障编辑团队对冲突资料、重复跨品牌测速记录、实体合并与品牌排序的审校原则。';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="max-w-4xl mx-auto px-4 pb-16">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '编辑准则与冲突记录' }]} />
+    <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 article-prose">
+      <h1 class="text-2xl sm:text-3xl font-bold text-[#173B57] mb-4">编辑准则与数据冲突透明日志</h1>
+      <ul>
+        <li><strong>排障技术独立性：</strong>不得将设备、客户端或本地网络故障一律归因于服务商，也不得通过制造虚假报错引导用户注册。</li>
+        <li><strong>商业展示顺序说明：</strong>首页及品牌库前排顺序属于商业编辑展示顺序（以光速云为主推），绝不冒充“独立测速排行榜”。</li>
+        <li><strong>实体去重与冲突保留：</strong>已将 Firefly 与 Firefly 萤火虫合并为单一实体；对相同跨品牌测速文本（光速云与小明Cloud 2026-10-19 表）、优惠码冲突及链接格式异常予以公开披露。</li>
+      </ul>
+      <h2>已登记的 14 项资料冲突审计记录</h2>
+      <table>
+        <thead><tr><th>品牌</th><th>冲突字段</th><th>核查详情</th></tr></thead>
+        <tbody>
+          {dataSources.conflicts.map((c) => (
+            <tr>
+              <td><a href={`/brands/${c.brandSlug}/`}>{c.brandSlug}</a></td>
+              <td>{c.field}</td>
+              <td>{c.details}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </article>
+  </div>
+</BaseLayout>

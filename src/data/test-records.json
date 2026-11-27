@@ -1,0 +1,112 @@
+{
+  "batches": [
+    {
+      "batchId": "2026-08-11-snapshot",
+      "title": "16 个机场节点测速实测资料包（2026-08-11 批次）",
+      "testedDate": "2026-08-11",
+      "timezone": "Asia/Shanghai (CST / UTC+8)",
+      "sourceArchive": "16个机场测速图_2026-08-11_实测版.zip",
+      "sha256": "22BBBCDF4AE9F2D82DADAD9EFCBB55DBFEE6681720B0032EB31BB92C66F0D9D4",
+      "limitations": [
+        "单日单点时间快照，不同品牌并非在同一时刻测试",
+        "不可直接当作跨品牌独立控制变量排行榜",
+        "不证明 AI 或流媒体平台解锁能力",
+        "不能独立证明长期稳定性、跑路风险或线路物理属性",
+        "图内包含 0B、KB 级速度与异常高延迟节点，均原样保留"
+      ],
+      "records": [
+        { "slug": "guangsu", "brand": "光速云", "file": "/test-reports/2026-08-11/guangsu.png", "testedAt": "2026-08-11T14:32:56+08:00", "protocolDisplayed": "Shadowsocks", "toolFamily": "MAI-TEST-BOT 2.0.0-dev", "dateConfidence": "visible-in-image" },
+        { "slug": "feimao", "brand": "飞猫云", "file": "/test-reports/2026-08-11/feimao.png", "testedAt": "2026-08-11T08:52:30+08:00", "protocolDisplayed": "Shadowsocks", "toolFamily": "MAI-TEST-BOT 2.0.0-dev", "dateConfidence": "visible-in-image" },
+        { "slug": "weifeng", "brand": "微风网络", "file": "/test-reports/2026-08-11/weifeng.png", "testedAt": "2026-08-11", "protocolDisplayed": "待核对", "toolFamily": "资料包附图", "dateConfidence": "package-included" },
+        { "slug": "xingdaomeng", "brand": "星岛梦", "file": "/test-reports/2026-08-11/xingdaomeng.png", "testedAt": "2026-08-11T01:48:13+08:00", "protocolDisplayed": "Shadowsocks", "toolFamily": "MAI-TEST-BOT 2.0.0-dev", "dateConfidence": "visible-in-image" },
+        { "slug": "weitu", "brand": "唯兔云", "file": "/test-reports/2026-08-11/weitu.png", "testedAt": "2026-08-11T13:55:08+08:00", "protocolDisplayed": "Shadowsocks", "toolFamily": "MAI-TEST-BOT 2.0.0-dev", "dateConfidence": "visible-in-image" },
+        { "slug": "ermao", "brand": "二猫云", "file": "/test-reports/2026-08-11/ermao.png", "testedAt": "2026-08-11T10:45:27+08:00", "protocolDisplayed": "Shadowsocks", "toolFamily": "MAI-TEST-BOT 2.0.0-dev", "dateConfidence": "visible-in-image" },
+        { "slug": "yuzhou", "brand": "宇宙云", "file": "/test-reports/2026-08-11/yuzhou.png", "testedAt": "2026-08-11T21:04:24+08:00", "protocolDisplayed": "VLESS", "toolFamily": "主端 4.3.3 (696) / 喵速 4.7.0 (A11-32)", "dateConfidence": "visible-in-image" },
+        { "slug": "u1s1", "brand": "U1S1", "file": "/test-reports/2026-08-11/u1s1.png", "testedAt": "2026-08-11T22:33:29+08:00", "protocolDisplayed": "Shadowsocks", "toolFamily": "MAI-TEST-BOT 2.0.0-dev", "dateConfidence": "visible-in-image" },
+        { "slug": "lingmao", "brand": "灵猫网络", "file": "/test-reports/2026-08-11/lingmao.png", "testedAt": "2026-08-11T18:45:40+08:00", "protocolDisplayed": "Shadowsocks", "toolFamily": "MAI-TEST-BOT 2.0.0-dev", "dateConfidence": "visible-in-image" },
+        { "slug": "jilian", "brand": "极连云", "file": "/test-reports/2026-08-11/jilian.png", "testedAt": "2026-08-11T22:46:50+08:00", "protocolDisplayed": "Shadowsocks", "toolFamily": "MAI-TEST-BOT 2.0.0-dev", "dateConfidence": "visible-in-image" },
+        { "slug": "guangnian", "brand": "光年梯", "file": "/test-reports/2026-08-11/guangnian.png", "testedAt": "2026-08-11T14:38:04+08:00", "protocolDisplayed": "Shadowsocks", "toolFamily": "MAI-TEST-BOT 2.0.0-dev", "dateConfidence": "visible-in-image" },
+        { "slug": "yifan", "brand": "一翻云", "file": "/test-reports/2026-08-11/yifan.png", "testedAt": "2026-08-11T00:21:30+08:00", "protocolDisplayed": "Shadowsocks", "toolFamily": "MAI-TEST-BOT 2.0.0-dev", "dateConfidence": "visible-in-image" },
+        { "slug": "sogo", "brand": "SOGO云", "file": "/test-reports/2026-08-11/sogo.png", "testedAt": "2026-08-11T18:57:59+08:00", "protocolDisplayed": "Shadowsocks", "toolFamily": "MAI-TEST-BOT 2.0.0-dev", "dateConfidence": "visible-in-image" },
+        { "slug": "kexin", "brand": "可信云", "file": "/test-reports/2026-08-11/kexin.png", "testedAt": "2026-08-11T15:32:35+08:00", "protocolDisplayed": "Shadowsocks", "toolFamily": "MAI-TEST-BOT 2.0.0-dev", "dateConfidence": "date-inferred-from-batch-time-visible-in-image" },
+        { "slug": "sujie", "brand": "速界", "file": "/test-reports/2026-08-11/sujie.png", "testedAt": "2026-08-11T15:39:36+08:00", "protocolDisplayed": "Shadowsocks", "toolFamily": "MAI-TEST-BOT 2.0.0-dev", "dateConfidence": "visible-in-image" },
+        { "slug": "quanqiu", "brand": "全球云", "file": "/test-reports/2026-08-11/quanqiu.png", "testedAt": "2026-08-11T15:50:43+08:00", "protocolDisplayed": "Shadowsocks", "toolFamily": "MAI-TEST-BOT 2.0.0-dev", "dateConfidence": "visible-in-image" },
+        { "slug": "wuyou", "brand": "无忧链接", "file": "/test-reports/2026-08-11/wuyou-1.jpg", "testedAt": "2026-08-11", "protocolDisplayed": "资料附图", "toolFamily": "资料包附图", "dateConfidence": "package-included" }
+      ]
+    },
+    {
+      "batchId": "2026-08-19-guangsu-miaoko",
+      "title": "光速云 MiaoKo 三网测速与 70 节点解锁图（2026-08-19）",
+      "testedDate": "2026-08-19",
+      "timezone": "Asia/Shanghai",
+      "records": [
+        {
+          "slug": "guangsu",
+          "file": "/test-reports/guangsu/miaoko-speed-vless-9g-2026-08-19.jpg",
+          "tool": "主端 4.3.3 (696) / 喵速 4.7.0 [A14-1] 珠海联通 9Gbps 单线程",
+          "protocol": "VLESS",
+          "nodeCountTested": "60/70",
+          "highlights": [
+            { "region": "香港专线/常规", "tlsRtt": "108–217ms", "httpsLatency": "433–670ms", "avgSpeed": "375–424 MB/s", "maxSpeed": "419–500.78 MB/s", "udp": "FullCone" },
+            { "region": "新加坡", "tlsRtt": "143–337ms", "httpsLatency": "563–1430ms", "avgSpeed": "219.96–315.87 MB/s", "maxSpeed": "301–345.28 MB/s", "udp": "FullCone" },
+            { "region": "美国（01–10，含美国02异常）", "tlsRtt": "276–290ms", "httpsLatency": "1142–1180ms", "avgSpeed": "313.77–358.19 MB/s（美国02为1.60KB）", "maxSpeed": "401–468.16 MB/s（美国02为16.00KB）", "udp": "FullCone" },
+            { "region": "日本", "tlsRtt": "172–522ms", "httpsLatency": "730–1079ms", "avgSpeed": "98.89–104.16 MB/s", "maxSpeed": "104.18–124.19 MB/s", "udp": "FullCone / Unknown" },
+            { "region": "台湾", "tlsRtt": "140–207ms", "httpsLatency": "643–2258ms", "avgSpeed": "71.22–126.35 MB/s", "maxSpeed": "110.86–178.53 MB/s", "udp": "FullCone / RestrictedCone / Unknown" }
+          ]
+        },
+        {
+          "slug": "guangsu",
+          "file": "/test-reports/guangsu/miaoko-unlock-vless-2026-08-19.jpg",
+          "tool": "主端 4.3.3 (696) / 喵速 4.7.0 [A14-1] 珠海联通 9Gbps 单线程",
+          "protocol": "VLESS (60) + AnyTLS (10)",
+          "nodeCountTested": "70/70",
+          "highlights": [
+            { "region": "日本 01–10", "youtube": "解锁(JP)", "netflix": "解锁(JP)", "disneyPlus": "解锁(JP)", "openai": "解锁(JP)（03/04部分N/A）", "tiktok": "部分解锁(JP)/部分失败" },
+            { "region": "新加坡 01–10", "youtube": "送中(CN)", "netflix": "解锁(SG)", "disneyPlus": "解锁(US)", "openai": "解锁(SG)（07为N/A）", "tiktok": "部分解锁(SG)/部分失败" },
+            { "region": "美国 01–10", "youtube": "解锁(US)", "netflix": "解锁(US)", "disneyPlus": "解锁(US)", "openai": "解锁(US)", "tiktok": "解锁(US)" },
+            { "region": "台湾 01–10", "youtube": "送中(CN)（07为N/A）", "netflix": "解锁(GB)", "disneyPlus": "解锁(GB)", "openai": "解锁(TW)", "tiktok": "多数失败/少数解锁(GB)" },
+            { "region": "香港 01–20", "youtube": "解锁(HK)（19为N/A）", "netflix": "解锁(HK)", "disneyPlus": "解锁(HK)（18/19 N/A）", "openai": "多节点解锁(US/JP)，04/06/18/19/20 N/A", "tiktok": "部分解锁(ALISG)/部分失败" }
+          ]
+        },
+        {
+          "slug": "guangsu",
+          "file": "/test-reports/guangsu/miaoko-speed-ct-2026-08-19.jpg",
+          "tool": "主端 4.3.3 (697) / 喵速 SC-2.3.1 (A-长沙电信@2Gbps, 线程=6)",
+          "protocol": "Shadowsocks",
+          "nodeCountTested": "62/62",
+          "highlights": [
+            { "region": "日本/新加坡/香港专线", "tlsRtt": "20–86ms", "avgSpeed": "33–49.38 MB/s", "gemini": "新加坡01–10/土耳其/马来解锁，港/日/美/台多数失败", "openai": "香港专线多显示仅APP(HK)，日/新/美/台解锁" }
+          ]
+        },
+        {
+          "slug": "guangsu",
+          "file": "/test-reports/guangsu/miaoko-speed-cm-2026-08-19.jpg",
+          "tool": "主端 4.3.3 (697) / 喵速 SC-2.3.1 (A-广西移动@2Gbps, 线程=6)",
+          "protocol": "Shadowsocks",
+          "nodeCountTested": "62/62",
+          "highlights": [
+            { "region": "新加坡/日本/台湾/香港专线", "tlsRtt": "22–80ms", "avgSpeed": "33–53.12 MB/s（德国01仅43.08KB）", "gemini": "新加坡/土耳其/马来解锁，其余失败" }
+          ]
+        },
+        {
+          "slug": "guangsu",
+          "file": "/test-reports/guangsu/miaoko-speed-cu-2026-08-19.jpg",
+          "tool": "主端 4.3.3 (697) / 喵速 SC-2.3.1 (河北联通@2Gbps, 线程=6)",
+          "protocol": "Shadowsocks",
+          "nodeCountTested": "62/62",
+          "highlights": [
+            { "region": "新加坡/香港/日本/台湾", "tlsRtt": "53–192ms", "avgSpeed": "21–41.85 MB/s（HTTPS延迟相对偏高）", "gemini": "新加坡/土耳其/马来解锁，其余失败" }
+          ]
+        }
+      ]
+    }
+  ],
+  "duplicateDataAudit": [
+    {
+      "issueId": "DUP-20261019-GSY-XM",
+      "brandsAffected": ["guangsu", "xiaoming"],
+      "description": "推广机场品牌清单.txt 中 2026-10-19 标注的非晚高峰测速五地区延迟与下载数值（香港 22ms/529Mbps、台湾 41ms/114Mbps、新加坡 46ms/387Mbps、日本 57ms/135Mbps、美国 143ms/18Mbps）在光速云与小明Cloud中完全一致。",
+      "resolution": "已将两者该组 2026-10-19 文本测速标为存在重复数据冲突（conflict），光速云优先采信 2026-08-19 与 2026-08-11 原始截图证据；小明Cloud标注缺乏独立可核验实测图。"
+    }
+  ]
+}

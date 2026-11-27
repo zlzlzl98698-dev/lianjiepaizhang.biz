@@ -1,0 +1,226 @@
+---
+import DataStatusBadge from './DataStatusBadge.astro';
+
+interface Props {
+  brand: any;
+}
+
+const { brand } = Astro.props;
+const accent = brand.brandColor || '#2563EB';
+const hasEvidence = brand.evidenceImages && brand.evidenceImages.length > 0;
+const hasLatency = brand.latencyTests && (brand.latencyTests.hk || brand.latencyTests.jp || brand.latencyTests.sg);
+
+const statusLabel = (s: string) => {
+  switch (s) {
+    case 'measured_supported': return { text: 'Measured / 解锁', cls: 'text-emerald-400 bg-emerald-950/60 border-emerald-700/60', dot: 'bg-emerald-400' };
+    case 'supplied_supported': return { text: 'Supplied / 资料标注', cls: 'text-sky-300 bg-sky-950/60 border-sky-700/60', dot: 'bg-sky-400' };
+    case 'vendor_claimed': return { text: 'Vendor / 品牌宣称', cls: 'text-blue-300 bg-blue-950/60 border-blue-700/60', dot: 'bg-blue-400' };
+    case 'measured_partial':
+    case 'partial': return { text: 'Partial / 视节点而定', cls: 'text-amber-300 bg-amber-950/60 border-amber-700/60', dot: 'bg-amber-400' };
+    case 'measured_failed': return { text: 'Unavailable / 失败或受限', cls: 'text-rose-300 bg-rose-950/60 border-rose-700/60', dot: 'bg-rose-400' };
+    default: return { text: 'Not Tested / 待测试', cls: 'text-slate-400 bg-slate-800/70 border-slate-700', dot: 'bg-slate-400' };
+  }
+};
+
+const aiRows = [
+  { name: 'ChatGPT (OpenAI)', item: brand.aiAvailability?.chatgpt },
+  { name: 'Claude (Anthropic)', item: brand.aiAvailability?.claude },
+  { name: 'Gemini (Google)', item: brand.aiAvailability?.gemini },
+];
+
+const streamRows = [
+  { name: 'Netflix', item: brand.streamingAvailability?.netflix },
+  { name: 'Disney+', item: brand.streamingAvailability?.disneyPlus },
+  { name: 'YouTube', item: brand.streamingAvailability?.youtube },
+  { name: 'TikTok', item: brand.streamingAvailability?.tiktok },
+  { name: 'Spotify', item: brand.streamingAvailability?.spotify },
+];
+---
+
+<section aria-label="品牌网络观测与实测图表实验室" class="space-y-6 my-8">
+  <!-- 1. Infrastructure Service Snapshot + Performance Monitoring Report -->
+  <div class="observatory-panel rounded-2xl p-5 sm:p-6 shadow-md">
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#1E324A]">
+      <div class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full" style={`background-color: ${accent}; box-shadow: 0 0 8px ${accent};`}></span>
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-slate-400 mono-num block">
+            Infrastructure Service Snapshot · Performance Monitoring Report
+          </span>
+          <h2 class="text-lg font-bold text-white mt-0.5">
+            {brand.brandName} 网络可观测性档案与指标面板
+          </h2>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <DataStatusBadge status={brand.dataStatus} />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+      <div class="observatory-card rounded-xl p-3.5">
+        <span class="text-[11px] text-slate-400 block">运营与资料年份</span>
+        <span class="text-base font-bold text-white mono-num mt-1 block">
+          {brand.foundedYear ? `${brand.foundedYear} 年` : '待核实'}
+        </span>
+      </div>
+      <div class="observatory-card rounded-xl p-3.5">
+        <span class="text-[11px] text-slate-400 block">入门年付折算 / 月付</span>
+        <span class="text-base font-bold text-sky-300 mono-num mt-1 block">
+          {brand.startingMonthlyEquivalent ? `¥${brand.startingMonthlyEquivalent}/月起` : '待核实'}
+        </span>
+      </div>
+      <div class="observatory-card rounded-xl p-3.5">
+        <span class="text-[11px] text-slate-400 block">传输架构声明</span>
+        <span class="text-sm font-semibold text-white mt-1 block truncate" title={brand.networkTypes.join(' / ')}>
+          {brand.networkTypes[0] || '待核实'}
+        </span>
+      </div>
+      <div class="observatory-card rounded-xl p-3.5">
+        <span class="text-[11px] text-slate-400 block">第三方订阅兼容</span>
+        <span class={`text-sm font-semibold mt-1 block ${brand.subscriptionSupport === true ? 'text-emerald-400' : brand.subscriptionSupport === false ? 'text-amber-300' : 'text-slate-400'}`}>
+          {brand.subscriptionSupport === true ? 'Operational · 支持导入' : brand.subscriptionSupport === false ? 'Restricted · 仅专属端' : 'Unverified · 待核实'}
+        </span>
+      </div>
+    </div>
+
+    <!-- 测速指标或待测试面板 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-5">
+      <div class="observatory-card rounded-xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mono-num">
+            Latency & Throughput Summary
+          </h3>
+          <span class="text-[11px] text-slate-400 mono-num">
+            {hasLatency ? 'Source: Supplied / Measured' : 'Status: Not Tested'}
+          </span>
+        </div>
+
+        {hasLatency ? (
+          <div class="space-y-2.5">
+            {Object.entries(brand.latencyTests).map(([k, v]) => (
+              <div class="flex items-center justify-between text-xs border-b border-[#1E324A]/60 pb-2">
+                <span class="text-slate-300 uppercase mono-num">{k}</span>
+                <span class="text-emerald-300 font-semibold mono-num">{String(v)}</span>
+              </div>
+            ))}
+            <p class="text-[11px] text-slate-400 pt-1">
+              注：未提供丢包率、上行速率或相同受控环境的品牌不额外填充虚构数值。
+            </p>
+          </div>
+        ) : (
+          <div class="py-6 px-3 text-center border border-dashed border-[#1E324A] rounded-lg">
+            <p class="text-xs font-semibold text-amber-300">Not Tested / 尚无标准化分地区延迟数据</p>
+            <p class="text-[11px] text-slate-400 mt-1.5">
+              该品牌当前未附带可比地区延迟与带宽记录，本站拒绝伪造测速进度条；请参考下方套餐结构与待核实字段。
+            </p>
+          </div>
+        )}
+      </div>
+
+      <!-- 2. Service Availability Matrix -->
+      <div class="observatory-card rounded-xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mono-num">
+            Service Availability Matrix (AI & Streaming)
+          </h3>
+          <span class="text-[11px] text-slate-400 mono-num">Status Language</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {[...aiRows, ...streamRows].map((row) => {
+            const st = statusLabel(row.item?.status || 'not_tested');
+            return (
+              <div class={`rounded-lg border px-2.5 py-2 flex items-center justify-between gap-2 ${st.cls}`}>
+                <span class="text-xs font-medium truncate">{row.name}</span>
+                <span class="inline-flex items-center gap-1.5 text-[10px] mono-num shrink-0">
+                  <span class={`w-1.5 h-1.5 rounded-full ${st.dot}`}></span>
+                  {st.text.split(' / ')[0]}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Network Path Observatory（明确区分已知架构与概念示意） -->
+    <div class="observatory-card rounded-xl p-4 mt-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 mono-num">
+          Network Path Observatory（线路结构示意 · 非实时路由抓包）
+        </h3>
+        <span class="text-[11px] text-amber-300 mono-num">
+          Conceptual Path · 依据资料声明标注（{brand.networkTypes[0] || '未知线路'}）
+        </span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-center text-xs">
+        <div class="rounded-lg border border-[#1E324A] bg-[#0B1522] p-3">
+          <span class="text-[10px] text-slate-400 mono-num block">01 / CLIENT ENDPOINT</span>
+          <strong class="text-white block mt-1">{brand.proprietaryClient ? '自研/兼容客户端' : '第三方客户端'}</strong>
+          <span class="text-[11px] text-slate-400 block mt-0.5">协议：{brand.protocols.slice(0, 2).join(' / ')}</span>
+        </div>
+        <div class="rounded-lg border border-[#1E324A] bg-[#0B1522] p-3">
+          <span class="text-[10px] text-slate-400 mono-num block">02 / INGRESS & TRANSIT</span>
+          <strong class="text-sky-300 block mt-1">{brand.networkTypes[0] || '未公开入口架构'}</strong>
+          <span class="text-[11px] text-slate-400 block mt-0.5">状态：{brand.dataStatus === 'measured' ? '有测速图，无物理抓包证明' : 'Vendor / Supplied 声明'}</span>
+        </div>
+        <div class="rounded-lg border border-[#1E324A] bg-[#0B1522] p-3">
+          <span class="text-[10px] text-slate-400 mono-num block">03 / EGRESS REGIONS</span>
+          <strong class="text-white block mt-1">{brand.regions.slice(0, 4).join(' / ') || '地区待核实'}</strong>
+          <span class="text-[11px] text-slate-400 block mt-0.5">节点规模：{brand.nodeCount}</span>
+        </div>
+        <div class="rounded-lg border border-[#1E324A] bg-[#0B1522] p-3">
+          <span class="text-[10px] text-slate-400 mono-num block">04 / TARGET SERVICES</span>
+          <strong class="text-emerald-300 block mt-1">AI & 跨区流媒体</strong>
+          <span class="text-[11px] text-slate-400 block mt-0.5">可用性随出口 ASN 与节点时段动态变化</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 原始测试截图归档（支持点击放大原图） -->
+  {hasEvidence && (
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h3 class="text-base font-bold text-[#173B57]">原始测速与解锁截图归档（可点击放大）</h3>
+          <p class="text-xs text-slate-500 mt-0.5">
+            原图按原始拍摄/抓取批次归档保留，包含低速与异常节点记录，不做美化裁切。
+          </p>
+        </div>
+        <span class="text-xs text-slate-500 mono-num">共 {brand.evidenceImages.length} 份原始图像证据</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {brand.evidenceImages.map((img: any) => (
+          <figure class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
+            <a
+              href={img.src}
+              target="_blank"
+              rel="noopener"
+              data-lightbox-src={img.src}
+              data-lightbox-title={img.title}
+              class="block group relative cursor-zoom-in"
+            >
+              <img
+                src={img.src}
+                alt={img.title}
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-64 object-cover object-top group-hover:opacity-95 transition-opacity"
+              />
+              <span class="absolute bottom-2 right-2 px-2 py-1 text-[11px] bg-slate-900/80 text-white rounded mono-num">
+                点击放大原图 ↗
+              </span>
+            </a>
+            <figcaption class="p-3 text-xs text-slate-600 flex items-center justify-between gap-2">
+              <span>{img.title}</span>
+              <span class="text-slate-400 mono-num shrink-0">{img.testedAt}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  )}
+</section>

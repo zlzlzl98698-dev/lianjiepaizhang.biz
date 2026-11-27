@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+
+const title = '测试方法与数据状态规范｜链接排障实验室';
+const description = '说明链接排障如何标记 verified、measured、supplied、vendor、historical、unverified、conflict 与 not_tested 八类数据状态，以及原始测速截图的证据边界。';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="max-w-4xl mx-auto px-4 pb-16">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '测试方法与数据规范' }]} />
+    <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 article-prose">
+      <h1 class="text-2xl sm:text-3xl font-bold text-[#173B57] mb-4">测试方法与八级数据状态说明</h1>
+      <p>为避免将服务商宣传文案与客观实测混淆，本站所有机场品牌与客户端参数均使用标准化数据状态标签：</p>
+      <table>
+        <thead>
+          <tr><th>状态标识</th><th>中文定义</th><th>采信与展示边界</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>verified</code></td><td>已核实</td><td>拥有明确官方文档、可核验仓库或交叉一致的公开依据。</td></tr>
+          <tr><td><code>measured</code></td><td>含原始测试记录</td><td>附带原始测速/解锁截图及测试时间、工具与环境说明（如 2026-08-11 批次或 2026-08-19 MiaoKo 图）。</td></tr>
+          <tr><td><code>supplied</code></td><td>本次资料提供</td><td>来自归档品牌数据清单，尚未补充本站独立连续多日复测。</td></tr>
+          <tr><td><code>vendor</code></td><td>品牌方宣传声明</td><td>如“不限速”“1小时修复”“完美解锁”等单方面服务声明，明确标注出处，不当作既定事实。</td></tr>
+          <tr><td><code>historical</code></td><td>历史记录</td><td>如 2026-08-09 历史品牌库或 2026-07 历史实测摘要，不代表当前实时状态。</td></tr>
+          <tr><td><code>unverified</code></td><td>待核实</td><td>资料缺省或未确认的字段，页面保持留空或提示待核实，绝不编造补全。</td></tr>
+          <tr><td><code>conflict</code></td><td>存在资料冲突</td><td>不同来源存在价格、流量、优惠码、协议或重复测速数值冲突，已在页面完整列出。</td></tr>
+          <tr><td><code>not_tested</code></td><td>尚无测试结果</td><td>未提供分地区测速或 AI/流媒体测试证据，严禁绘制虚构延迟条或解锁状态。</td></tr>
+        </tbody>
+      </table>
+      <h2>二、2026-08-11 与 2026-08-19 实测截图采样边界与探针说明</h2>
+      <p>本站品牌库与评测页附带的所有测速 PNG/JPG 原图均可在页面点击灯箱核查底部/顶部水印时间戳及运行后端标识，不会裁去测试工具版本号与不利数据行：</p>
+      <ul>
+        <li><strong><code>MAI-TEST-BOT 2.0.0-dev</code> 批次（2026-08-11 采样）</strong>：集中于全库主流及 18–25 元过渡带机场的连通性与瞬时吞吐校验，同时原样暴露采样时刻差异（如 14:38 午后低负载 vs 21:04 / 22:33 / 22:46 晚高峰时段）以及极少部分失败或低速节点。</li>
+        <li><strong><code>MiaoKo / 主端 4.3.3 (4.7.0)</code> 多网探针批次（2026-08-19 采样）</strong>：针对主推参考对象在珠海电信 2G、珠海移动 2G、珠海联通 9G 后端分三网跑通吞吐、IP 落地段与流媒体脚本测试，同样明确标注“电信/移动非对称上限”与“地区差异”。</li>
+      </ul>
+      <p><strong>证据边界硬约束：</strong>任何静态测速原图均只证明对应采集时刻与测试后端网络条件下曾录得该结果，不能等效担保长期不超售、高并发永远不限速或绝对不存在跑路风险。</p>
+
+      <h2>三、每 GB 真实成本与年付折让核算法则</h2>
+      <p>全站评测及 <a href="/diagnostics/#tools">本地换算工具</a> 均采用统一透明计算口径，防止营销文案误导：</p>
+      <ol>
+        <li><strong>月付单位流量成本</strong> = 套餐标价 ÷ 月流量配额（若标注“年付折算月均价”，正文必须同时说明单月无法按该单价结算）；</li>
+        <li><strong>年付真实折扣率</strong> = 年付标价 ÷ (同档单月价格 × 12)。当折让幅度不足 15%（如仅省 4.2%–5% 却要求预付全年现金）时，将在评测结论里直接给出风险预警；</li>
+        <li><strong>节点倍率权重</strong>：高倍率（如 2x / 3x / 5x）或 IPLC 特殊节点须提示按倍数消耗流量，不与标准 <code>1x</code> 流量混为一谈。</li>
+      </ol>
+
+      <h2>四、自动化防虚构与防死链发布门槛</h2>
+      <p>每次全站构建均强制运行 <code>audit-brands.mjs</code>、<code>audit-data-conflicts.mjs</code>、<code>audit-affiliate-links.mjs</code> 与 <code>audit-level3-system.mjs</code> 检验链：强校验 32 家品牌跨文件价格/协议差异提示完整保留、外部商业链接 100% 包裹 <code>rel="nofollow sponsored noopener"</code>、零聚合星级虚假五星评分、且所有 JSON-LD 必须与页面可见内容相符。</p>
+    </article>
+  </div>
+</BaseLayout>

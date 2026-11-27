@@ -1,0 +1,88 @@
+---
+import { getCollection } from 'astro:content';
+import PillarDeepLayout from '../../components/PillarDeepLayout.astro';
+import InteractiveDiagnostics from '../../components/InteractiveDiagnostics.astro';
+import * as pillarMd from '../../data/pillars/troubleshooting.md';
+
+const entries = (await getCollection('troubleshooting')).sort((a, b) => a.data.order - b.data.order);
+const subLinks = entries.map((e) => ({
+  title: e.data.h1,
+  description: e.data.description,
+  href: `/troubleshooting/${e.id}/`,
+  badge: e.data.subTopic || e.data.categoryLabel,
+  updatedDate: e.data.updatedDate,
+}));
+
+const headings = pillarMd.getHeadings();
+const PillarContent = pillarMd.Content;
+
+const faqs = [
+  {
+    question: '为什么节点列表延迟全部显示 Timeout（超时），首先检查哪三件事？',
+    answer: '第一检查设备系统时间是否偏差超过 90 秒（VMess/TLS/Reality 握手会直接失败）；第二登录官网核对流量是否耗尽或套餐到期；第三切换手机 5G 热点隔离测试，确认是不是本地宽带或防火墙拦截。',
+  },
+  {
+    question: '同一份订阅在手机上好好的，在 Windows 电脑上却连接不上怎么办？',
+    answer: '100% 说明服务商在线且账户正常。重点排查电脑系统时间误差、电脑是否仍在运行已停更的旧版 Clash for Windows（不支持 VLESS/Hy2）、安全软件拦截核心 exe 进程以及浏览器代理扩展冲突。',
+  },
+  {
+    question: '更新订阅提示 HTTP 403 或 404 错误怎么解决？',
+    answer: 'HTTP 403 通常是开着失效代理死循环或面板 Cloudflare 盾拦截了客户端 User-Agent，可关闭代理直连刷新或在配置里将 UA 改为 clash.meta/Shadowrocket；HTTP 404 多因订阅 Token 已重置或网址复制漏掉后缀。',
+  },
+  {
+    question: '为什么客户端显示已连接且延迟 30ms 绿色，浏览器却打不开任何网页？',
+    answer: '打开客户端「连接（Connections）」监控面板再刷新网页：若面板没有任何新记录，说明流量未进入客户端（系统代理未打开、浏览器 SwitchyOmega 抢占或终端未开 TUN）；若有记录但超时，则是 DNS 解析失败、选错了 Direct 组或节点后端断流。',
+  },
+  {
+    question: '开启 Clash Verge Rev 的 TUN 模式后全电脑断网（连百度也打不开）怎么办？',
+    answer: '最常见原因是配置文件里的 dns.enable 未开启为 true，导致 TUN 接管全局后所有域名都无法解析；其次是同时开着网游加速器或公司 VPN 产生了虚拟网卡路由环路。',
+  },
+  {
+    question: '电脑重启或不打开代理软件时浏览器提示 ERR_PROXY_CONNECTION_FAILED 怎么办？',
+    answer: '这是上次未正常退出软件便关机导致的系统代理注册表残留。在 Windows「设置 → 网络和 Internet → 代理」手动关闭“使用代理服务器”开关（macOS 在网络代理详情取消勾选 HTTP/HTTPS/SOCKS）即可秒恢复。',
+  },
+  {
+    question: 'Clash Verge Rev 或 v2rayN 双击打开闪退/提示 Core Error 怎么排查？',
+    answer: 'Windows 下 Clash Verge Rev 依赖 WebView2，v2rayN 依赖 .NET 8 Desktop Runtime；若先前崩溃留下僵尸进程占用 7897 端口，需在任务管理器彻底结束 mihomo.exe，或临时重命名 AppData 配置目录验证是否由损坏 YAML 引起。',
+  },
+  {
+    question: '开启代理后访问公司内网 OA 或本地路由器管理页打不开怎么解决？',
+    answer: 'Fake-IP 模式的 198.18.0.0/16 保留段可能会劫持内网域名解析。请在配置文件的 dns.fake-ip-filter 中加入公司内网域通配符，或临时切换为 Redir-Host 模式。',
+  },
+  {
+    question: '白天速度飞快，一到晚上 9 点就卡顿或频繁断流，是客户端设置问题吗？',
+    answer: '先确认不是误开了 Global 全局模式或被省电策略杀后台；若已切换多种协议（如从 Hysteria2 切回 VLESS-TCP）并换过热点依然仅晚高峰暴跌，则属于服务商公网出口拥塞或带宽超售瓶颈。',
+  },
+  {
+    question: '到底什么时候才应该放弃排查并联系机场客服或更换服务？',
+    answer: '当你同步了设备时间、换过最新内核客户端、并通过手机 5G 热点与本地宽带同时验证依然全线报 connection refused 或超时，且日志无本地端口冲突时，应带着脱敏日志提交工单；若连续 72 小时无响应或失联则启动替代方案。',
+  },
+];
+---
+
+<PillarDeepLayout
+  title="故障排查百科｜节点超时、订阅失败、DNS与TUN异常诊断"
+  description="链接排障核心故障诊断中心，按“症状 → 原因 → 检查 → 处理 → 验证 → 下一步”体系排查节点全部超时、订阅403/404、已连接无网、客户端闪退与晚高峰卡顿。"
+  h1="网络连接故障排查与错误诊断中心"
+  eyebrow="Pillar 09 · Core Troubleshooting & Diagnostics"
+  sectionName="故障排查"
+  intro="遇到连接不上、节点全红或订阅报错时，切勿盲目卸载重装或急于更换机场。遵循下方分类诊断目录与五步交互式自查台，先准确隔离问题出在设备、客户端、本地网络还是服务商。"
+  quickAnswer="最快 60 秒自查路径：1) 所有节点超时先同步电脑/路由系统时间，再切手机 5G 热点隔离宽带；2) 订阅更新失败先关掉系统代理直连刷新或核对 User-Agent；3) 显示已连接却打不开网页看「连接面板」有没有流量进站，排查系统代理与浏览器插件冲突；4) TUN 断网查服务模式与 dns.enable。"
+  headings={headings}
+  subLinks={subLinks}
+  subLinksHeading="11 大高频故障深度排查手册"
+  faqs={faqs}
+  sources={['客户端官方文档与 Issues 高频问题', '本站网络排障工程实践']}
+  ctaLink={{ label: '打开完整故障诊断与换算工具页', href: '/diagnostics/' }}
+  crossLinks={[
+    { label: '客户端软件：排查内核与版本差异', href: '/clients/', reason: '核对已停更旧客户端升级路径与运行库要求' },
+    { label: '使用教程：标准配置对照检查', href: '/guides/', reason: '对照 Rule 分流、TUN 服务模式与 Fake-IP 正确配置' },
+    { label: '风险与替代：确认停服后的迁移方案', href: '/risk/', reason: '当确认服务商失联或长期不可用时安全止损切换' },
+  ]}
+>
+  <div slot="top-module" class="mb-6">
+    <InteractiveDiagnostics compact={true} />
+  </div>
+
+  <PillarContent />
+</PillarDeepLayout>

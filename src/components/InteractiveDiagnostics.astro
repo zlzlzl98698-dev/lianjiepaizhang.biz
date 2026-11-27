@@ -1,0 +1,421 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const osList = ['Windows', 'macOS', 'Android', 'iOS', 'Linux', 'OpenWrt'];
+const clientList = [
+  { id: 'third_party', label: '第三方客户端（Clash Verge / v2rayN / Shadowrocket 等）' },
+  { id: 'proprietary', label: '自研客户端（服务商专属 App）' },
+  { id: 'other', label: '其他客户端（浏览器插件 / 软路由插件）' },
+  { id: 'unsure', label: '不确定当前客户端类型' },
+];
+const symptomList = [
+  { id: 'all_timeout', label: '全部节点超时（Timeout）' },
+  { id: 'partial_timeout', label: '部分节点超时或延迟剧烈波动' },
+  { id: 'cant_launch', label: '客户端打不开 / 启动闪退' },
+  { id: 'sub_failed', label: '订阅更新失败（403 / 404 / 空列表）' },
+  { id: 'connected_no_net', label: '显示已连接但无法访问服务' },
+  { id: 'slow_speed', label: '网络速度慢 / 晚高峰卡顿' },
+  { id: 'disconnect', label: '频繁掉线 / 后台断连' },
+  { id: 'dns_error', label: 'DNS 异常 / 域名无法解析' },
+  { id: 'ai_blocked', label: 'AI 工具（ChatGPT / Claude / Gemini）无法连接' },
+];
+---
+
+<section
+  id="diag-wizard"
+  class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-xs"
+  aria-label="交互式网络连接故障自查台"
+>
+  <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] mono-num">
+        Interactive Diagnostic Console · 5-Step Self-Check
+      </span>
+      <h2 class="text-xl font-bold text-[#173B57] mt-0.5">
+        交互式连接故障自查诊断台
+      </h2>
+    </div>
+    <span class="text-[11px] px-2.5 py-1 bg-amber-50 text-amber-800 border border-amber-200 rounded-full font-medium">
+      仅生成本地自查建议 · 不采集任何订阅链接或账号凭据
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
+    <!-- 左：1-3 步交互选择 -->
+    <div class="lg:col-span-5 space-y-5">
+      <div>
+        <label class="block text-xs font-bold text-[#173B57] mb-2">
+          第一步：选择操作系统
+        </label>
+        <div class="grid grid-cols-3 gap-2" id="diag-os-group">
+          {osList.map((os, idx) => (
+            <button
+              type="button"
+              data-os={os}
+              class={`diag-os-btn px-2.5 py-2 text-xs font-medium rounded-lg border transition-colors ${
+                idx === 0
+                  ? 'bg-[#173B57] text-white border-[#173B57]'
+                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#2563EB]'
+              }`}
+            >
+              {os}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <label for="diag-client-select" class="block text-xs font-bold text-[#173B57] mb-2">
+          第二步：选择客户端类型
+        </label>
+        <select
+          id="diag-client-select"
+          class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white text-slate-800"
+        >
+          {clientList.map((c) => (
+            <option value={c.id}>{c.label}</option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label for="diag-symptom-select" class="block text-xs font-bold text-[#173B57] mb-2">
+          第三步：选择故障现象
+        </label>
+        <select
+          id="diag-symptom-select"
+          class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white text-slate-800"
+        >
+          {symptomList.map((s) => (
+            <option value={s.id}>{s.label}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="diag-run-btn"
+          type="button"
+          class="flex-1 px-4 py-2.5 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors"
+        >
+          生成第四步自查方案
+        </button>
+        {compact && (
+          <a
+            href="/diagnostics/"
+            class="px-3 py-2.5 text-xs font-medium text-[#173B57] bg-slate-100 hover:bg-slate-200 rounded-lg border border-slate-200 whitespace-nowrap"
+          >
+            完整诊断页 ↗
+          </a>
+        )}
+      </div>
+    </div>
+
+    <!-- 右：4-5 步自查建议输出 -->
+    <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
+      <div id="diag-result-box">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-bold text-[#173B57] mono-num" id="diag-summary-tag">
+            Windows · 第三方客户端 · 全部节点超时
+          </span>
+          <span class="text-[11px] px-2 py-0.5 rounded bg-blue-50 text-[#2563EB] border border-blue-200">
+            第四步：自查建议（非实时检测）
+          </span>
+        </div>
+
+        <div class="space-y-3 text-xs text-slate-700" id="diag-advice-content">
+          <div class="bg-white border border-slate-200 rounded-lg p-3">
+            <strong class="text-[#173B57] block mb-1">1. 可能原因排序</strong>
+            <ul class="list-disc pl-4 space-y-1 text-slate-600" id="diag-causes">
+              <li>本地系统时间偏差超过 90 秒，导致 VMess/TLS/Reality 握手被节点拒绝。</li>
+              <li>机场套餐流量耗尽、订阅过期，或客户端未同步最新节点端口列表。</li>
+              <li>本地安全软件、系统防火墙或公司/校园网络屏蔽了跨境入站端口。</li>
+            </ul>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-lg p-3">
+            <strong class="text-[#173B57] block mb-1">2. 优先检查与操作清单</strong>
+            <ol class="list-decimal pl-4 space-y-1 text-slate-600" id="diag-checks">
+              <li>开启系统时间“自动与 Internet 时间服务器同步”，确认误差不超过 30 秒。</li>
+              <li>使用手机 4G/5G 热点切换网络测试，判断问题出在本地宽带还是设备自身。</li>
+              <li>核对服务商面板剩余流量与到期时间，并关闭代理后重新拉取一次订阅。</li>
+            </ol>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1" id="diag-links">
+            <a href="/troubleshooting/node-timeout/all-nodes-timeout/" class="px-2.5 py-1.5 bg-white border border-blue-200 text-[#2563EB] rounded font-medium hover:bg-blue-50">
+              阅读：节点全部超时深度排查 →
+            </a>
+            <a href="/troubleshooting/mobile-works-pc-fails/" class="px-2.5 py-1.5 bg-white border border-slate-200 text-slate-700 rounded font-medium hover:bg-slate-100">
+              阅读：手机能连电脑不能连 →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第五步：是否解决分流 -->
+      <div class="mt-4 pt-4 border-t border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-[#173B57]">第五步：按上述自查操作后，问题是否解决？</span>
+          <div class="flex items-center gap-2">
+            <button type="button" id="diag-solved-yes" class="px-3 py-1 text-xs font-medium rounded border border-emerald-300 bg-emerald-50 text-[#16A34A] hover:bg-emerald-100">
+              已解决
+            </button>
+            <button type="button" id="diag-solved-no" class="px-3 py-1 text-xs font-medium rounded border border-rose-300 bg-rose-50 text-[#DC2626] hover:bg-rose-100">
+              仍未解决
+            </button>
+          </div>
+        </div>
+        <div id="diag-step5-msg" class="hidden mt-3 text-xs p-3 rounded-lg border"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const osBtns = document.querySelectorAll('.diag-os-btn');
+  const clientSelect = document.getElementById('diag-client-select') as HTMLSelectElement | null;
+  const symptomSelect = document.getElementById('diag-symptom-select') as HTMLSelectElement | null;
+  const runBtn = document.getElementById('diag-run-btn');
+  const summaryTag = document.getElementById('diag-summary-tag');
+  const causesEl = document.getElementById('diag-causes');
+  const checksEl = document.getElementById('diag-checks');
+  const linksEl = document.getElementById('diag-links');
+  const yesBtn = document.getElementById('diag-solved-yes');
+  const noBtn = document.getElementById('diag-solved-no');
+  const step5Msg = document.getElementById('diag-step5-msg');
+
+  let currentOs = 'Windows';
+
+  const KNOWLEDGE: Record<string, {
+    causes: string[];
+    checks: string[];
+    links: { label: string; href: string }[];
+  }> = {
+    all_timeout: {
+      causes: [
+        '本地系统时间与标准 UTC 时间偏差超过 90 秒，造成 TLS/VMess/Reality 验证直接失败。',
+        '机场套餐流量耗尽、订阅过期或入口服务器整体维护。',
+        '本地防火墙、第三方安全软件或路由器开启了额外透明代理拦截。'
+      ],
+      checks: [
+        '核对设备系统时间并点击“立即同步时间”。',
+        '登录机场官网确认套餐状态及公告，排除欠费或域名变更。',
+        '切换到手机蜂窝热点对比测试，区分是本地宽带屏蔽还是设备配置异常。'
+      ],
+      links: [
+        { label: '节点全部超时深度排查', href: '/troubleshooting/node-timeout/all-nodes-timeout/' },
+        { label: '账号与套餐过期排查', href: '/troubleshooting/quota-exhausted-expired/' }
+      ]
+    },
+    partial_timeout: {
+      causes: [
+        '特定落地地区入口波动、运营商晚高峰国际出口 QoS 或单节点维护。',
+        '客户端延迟测试 URL 被本地 DNS 污染或目标测速站点不可达。',
+        '协议参数不被旧版客户端内核支持（如旧内核加载 VLESS-Reality/Hysteria2）。'
+      ],
+      checks: [
+        '将客户端测试 URL 切换为标准 http://cp.cloudflare.com/generate_204 后复测。',
+        '检查客户端内核是否为最新 Mihomo 或 sing-box，淘汰已停更的 Clash for Windows。',
+        '避开故障单节点，切换至同地区其他专线节点。'
+      ],
+      links: [
+        { label: '部分节点超时分析', href: '/troubleshooting/node-timeout/partial-timeout/' },
+        { label: 'IEPL 与中转线路原理', href: '/network/iepl/' }
+      ]
+    },
+    cant_launch: {
+      causes: [
+        'Windows 缺少 .NET Desktop Runtime 或 WebView2 运行组件。',
+        '配置文件 YAML 语法缩进错误或残留损坏的缓存锁文件导致进程崩溃。',
+        'macOS 下载了与芯片架构不匹配的包（Intel vs Apple Silicon）。'
+      ],
+      checks: [
+        '备份配置文件目录后，尝试删除临时缓存或切换默认空配置启动。',
+        '对照官方 GitHub Releases 重新核对系统架构与运行库要求。',
+        '禁止从第三方非官方下载站获取安装包，防止篡改包触发安全拦截。'
+      ],
+      links: [
+        { label: '客户端无法启动与闪退修复', href: '/troubleshooting/client-crash-launch/' },
+        { label: '客户端下载安全指南', href: '/risk/client-download-security/' }
+      ]
+    },
+    sub_failed: {
+      causes: [
+        '开启系统代理或全局模式时代理本身断流，导致订阅拉取形成死循环。',
+        '机场订阅网关启用 WAF，拦截了特定客户端的 User-Agent（返回 HTTP 403）。',
+        '订阅地址 Token 已重置或机场面板切换了新域名（返回 HTTP 404）。'
+      ],
+      checks: [
+        '先关闭系统代理与 TUN 模式，在纯直连状态下刷新订阅。',
+        '尝试更换客户端 User-Agent（如改为 clash-verge 或 shadowrocket）或重新从官网复制最新订阅。',
+        '若机场全面失联且无公告，检查风险情报与替代迁移建议。'
+      ],
+      links: [
+        { label: '订阅更新失败 403/404 排查', href: '/troubleshooting/subscription/update-failed/' },
+        { label: '机场跑路风险识别', href: '/risk/runaway-risk/' }
+      ]
+    },
+    connected_no_net: {
+      causes: [
+        '客户端仅连接节点但未开启“系统代理”或“TUN 虚拟网卡”，浏览器流量未进入代理端口。',
+        '本地存在其他代理软件（如残留的加速器、浏览器扩展 Proxy SwitchyOmega）抢占端口或覆写系统代理。',
+        'Fake-IP 与本地 DNS 解析链路冲突，导致域名返回虚假地址却无法转发。'
+      ],
+      checks: [
+        '确认系统代理已打开，且浏览器内没有冲突的代理扩展接管设置。',
+        '在客户端日志（Connections / Logs）中观察点击网页时是否有请求记录进入。',
+        '尝试重启一次系统代理开关，或安装服务模式后改用 TUN。'
+      ],
+      links: [
+        { label: '显示已连接但无法访问网页', href: '/troubleshooting/connected-no-internet/' },
+        { label: '系统代理与端口冲突排查', href: '/troubleshooting/system-proxy-conflict/' }
+      ]
+    },
+    slow_speed: {
+      causes: [
+        '晚高峰（20:00–23:00）跨网国际出口或低价中转机场带宽拥塞、UDP QoS 限速。',
+        '规则未分流导致国内流媒体或大文件下载也误走境外节点。',
+        '路由器/Wi-Fi 信道干扰或单节点并发过高。'
+      ],
+      checks: [
+        '确认规则模式为 Rule（规则分流），避免 Global 全局拖慢整体带宽。',
+        '对比 1x 倍率专线节点与普通节点在晚高峰的真实下载速度（可用本站工具换算 Mbps 与 MB/s）。',
+        '若长期晚高峰卡顿且更换节点无效，可对比 IEPL/IPLC 专线服务。'
+      ],
+      links: [
+        { label: '网络速度慢与晚高峰排查', href: '/troubleshooting/slow-speed-evening-peak/' },
+        { label: 'Mbps 与 MB/s 换算工具', href: '/diagnostics/#tools' }
+      ]
+    },
+    disconnect: {
+      causes: [
+        'Android/iOS 后台省电策略或低电量模式强行休眠后台 VPN 进程。',
+        '多端设备同时在线触发了服务商的设备数量上限踢下线机制。',
+        '路由端同时开启了 OpenClash 与 PassWall 等多个透明代理插件引发连接重置。'
+      ],
+      checks: [
+        '在手机电池设置中将代理客户端设为“无限制/允许后台高耗电”。',
+        '核对套餐设备连接上限，必要时在官网重置订阅密钥剔除旧设备。',
+        '检查路由器中是否仅保留单一代理插件运行。'
+      ],
+      links: [
+        { label: '手机与路由器断流排查', href: '/troubleshooting/mobile-works-pc-fails/' },
+        { label: '多设备套餐与规则说明', href: '/pricing/multi-device/' }
+      ]
+    },
+    dns_error: {
+      causes: [
+        '本地运营商 DNS 污染或客户端配置的 DoH/DoT 上游服务器超时。',
+        'Fake-IP 保留段（198.18.0.0/16）与公司内网或游戏加速器路由表重叠。',
+        '浏览器开启了自带安全 DNS（DoH）绕过了客户端的域名规则分流。'
+      ],
+      checks: [
+        '临时关闭浏览器内置“使用安全 DNS”选项后测试访问恢复情况。',
+        '在客户端开启 DNS 缓存清理，或检查 nameserver 与 fallback 配置是否可达。',
+        '企业内网办公时优先切换 Redir-Host 模式避免 Fake-IP 冲突。'
+      ],
+      links: [
+        { label: 'DNS 解析异常深度排查', href: '/troubleshooting/dns/resolution-failure/' },
+        { label: 'Fake-IP 与 DNS 配置教程', href: '/guides/dns-config/' }
+      ]
+    },
+    ai_blocked: {
+      causes: [
+        '节点出口 IP 所在地区受限制（例如香港节点访问 ChatGPT/Gemini 常触发地区限制或仅 APP 可用）。',
+        '共享出口 IP 因高并发请求被 Cloudflare 或服务商风控拉黑。',
+        '浏览器 Cookie 缓存了之前受限地区的风控状态。'
+      ],
+      checks: [
+        '优先切换至日本、新加坡或美国节点（避免香港节点访问 Gemini/Claude）。',
+        '使用无痕/隐私窗口清除站点的旧会话 Cookie 后重试登录。',
+        '参考本站服务可用性矩阵选择明确支持对应 AI 场景的节点或服务商。'
+      ],
+      links: [
+        { label: 'ChatGPT 网络与登录异常', href: '/services/chatgpt/' },
+        { label: 'Claude 与 Gemini 连接诊断', href: '/services/gemini/' }
+      ]
+    }
+  };
+
+  osBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentOs = btn.getAttribute('data-os') || 'Windows';
+      osBtns.forEach((b) => {
+        b.classList.remove('bg-[#173B57]', 'text-white', 'border-[#173B57]');
+        b.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
+      });
+      btn.classList.add('bg-[#173B57]', 'text-white', 'border-[#173B57]');
+      btn.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200');
+    });
+  });
+
+  function renderDiagnosis() {
+    const clientVal = clientSelect?.value || 'third_party';
+    const clientLabel = clientSelect?.options[clientSelect.selectedIndex]?.text.split('（')[0] || '客户端';
+    const symVal = symptomSelect?.value || 'all_timeout';
+    const symLabel = symptomSelect?.options[symptomSelect.selectedIndex]?.text || '故障';
+
+    const data = KNOWLEDGE[symVal] || KNOWLEDGE.all_timeout;
+    if (summaryTag) summaryTag.textContent = `${currentOs} · ${clientLabel} · ${symLabel}`;
+
+    const osExtraCheck =
+      currentOs === 'Windows'
+        ? 'Windows 补充检查：若使用 TUN 模式，确认已安装并启动服务模式，且未开启其他冲突代理。'
+        : currentOs === 'macOS'
+        ? 'macOS 补充检查：检查“系统设置 → 网络 → VPN 与代理”中是否存在旧配置残留。'
+        : currentOs === 'Android'
+        ? 'Android 补充检查：开启后台无限制电池优化，确认是否误在分应用代理中排除了核心浏览器。'
+        : currentOs === 'iOS'
+        ? 'iOS 补充检查：确认 Shadowrocket/Stash 全局路由设置为“配置”，并检查低数据模式是否关闭。'
+        : currentOs === 'OpenWrt'
+        ? 'OpenWrt 补充检查：确认路由器时间已通过 NTP 同步，且未同时开启两个透明代理插件。'
+        : 'Linux 补充检查：确认环境变量 http_proxy/https_proxy 与桌面系统代理设置指向一致。';
+
+    const clientExtraCause =
+      clientVal === 'proprietary'
+        ? '自研专属客户端无法手动更换内核或自定义分流，若登录报错需联系服务商确认面板或新版安装包。'
+        : clientVal === 'unsure'
+        ? '若不确定所用软件类型，建议先确认软件名称（区分开源第三方客户端与服务商自研 App）。'
+        : '';
+
+    if (causesEl) {
+      const items = clientExtraCause ? [...data.causes, clientExtraCause] : data.causes;
+      causesEl.innerHTML = items.map((c) => `<li>${c}</li>`).join('');
+    }
+    if (checksEl) {
+      const checks = [...data.checks, osExtraCheck];
+      checksEl.innerHTML = checks.map((c) => `<li>${c}</li>`).join('');
+    }
+    if (linksEl) {
+      linksEl.innerHTML = data.links
+        .map(
+          (l) =>
+            `<a href="${l.href}" class="px-2.5 py-1.5 bg-white border border-blue-200 text-[#2563EB] rounded font-medium hover:bg-blue-50">${l.label} →</a>`
+        )
+        .join('');
+    }
+    step5Msg?.classList.add('hidden');
+  }
+
+  runBtn?.addEventListener('click', renderDiagnosis);
+
+  yesBtn?.addEventListener('click', () => {
+    if (!step5Msg) return;
+    step5Msg.className = 'mt-3 text-xs p-3 rounded-lg border bg-emerald-50 border-emerald-200 text-emerald-900';
+    step5Msg.innerHTML =
+      '<strong>已解决：</strong>建议备份当前可用配置文件，并收藏 <a href="/guides/subscription-backup/" class="underline font-semibold">订阅与配置备份指南</a> 及 <a href="/recommend/backup/" class="underline font-semibold">备用机场容灾策略</a>，防止单线故障中断工作流。';
+    step5Msg.classList.remove('hidden');
+  });
+
+  noBtn?.addEventListener('click', () => {
+    if (!step5Msg) return;
+    step5Msg.className = 'mt-3 text-xs p-3 rounded-lg border bg-rose-50 border-rose-200 text-rose-900';
+    step5Msg.innerHTML =
+      '<strong>仍未解决的下一步建议：</strong>1) 使用下方工具核对节点状态与客户端平台兼容性；2) 若已排除本地系统与客户端问题、确认属服务商线路长期不可用或失联，可查阅 <a href="/compare/" class="underline font-semibold">服务商横向对比</a> 或 <a href="/risk/alternatives/" class="underline font-semibold">替代方案指南</a>。';
+    step5Msg.classList.remove('hidden');
+  });
+</script>

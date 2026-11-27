@@ -1,0 +1,118 @@
+{
+  "sources": [
+    {
+      "id": "src-gsy-main",
+      "name": "主推光速云品牌信息.txt",
+      "type": "supplied_brand_brief",
+      "date": "2026",
+      "notes": "包含光速云基础信息、4档核心套餐、优惠码 AMM 与合作注册链接。"
+    },
+    {
+      "id": "src-brand-list",
+      "name": "推广机场品牌清单.txt",
+      "type": "supplied_brand_catalog",
+      "date": "2026-08-09 / 2026-10-19",
+      "notes": "覆盖 32 家品牌（含 Firefly 与 Firefly 萤火虫重复项及 2026-08-09 历史品牌记录）。"
+    },
+    {
+      "id": "src-clients",
+      "name": "第三方代理客户端.txt",
+      "type": "supplied_client_reference",
+      "date": "2026",
+      "notes": "按 Windows、Android、iOS、macOS、Linux、OpenWrt 六大平台梳理代理客户端与内核维护提醒。"
+    },
+    {
+      "id": "src-chart-style",
+      "name": "机场品牌图表样式.txt",
+      "type": "design_spec",
+      "date": "2026",
+      "notes": "定义 Dark Network Observatory 与结构化测试报告图表规范。"
+    },
+    {
+      "id": "src-speedtest-zip",
+      "name": "机场测速实测资料包_2026-08-11_发布整理版_V2.zip",
+      "type": "measured_screenshots",
+      "date": "2026-08-11",
+      "notes": "含 16 张 1122×1402 PNG 实测截图、微风/无忧补充图、README 与 speedtest-manifest.json。"
+    },
+    {
+      "id": "src-gsy-miaoko",
+      "name": "光速云测试图解锁图（MiaoKo 2026-08-19）",
+      "type": "measured_screenshots",
+      "date": "2026-08-19",
+      "notes": "含三网 2Gbps 62 节点测速解锁图 3 张、珠海联通 9Gbps 70 节点流媒体解码图 1 张、VLESS 订阅速度图 1 张。"
+    }
+  ],
+  "conflicts": [
+    {
+      "brandSlug": "guangsu",
+      "field": "轻量版月流量与套餐数量",
+      "details": "主推光速云品牌信息.txt 摘要写 59GB/月、详表写 69GB/月（共列4档）；推广机场品牌清单.txt 列 7 档（含流光版/量子版/无界版）。"
+    },
+    {
+      "brandSlug": "guangsu",
+      "field": "协议与 2026-10-19 测速重复",
+      "details": "文案标注 VLESS + IEPL/IPLC；2026-08-11/19 实测截图存在 Shadowsocks/Vless/AnyTLS；2026-10-19 文本测速五地区数值与小明Cloud完全相同。"
+    },
+    {
+      "brandSlug": "xiaoming",
+      "field": "2026-10-19 跨品牌测速数值雷同",
+      "details": "2026-10-19 五节点测速文本数值与光速云逐项完全一致，未采用为独立实测排名依据。"
+    },
+    {
+      "brandSlug": "weifeng",
+      "field": "年付起价与折算月费冲突",
+      "details": "摘要写年付约 7 元/月 50GB，套餐详表写清风 137 元/年 100GB/月（折算 11.42 元/月），介绍写 11 元/月起。"
+    },
+    {
+      "brandSlug": "firefly",
+      "field": "重复品牌实体与双邀请码",
+      "details": "清单存在 Firefly（code=2n7VURre）与 Firefly 萤火虫（code=jTp9wSgZ）两个条目，已合并为唯一实体 /brands/firefly/，同时保留历史差异记录。"
+    },
+    {
+      "brandSlug": "yinxingren",
+      "field": "月付入门流量与优惠码冲突",
+      "details": "摘要写 24 元/100GB、码 yxr888；详表写白银纪元 24 元/144GB、码 moon80（8折）。"
+    },
+    {
+      "brandSlug": "wuyou",
+      "field": "客户端支持模式变动",
+      "details": "正文标注 2026 年 10 月起改用官方专属客户端（不用订阅），汇总表仍写“订阅无需转换”。"
+    },
+    {
+      "brandSlug": "lingmao",
+      "field": "月付起价与优惠码冲突",
+      "details": "摘要写 19 元/150GB、码 lmao888；详表月付 Small 为 25 元/150GB、码 lingmao（8折）。"
+    },
+    {
+      "brandSlug": "ermao",
+      "field": "新加坡节点描述冲突",
+      "details": "介绍文本写“少了新加坡这一站”，同条目 2026-10-19 测速表却包含新加坡 46ms/407Mbps。"
+    },
+    {
+      "brandSlug": "sogo",
+      "field": "优惠码冲突",
+      "details": "详表写 SOGO10000（9折），总表写 sss777。"
+    },
+    {
+      "brandSlug": "quanqiu",
+      "field": "优惠码冲突",
+      "details": "详表写 qq88（8折），总表写 qqy7777。"
+    },
+    {
+      "brandSlug": "yunjiexian",
+      "field": "链接格式缺少 #/ 且存在两个 code",
+      "details": "正文为 ?code=aycnwNUi，总表为 ?code=HBaZ91c6，且均缺少 #/。"
+    },
+    {
+      "brandSlug": "huanqiuti",
+      "field": "链接格式缺少 #/",
+      "details": "注册链接缺少 #/ 路径分隔符。"
+    },
+    {
+      "brandSlug": "kexin",
+      "field": "截图日期批次推断",
+      "details": "2026-08-11 测速截图底部仅清晰可见 15:32:35 CST，完整日历日期据压缩包批次记录。"
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+---
+import brandsData from '../../data/brands.json';
+import DataStatusBadge from '../DataStatusBadge.astro';
+import { getAffiliateEntry, AFFILIATE_DISCLOSURE, AFFILIATE_LINK_ATTRS } from '../../data/affiliate-links';
+import type { BrandFilterPreset } from '../../data/l2/types';
+
+interface Props {
+  preset?: BrandFilterPreset;
+  heading?: string;
+  subheading?: string;
+  limit?: number;
+}
+
+const {
+  preset = 'ranking',
+  heading = '真实品牌数据库筛选与对比参照表',
+  subheading = '数据直接读取自本站 32 家结构化品牌档案（brands.json）与集中推广链接库（affiliate-links.ts）；存在跨文档参数冲突或历史未核实条目均已显式标出。',
+  limit = 10,
+} = Astro.props;
+
+type Brand = (typeof brandsData)[number];
+
+function filterBrands(list: Brand[], mode: BrandFilterPreset): Brand[] {
+  const nonHist = list.filter((b) => b.dataStatus !== 'historical' && b.dataStatus !== 'not_tested');
+  switch (mode) {
+    case 'ranking':
+    case 'all_flagship':
+      return [...list.filter((b) => (b.evidenceImages || []).length > 0)].slice(0, limit);
+    case 'reliable':
+    case 'veteran':
+      return list
+        .filter((b) => (b.foundedYear && b.foundedYear <= 2023) || (b.evidenceImages || []).length > 0)
+        .slice(0, limit);
+    case 'stable':
+    case 'iepl':
+    case 'iplc':
+      return nonHist
+        .filter((b) => b.networkTypes.some((n) => n.includes('IEPL') || n.includes('IPLC') || n.includes('专线')))
+        .slice(0, limit);
+    case 'bgp':
+      return nonHist
+        .filter((b) => b.networkTypes.some((n) => n.includes('BGP') || n.includes('中转')))
+        .slice(0, limit);
+    case 'easy_to_use':
+    case 'beginner':
+    case 'client_usability':
+      return nonHist
+        .filter((b) => b.subscriptionSupport === true || b.proprietaryClient === true)
+        .slice(0, limit);
+    case 'multi_device':
+      return nonHist
+        .filter((b) => b.deviceLimit.includes('不限') || b.deviceLimit.includes('8') || b.deviceLimit.includes('5'))
+        .slice(0, limit);
+    case 'backup':
+    case 'unlimited_time':
+      return nonHist
+        .filter((b) => b.billingCycle.some((c) => c.includes('一次性') || c.includes('不限时')))
+        .slice(0, limit);
+    case 'after_sales':
+    case 'refund_rules':
+      return nonHist
+        .filter((b) => b.supportChannels.length > 0)
+        .slice(0, limit);
+    case 'cheap':
+    case 'one_yuan':
+      return [...nonHist]
+        .sort((a, b) => (a.startingMonthlyEquivalent ?? 999) - (b.startingMonthlyEquivalent ?? 999))
+        .slice(0, limit);
+    case 'monthly':
+      return [...nonHist]
+        .filter((b) => (b.lowestMonthlyPlanPrice ?? 999) <= 30)
+        .sort((a, b) => (a.lowestMonthlyPlanPrice ?? 999) - (b.lowestMonthlyPlanPrice ?? 999))
+        .slice(0, limit);
+    case 'annual':
+      return nonHist
+        .filter((b) => b.billingCycle.some((c) => c.includes('年')))
+        .sort((a, b) => (a.startingMonthlyEquivalent ?? 999) - (b.startingMonthlyEquivalent ?? 999))
+        .slice(0, limit);
+    case 'high_traffic':
+      return nonHist
+        .filter((b) => b.pricingPlans.some((p) => (p.trafficGB ?? 0) >= 300))
+        .slice(0, limit);
+    case 'coupons':
+      return nonHist.filter((b) => Boolean(b.couponCode)).slice(0, limit);
+    case 'value':
+    case 'value_plans':
+    case 'plan_comparison':
+      return nonHist.slice(0, limit);
+    case 'chatgpt':
+    case 'claude':
+    case 'gemini':
+    case 'netflix':
+    case 'streaming':
+      return nonHist
+        .filter((b) => (b.evidenceImages || []).length > 0 || b.aiAvailability?.chatgpt?.status !== 'unknown')
+        .slice(0, limit);
+    case 'hk_nodes':
+      return nonHist.filter((b) => b.regions.includes('香港')).slice(0, limit);
+    case 'us_nodes':
+      return nonHist.filter((b) => b.regions.includes('美国') || b.regions.includes('台湾')).slice(0, limit);
+    case 'alternatives':
+      return list
+        .filter((b) => b.subscriptionSupport === true || b.isFlagship)
+        .slice(0, limit);
+    default:
+      return nonHist.slice(0, limit);
+  }
+}
+
+const rows = filterBrands(brandsData, preset);
+---
+
+<section data-l2-module="brand-matrix" class="my-8 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 not-prose">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+    <div>
+      <span class="text-[11px] font-bold uppercase tracking-wider text-[#2563EB] mono-num">
+        Live Brand Spec Matrix · 非主观跑分排名
+      </span>
+      <h2 class="text-lg sm:text-xl font-bold text-[#173B57] mt-0.5">{heading}</h2>
+      <p class="text-xs text-slate-600 mt-1 leading-relaxed">{subheading}</p>
+    </div>
+    <a
+      href="/brands/"
+      class="shrink-0 text-xs font-semibold text-[#2563EB] hover:underline whitespace-nowrap"
+    >
+      查看全部 32 家品牌档案 →
+    </a>
+  </div>
+
+  <div class="overflow-x-auto bg-white border border-slate-200 rounded-xl">
+    <table class="w-full text-left border-collapse text-xs min-w-[760px]">
+      <thead>
+        <tr class="bg-slate-100/80 border-b border-slate-200 text-slate-600 font-semibold">
+          <th class="py-2.5 px-3">品牌（编辑序）</th>
+          <th class="py-2.5 px-3">入门折算/月付起步</th>
+          <th class="py-2.5 px-3">线路 / 协议标注</th>
+          <th class="py-2.5 px-3">客户端兼容</th>
+          <th class="py-2.5 px-3">优惠码与限制</th>
+          <th class="py-2.5 px-3">资料状态</th>
+          <th class="py-2.5 px-3 text-right">核实与入口</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {rows.map((b) => {
+          const aff = getAffiliateEntry(b.slug);
+          return (
+            <tr class="hover:bg-blue-50/30 transition-colors">
+              <td class="py-3 px-3 align-top">
+                <a href={`/brands/${b.slug}/`} class="font-bold text-[#173B57] hover:text-[#2563EB] block">
+                  {b.brandName}
+                </a>
+                <span class="text-[11px] text-slate-400 mono-num">
+                  #{b.commercialOrder}{b.foundedYear ? ` · ${b.foundedYear}年` : ''}
+                </span>
+              </td>
+              <td class="py-3 px-3 align-top mono-num text-slate-800">
+                <div>年付折算 {b.startingMonthlyEquivalent !== null ? `¥${b.startingMonthlyEquivalent}/月` : '未知'}</div>
+                <div class="text-[11px] text-slate-500">
+                  最低月付 {b.lowestMonthlyPlanPrice !== null ? `¥${b.lowestMonthlyPlanPrice}` : '未单列'}
+                </div>
+              </td>
+              <td class="py-3 px-3 align-top text-slate-700 max-w-[190px]">
+                <div class="font-medium">{b.networkTypes.slice(0, 2).join(' · ')}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">{b.protocols.join(' / ')}</div>
+              </td>
+              <td class="py-3 px-3 align-top">
+                {b.subscriptionSupport === true ? (
+                  <span class="inline-block px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-medium">
+                    开放第三方订阅
+                  </span>
+                ) : b.subscriptionSupport === false ? (
+                  <span class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-medium">
+                    仅官方专属端
+                  </span>
+                ) : (
+                  <span class="inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200 text-[11px]">
+                    支持度待确认
+                  </span>
+                )}
+                <div class="text-[11px] text-slate-500 mt-1">{b.deviceLimit}</div>
+              </td>
+              <td class="py-3 px-3 align-top max-w-[170px]">
+                {aff?.couponCode ? (
+                  <span class="mono-num font-semibold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
+                    {aff.couponCode}
+                  </span>
+                ) : (
+                  <span class="text-slate-400">无公开优惠码</span>
+                )}
+                <p class="text-[11px] text-slate-500 mt-1 line-clamp-2">{aff?.couponRestrictions ?? b.refundPolicy}</p>
+              </td>
+              <td class="py-3 px-3 align-top">
+                <DataStatusBadge status={b.dataStatus} />
+                {(b.conflictingFields || []).length > 0 && (
+                  <span class="block text-[10px] text-red-600 mt-1">含 {b.conflictingFields.length} 项资料差异</span>
+                )}
+              </td>
+              <td class="py-3 px-3 align-top text-right whitespace-nowrap space-y-1.5">
+                <a
+                  href={`/brands/${b.slug}/`}
+                  class="block px-2.5 py-1 text-[11px] font-semibold text-[#173B57] bg-slate-100 hover:bg-slate-200 rounded transition-colors text-center"
+                >
+                  查看档案与证据
+                </a>
+                {aff && (
+                  <a
+                    href={aff.affiliateUrl}
+                    target={AFFILIATE_LINK_ATTRS.target}
+                    rel={AFFILIATE_LINK_ATTRS.rel}
+                    class="block px-2.5 py-1 text-[11px] font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded transition-colors text-center"
+                  >
+                    官网注册入口 ↗
+                  </a>
+                )}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-500">
+    <span>披露声明：{AFFILIATE_DISCLOSURE}</span>
+    <span class="mono-num shrink-0">表内仅作参数检索与证据索引，非速度跑分排名 · 核验基线 2026-11-27</span>
+  </div>
+</section>

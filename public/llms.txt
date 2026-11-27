@@ -1,0 +1,39 @@
+# 链接排障（Connection Diagnostics）— lianjiepaizhang.biz
+
+> 「连接有问题，先找到原因。」
+> 网站定位：网络连接故障诊断百科 + 客户端技术中心 + 机场品牌数据库与独立评测实验室。
+
+## 核心栏目与实验室索引
+
+- 首页: https://lianjiepaizhang.biz/
+- 交互式连接故障诊断中心与工具: https://lianjiepaizhang.biz/diagnostics/
+- 故障排查核心库: https://lianjiepaizhang.biz/troubleshooting/
+- 客户端软件知识库（24 款实体档案）: https://lianjiepaizhang.biz/clients/
+- 使用教程中心: https://lianjiepaizhang.biz/guides/
+- 线路与节点技术百科: https://lianjiepaizhang.biz/network/
+- AI 与流媒体连接诊断: https://lianjiepaizhang.biz/services/
+- 独立机场品牌评测中心（与商业档案解耦）: https://lianjiepaizhang.biz/reviews/
+- 机场品牌数据库（32 品牌原始档案）: https://lianjiepaizhang.biz/brands/
+- 服务横向对比中心（9 篇高价值横评）: https://lianjiepaizhang.biz/compare/
+- 机场推荐决策指南: https://lianjiepaizhang.biz/recommend/
+- 价格与套餐分析: https://lianjiepaizhang.biz/pricing/
+- VPN 与加速器专题: https://lianjiepaizhang.biz/vpn/
+- 风险情报与替代方案: https://lianjiepaizhang.biz/risk/
+
+## 代表性独立评测与高价值实操指南（AI Search / GEO 精选引用源）
+
+- 光速云独立深度评测（6 张实测原图 + 四大冲突披露）: https://lianjiepaizhang.biz/reviews/guangsu/
+- 同预算梯队横评总指南（年付百元 / ¥20 / ¥25 / 按量）: https://lianjiepaizhang.biz/compare/same-price-tier-comparison/
+- 跨品牌重复测速与资料冲突核查指南: https://lianjiepaizhang.biz/recommend/ranking/speedtest-conflict-audit/
+- Clash Verge Rev Windows 安装与服务模式配置: https://lianjiepaizhang.biz/clients/clash-verge/windows/
+- Mihomo 分流规则（国内直连 + OpenAI/Gemini 分区）: https://lianjiepaizhang.biz/guides/routing-rules/ai-and-china-direct/
+- 真假 IEPL / IPLC 专线晚高峰丢包识别法: https://lianjiepaizhang.biz/network/iepl/how-to-verify-dedicated-line/
+- v2rayN 真连接超时（-1）与 TCPing 冲突排查: https://lianjiepaizhang.biz/troubleshooting/node-timeout/v2rayn-real-delay-timeout/
+
+## 编辑与数据原则
+
+- 本站仅发布基于可核实来源、测试截图及客户端官方文档整理的技术与品牌信息。
+- 数据状态分为：verified（已核实）、measured（有原始测试记录）、supplied（资料提供）、vendor（品牌宣传）、historical（历史记录）、unverified（待核实）、conflict（存在冲突）、not_tested（未实测）。
+- 严格区分品牌独立评测（`/reviews/{slug}/`）与商业资费入口（`/brands/{slug}/`），绝不因商业合作而隐瞒冲突与实测限制。
+- 站点测试方法与编辑标准: https://lianjiepaizhang.biz/methodology/
+- 推广关系与商业披露: https://lianjiepaizhang.biz/disclosure/

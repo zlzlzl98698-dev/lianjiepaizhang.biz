@@ -1,0 +1,24 @@
+---
+interface Props {
+  status: string;
+}
+
+const { status } = Astro.props;
+
+const map: Record<string, { label: string; cls: string }> = {
+  verified: { label: 'verified · 已核实', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  measured: { label: 'measured · 含截图实测', cls: 'bg-green-50 text-[#16A34A] border-green-200' },
+  supplied: { label: 'supplied · 资料提供', cls: 'bg-blue-50 text-[#2563EB] border-blue-200' },
+  vendor: { label: 'vendor · 品牌声明', cls: 'bg-sky-50 text-sky-700 border-sky-200' },
+  historical: { label: 'historical · 历史记录', cls: 'bg-slate-100 text-slate-700 border-slate-300' },
+  unverified: { label: 'unverified · 待核实', cls: 'bg-amber-50 text-[#D97706] border-amber-200' },
+  conflict: { label: 'conflict · 存在冲突', cls: 'bg-red-50 text-[#DC2626] border-red-200' },
+  not_tested: { label: 'not_tested · 未实测', cls: 'bg-slate-100 text-slate-600 border-slate-200' },
+};
+
+const info = map[status] || map.unverified;
+---
+
+<span class={`inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded border mono-num ${info.cls}`}>
+  {info.label}
+</span>

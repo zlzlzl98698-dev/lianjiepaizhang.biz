@@ -1,0 +1,182 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import DataStatusBadge from '../../components/DataStatusBadge.astro';
+import brandsData from '../../data/brands.json';
+import { stripInlineMarkdown } from '../../utils/inlineMarkdown';
+
+const reviewEntries = await getCollection('reviews');
+const reviewMap = new Map(reviewEntries.map((r) => [r.id, r]));
+
+const publishedReviews = brandsData
+  .filter((b) => reviewMap.has(b.slug))
+  .map((b) => ({ brand: b, entry: reviewMap.get(b.slug)! }))
+  .sort((a, b) => a.brand.commercialOrder - b.brand.commercialOrder);
+
+const gapBrands = brandsData.filter((b) => !reviewMap.has(b.slug));
+
+const siteUrl = 'https://lianjiepaizhang.biz';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '独立机场品牌深度评测实验室',
+  description:
+    '基于实测截图、跨文档冲突审计、套餐成本计算与客户端兼容性，独立撰写的机场品牌评测总库；明确区分独立评测页面与商业详情入口。',
+  url: `${siteUrl}/reviews/`,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: publishedReviews.length,
+    itemListElement: publishedReviews.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.entry.data.h1,
+      url: `${siteUrl}/reviews/${item.brand.slug}/`,
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title="独立机场品牌评测中心｜实测证据、优缺点分析、适用人群与风险提示｜链接排障"
+  description="汇集光速云、飞猫云、星岛梦、唯兔云、一翻云、二猫云、暮光加速、微风网络、小明Cloud 等品牌独立深度评测报告；与品牌商业详表解耦，专注客观选型判断。"
+  structuredData={schema}
+>
+  <div class="max-w-7xl mx-auto px-4 pb-16">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '独立品牌评测中心' }]} />
+
+    <header class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 mb-8">
+      <div class="max-w-4xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] mono-num">
+          Independent Brand Reviews · 独立评测实验室
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-bold text-[#173B57] mt-1">
+          独立机场品牌深度评测矩阵（与商业详情解耦）
+        </h1>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+          本站严格将<strong>「品牌独立评测（<code>/reviews/{'{slug}'}/</code>，解决适不适合买、有什么缺陷和冲突）」</strong>与<strong>「品牌商业档案（<code>/brands/{'{slug}'}/</code>，展示全量价目、优惠码和官方注册入口）」</strong>彻底拆分，避免商业推广口吻覆盖客观限制。商业排序序号不代表实测性能第一。
+        </p>
+
+        <div class="mt-5 rounded-xl bg-[#F0F7FF] border border-blue-200 p-4 text-xs text-slate-700 leading-relaxed">
+          <strong>当前评测进度：</strong>已完成 <strong>{publishedReviews.length} 家</strong> 具备核心资料与对比需求品牌的独立深度评测正文（含各品牌独特分析视角、实测与冲突拆解、同价位对比与专属 FAQ）；另有 <strong>{gapBrands.length} 家</strong> 因原始资料暂缺或处于历史/待核实状态，保持结构化商业档案并在下文标出待补资料缺口。
+        </div>
+      </div>
+    </header>
+
+    <section class="mb-12">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <h2 class="text-lg font-bold text-[#173B57]">
+          已发布独立深度评测报告（<span id="review-visible-count">{publishedReviews.length}</span> / {publishedReviews.length} 篇）
+        </h2>
+        <div class="flex flex-wrap items-center gap-2 text-xs" id="review-filter-bar" data-pagefind-ignore>
+          <select id="filter-review-status" aria-label="按数据状态筛选" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-medium">
+            <option value="all">全部数据状态</option>
+            <option value="measured">measured · 含实测原图</option>
+            <option value="conflict">conflict · 冲突透明预警</option>
+            <option value="historical">historical · 历史档案复盘</option>
+            <option value="supplied">supplied · 纯文本供应</option>
+            <option value="unverified">unverified · 缺表待核</option>
+          </select>
+          <select id="filter-review-sub" aria-label="按订阅兼容筛选" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-medium">
+            <option value="all">全部客户端形态</option>
+            <option value="true">开放 Clash / 小火箭第三方订阅</option>
+            <option value="false">仅官方专属客户端</option>
+            <option value="null">订阅支持待核实</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="review-cards-grid">
+        {publishedReviews.map(({ brand, entry }) => (
+          <article
+            class="review-card bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between hover:border-[#2563EB] transition-colors"
+            data-status={brand.dataStatus}
+            data-sub={brand.subscriptionSupport === true ? 'true' : brand.subscriptionSupport === false ? 'false' : 'null'}
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-slate-400 mono-num">#{brand.commercialOrder}</span>
+                  <h3 class="text-base font-bold text-[#173B57]">{brand.brandName}</h3>
+                </div>
+                <DataStatusBadge status={brand.dataStatus} />
+              </div>
+
+              <p class="text-xs font-medium text-[#2563EB] mb-2">{entry.data.categoryLabel} · 主词：{entry.data.primaryKeyword ?? `${brand.brandName}评测`}</p>
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">{stripInlineMarkdown(entry.data.quickAnswer)}</p>
+
+              <div class="mt-3 pt-3 border-t border-slate-100 text-[11px] text-slate-500 space-y-1">
+                <div>线路：{brand.networkTypes.slice(0, 2).join(' · ')}</div>
+                <div>兼容：{brand.subscriptionSupport === true ? '开放第三方订阅' : brand.subscriptionSupport === false ? '仅官方专属端' : '待核实'}</div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2">
+              <a
+                href={`/reviews/${brand.slug}/`}
+                class="flex-1 text-center px-3 py-2 text-xs font-semibold text-white bg-[#173B57] hover:bg-[#0F293D] rounded-lg transition-colors"
+              >
+                阅读独立评测 →
+              </a>
+              <a
+                href={`/brands/${brand.slug}/`}
+                class="px-3 py-2 text-xs font-semibold text-[#2563EB] bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors"
+              >
+                套餐详表
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p id="review-empty-tip" class="hidden text-center text-sm text-slate-500 py-8 bg-slate-50 rounded-xl border border-dashed border-slate-200 mt-4">
+        没有符合当前双条件筛选的评测报告，请切回「全部」。
+      </p>
+    </section>
+
+    <script is:inline>
+      (() => {
+        const statusSel = document.getElementById('filter-review-status');
+        const subSel = document.getElementById('filter-review-sub');
+        const countEl = document.getElementById('review-visible-count');
+        const emptyTip = document.getElementById('review-empty-tip');
+        const cards = Array.from(document.querySelectorAll('#review-cards-grid .review-card'));
+        const apply = () => {
+          const st = statusSel ? statusSel.value : 'all';
+          const sb = subSel ? subSel.value : 'all';
+          let visible = 0;
+          for (const card of cards) {
+            const match = (st === 'all' || card.dataset.status === st) && (sb === 'all' || card.dataset.sub === sb);
+            card.style.display = match ? '' : 'none';
+            if (match) visible++;
+          }
+          if (countEl) countEl.textContent = String(visible);
+          if (emptyTip) emptyTip.classList.toggle('hidden', visible > 0);
+        };
+        if (statusSel) statusSel.addEventListener('change', apply);
+        if (subSel) subSel.addEventListener('change', apply);
+      })();
+    </script>
+
+    {gapBrands.length > 0 && (
+      <section class="bg-white border border-slate-200 rounded-2xl p-6">
+        <h2 class="text-lg font-bold text-[#173B57] mb-2">待补实测证据品牌列表（资料尚不足以撰写独立万字评测）</h2>
+        <p class="text-xs text-slate-600 mb-4">
+          依据实事求是审校准则，以下品牌在当前归档中缺乏独立截图测试或关键服务参数尚未补齐（含部分 unverified / historical 条目），暂不生成强凑字数的评测页面，仅开放原始商业档案页供核查缺口：
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {gapBrands.map((b) => (
+            <a
+              href={`/brands/${b.slug}/`}
+              class="rounded-xl border border-slate-200 p-3.5 hover:border-[#2563EB] transition-colors flex items-center justify-between gap-2"
+            >
+              <div>
+                <div class="text-xs font-bold text-[#173B57]">{b.brandName}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">状态：{b.dataStatus}</div>
+              </div>
+              <span class="text-xs text-[#2563EB] font-medium">查档案 →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>

@@ -1,0 +1,356 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import brandsData from '../../data/brands.json';
+import * as pillarMd from '../../data/pillars/brands.md';
+
+const title = '机场品牌数据库（32家）｜套餐价格、客户端支持与实测证据检索｜链接排障';
+const description =
+  '收录光速云、暮光加速、飞猫云、微风网络、星岛梦等 32 个机场品牌结构化档案，支持按月费预算、计费周期、第三方订阅支持、地区节点、数据状态与实测截图筛选对比。';
+
+const headings = pillarMd.getHeadings();
+const PillarContent = pillarMd.Content;
+
+const faqs = [
+  {
+    question: '为什么品牌库里没有列出“Firefly 萤火虫”单独页面？',
+    answer: '原文档中“Firefly”与“Firefly 萤火虫”指向同一服务商且使用相同 Aff 主域名，只是携带了不同推广参数。依据实体去重原则，本站已将其合并为唯一权威页面 /brands/firefly/，并在页内保留历史差异说明。',
+  },
+  {
+    question: '品牌卡片上的“编辑序 #1 #2 #3”代表速度排名第一二三名吗？',
+    answer: '不代表。前排序号属于商业编辑展示顺序（以主推合作方光速云居首），绝非受控跨品牌跑分排行榜。查看客观性能请重点筛选“仅看含原始测速截图”或查看各品牌对比中心。',
+  },
+  {
+    question: '数据状态标签 conflict（存在冲突）和 unverified（待核实）是什么意思？',
+    answer: 'conflict 表示同一品牌在不同资料文件中存在价格、流量、优惠码、协议或测速数值冲突（例如光速云与小明Cloud 2026-10-19 文本测速完全重合，微风网络 7 元与 137 元/年差异）；unverified 表示资料缺失尚未补全。本站绝不私自篡改或删去冲突证据。',
+  },
+  {
+    question: '为什么有些品牌显示“仅官方专属端”，有些显示“支持第三方订阅”？',
+    answer: '这是选型时最硬的兼容性分水岭：仅官方专属端意味着你只能下载该服务商的 App 登录，无法把订阅地址导进 Clash Verge Rev、Shadowrocket 或 OpenWrt 软路由；支持第三方订阅则可以自由更换开源客户端。',
+  },
+  {
+    question: '没有原始测速截图的品牌（如大佬云、闪电鼠、暮光加速）还能参考吗？',
+    answer: '可以作为套餐价目与商业档案检索参考，但因为缺乏独立图像实测证据，无法推断其真实晚高峰速率与解锁表现，建议坚持最小月付门槛自行测试。',
+  },
+  {
+    question: '如何核实某家品牌的官网注册入口或优惠码是否仍然有效？',
+    answer: '进入对应品牌详情页，使用集中管理的官方跳转入口（标明 nofollow sponsored），并优先核对页面中“优惠码限制与冲突提示”栏；对于标注为 historical（2026-08-09 历史库）的灵动云、浪网、边缘节点，请务必先确认面板可正常访问。',
+  },
+  {
+    question: '为什么灵动云、浪网、边缘节点排在数据库末尾？',
+    answer: '这三家属于 2026-08-09 历史品牌库档案（其中浪网与边缘节点缺乏可比地区测速数据，灵动云含 2026-07 历史实测短板），按资料定位与时效放在后序供历史查证与比对。',
+  },
+  {
+    question: '怎么快速同时对比两家候选品牌的全部核心差异？',
+    answer: '您既可以直接访问 /compare/ 查看光速云对比飞猫云、暮光加速、星岛梦、微风网络、小明Cloud 的专题深度拆解，也可以前往 /diagnostics/#tools 使用“服务商规格快速对比器”自由组合对比 32 家中的任意两家。',
+  },
+];
+
+const siteUrl = 'https://lianjiepaizhang.biz';
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: '机场品牌数据库',
+    description,
+    url: `${siteUrl}/brands/`,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: brandsData.length,
+      itemListElement: brandsData.map((b, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: b.brandName,
+        url: `${siteUrl}/brands/${b.slug}/`,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} structuredData={schemas}>
+  <div class="max-w-7xl mx-auto px-4 pb-16">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '机场品牌数据库' }]} />
+
+    <header class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] mono-num">
+            Pillar 03 · Airport Brand Database · {brandsData.length} Verified Entities
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-bold text-[#173B57] mt-1">
+            机场品牌结构化数据库与实测档案检索
+          </h1>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            当前收录 {brandsData.length} 个独立品牌实体（Firefly 与萤火虫已去重合并）。前排展示顺序为商业编辑顺序而非独立测速排名；所有缺失数据标注为待核实，存在来源矛盾的字段完整保留冲突提示。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <a href="/compare/" class="px-3.5 py-2 bg-[#173B57] text-white font-semibold rounded-lg hover:bg-[#0F293D]">
+            进入横向对比中心
+          </a>
+          <a href="/methodology/" class="px-3.5 py-2 bg-slate-100 text-slate-700 font-medium rounded-lg border border-slate-200 hover:bg-slate-200">
+            查看数据状态定义
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-5 rounded-xl bg-[#F0F7FF] border border-blue-200 p-4 sm:p-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] block mb-1">
+          查询与比较核心结论（Answer-First）
+        </span>
+        <p class="text-sm text-slate-800 leading-relaxed">
+          查询机场品牌时最有效率的三步筛选顺序为：<strong>1) 先选「客户端支持」</strong>（区分是否支持 Clash/Shadowrocket 第三方订阅）→ <strong>2) 再筛「仅看含原始测速截图」</strong>（锁定具备可核验 2026-08-11 / 08-19 实测证据的 17 家品牌）→ <strong>3) 对照套餐表与冲突日志</strong>验证真实月付门槛与优惠码限制。
+        </p>
+      </div>
+    </header>
+
+    <!-- 多维度筛选控制台 -->
+    <section aria-label="品牌筛选与排序" class="bg-white border border-slate-200 rounded-2xl p-5 mb-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div>
+          <label for="brand-search" class="block font-semibold text-slate-700 mb-1">品牌搜索（名称/别名）</label>
+          <input id="brand-search" type="search" placeholder="输入光速云、EdgeNova、飞猫..." class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        </div>
+        <div>
+          <label for="filter-price" class="block font-semibold text-slate-700 mb-1">入门折算/月费区间</label>
+          <select id="filter-price" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            <option value="all">全部价位</option>
+            <option value="lt8">≤ ¥8.5/月（入门年付/极低价）</option>
+            <option value="8to18">¥8.5 – ¥18/月</option>
+            <option value="gt18">&gt; ¥18/月</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-sub" class="block font-semibold text-slate-700 mb-1">客户端与订阅支持</label>
+          <select id="filter-sub" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            <option value="all">全部支持模式</option>
+            <option value="yes">支持第三方订阅（Clash/小火箭）</option>
+            <option value="no">仅官方专属客户端</option>
+            <option value="unknown">订阅方式待核实</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-status" class="block font-semibold text-slate-700 mb-1">数据状态与实测图</label>
+          <select id="filter-status" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            <option value="all">全部数据状态</option>
+            <option value="evidence">仅看含原始测速截图</option>
+            <option value="measured">measured · 含实测归档</option>
+            <option value="conflict">conflict · 含资料冲突披露</option>
+            <option value="unverified">unverified · 待核实档案</option>
+            <option value="historical">historical · 历史记录</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-line" class="block font-semibold text-slate-700 mb-1">线路声明特征</label>
+          <select id="filter-line" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            <option value="all">全部线路类型</option>
+            <option value="iepl">IEPL 专线</option>
+            <option value="iplc">IPLC 专线</option>
+            <option value="bgp">BGP 优化</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-region" class="block font-semibold text-slate-700 mb-1">地区节点筛选</label>
+          <select id="filter-region" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            <option value="all">全部地区</option>
+            <option value="香港">香港节点</option>
+            <option value="日本">日本节点</option>
+            <option value="新加坡">新加坡节点</option>
+            <option value="美国">美国节点</option>
+            <option value="台湾">台湾节点</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-year" class="block font-semibold text-slate-700 mb-1">运营年份筛选</label>
+          <select id="filter-year" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            <option value="all">全部年份</option>
+            <option value="old">2020–2023 年品牌</option>
+            <option value="new">2024–2026 年新兴品牌</option>
+          </select>
+        </div>
+        <div>
+          <label for="sort-brands" class="block font-semibold text-slate-700 mb-1">排序方式</label>
+          <select id="sort-brands" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            <option value="order">编辑展示顺序（光速云主推首位）</option>
+            <option value="price-asc">入门折算价格从低到高</option>
+            <option value="alpha">品牌英文标识 A → Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-100 text-xs">
+        <span class="text-slate-600">
+          当前匹配：<strong id="brand-count" class="text-[#173B57] mono-num">{brandsData.length}</strong> / {brandsData.length} 个品牌
+        </span>
+        <button id="brand-reset-btn" type="button" class="text-[#2563EB] hover:underline font-medium">
+          重置全部筛选条件
+        </button>
+      </div>
+    </section>
+
+    <!-- 品牌卡片列表（全部静态 HTML 直出） -->
+    <div id="brands-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {brandsData.map((brand) => (
+        <BrandCard brand={brand} />
+      ))}
+    </div>
+
+    <!-- 空状态 -->
+    <div id="brands-empty" class="hidden bg-white border border-slate-200 rounded-2xl p-10 text-center mt-6">
+      <p class="text-base font-bold text-[#173B57]">未找到符合当前组合条件的机场品牌</p>
+      <p class="text-xs text-slate-500 mt-1.5">建议放宽价格区间或取消部分地区/实测状态筛选条件。</p>
+      <button id="brand-empty-reset" type="button" class="mt-4 px-4 py-2 text-xs font-semibold text-white bg-[#2563EB] rounded-lg">
+        显示全部 {brandsData.length} 个品牌
+      </button>
+    </div>
+
+    <!-- 品牌库深度检索指南与 FAQ -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-12">
+      <article class="lg:col-span-8 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs">
+        <div class="article-prose" data-pillar-prose>
+          <PillarContent />
+          <!-- END_PILLAR_PROSE -->
+        </div>
+
+        <section id="pillar-faq" class="mt-10 pt-8 border-t border-slate-200">
+          <h2 class="text-xl font-bold text-[#173B57] mb-4">品牌数据库常见疑问（FAQ）</h2>
+          <div class="space-y-3">
+            {faqs.map((faq) => (
+              <details class="group border border-slate-200 rounded-xl p-4 bg-slate-50/70">
+                <summary class="font-semibold text-sm text-[#173B57] cursor-pointer list-none flex items-center justify-between gap-2">
+                  <span>{faq.question}</span>
+                  <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform shrink-0">▼</span>
+                </summary>
+                <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </article>
+
+      <aside class="lg:col-span-4 space-y-5">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 lg:sticky lg:top-28 space-y-4">
+          <h2 class="text-sm font-bold text-[#173B57] pb-2 border-b border-slate-100">档案指南目录</h2>
+          <ul class="space-y-1.5 text-xs">
+            {headings.filter((h) => h.depth === 2 || h.depth === 3).map((h) => (
+              <li class={h.depth === 3 ? 'pl-3' : ''}>
+                <a href={`#${h.slug}`} class="text-slate-600 hover:text-[#2563EB] block py-0.5">{h.text}</a>
+              </li>
+            ))}
+            <li><a href="#pillar-faq" class="text-[#173B57] font-semibold hover:text-[#2563EB] block py-0.5">常见疑问（{faqs.length} 问）</a></li>
+          </ul>
+          <div class="pt-3 border-t border-slate-100 space-y-2 text-xs">
+            <a href="/compare/" class="block font-semibold text-[#2563EB] hover:underline">服务商横向对比中心 →</a>
+            <a href="/pricing/" class="block font-semibold text-[#2563EB] hover:underline">价格与套餐核算专题 →</a>
+            <a href="/recommend/" class="block font-semibold text-[#2563EB] hover:underline">按场景机场选型推荐 →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const grid = document.getElementById('brands-grid');
+  const cards = Array.from(document.querySelectorAll('.brand-item')) as HTMLElement[];
+  const countEl = document.getElementById('brand-count');
+  const emptyEl = document.getElementById('brands-empty');
+
+  const searchIn = document.getElementById('brand-search') as HTMLInputElement;
+  const priceSel = document.getElementById('filter-price') as HTMLSelectElement;
+  const subSel = document.getElementById('filter-sub') as HTMLSelectElement;
+  const statusSel = document.getElementById('filter-status') as HTMLSelectElement;
+  const lineSel = document.getElementById('filter-line') as HTMLSelectElement;
+  const regionSel = document.getElementById('filter-region') as HTMLSelectElement;
+  const yearSel = document.getElementById('filter-year') as HTMLSelectElement;
+  const sortSel = document.getElementById('sort-brands') as HTMLSelectElement;
+
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('sub') === 'third_party' && subSel) {
+    subSel.value = 'yes';
+  }
+
+  function applyFilters() {
+    const q = (searchIn?.value || '').trim().toLowerCase();
+    const p = priceSel?.value || 'all';
+    const sub = subSel?.value || 'all';
+    const st = statusSel?.value || 'all';
+    const line = lineSel?.value || 'all';
+    const reg = regionSel?.value || 'all';
+    const yr = yearSel?.value || 'all';
+    const sortBy = sortSel?.value || 'order';
+
+    const originalOrder = new Map(cards.map((c, idx) => [c, idx]));
+
+    const sorted = [...cards].sort((a, b) => {
+      if (sortBy === 'price-asc') {
+        return parseFloat(a.dataset.price || '999') - parseFloat(b.dataset.price || '999');
+      }
+      if (sortBy === 'alpha') {
+        return (a.dataset.slug || '').localeCompare(b.dataset.slug || '');
+      }
+      return (originalOrder.get(a) || 0) - (originalOrder.get(b) || 0);
+    });
+
+    let visible = 0;
+    sorted.forEach((card) => {
+      grid?.appendChild(card);
+      const name = card.dataset.name || '';
+      const aliases = card.dataset.aliases || '';
+      const slug = card.dataset.slug || '';
+      const price = parseFloat(card.dataset.price || '999');
+      const cardSub = card.dataset.sub || 'unknown';
+      const cardStatus = card.dataset.status || '';
+      const cardEvidence = card.dataset.evidence || 'no';
+      const cardLine = card.dataset.line || '';
+      const cardReg = card.dataset.regions || '';
+      const cardYr = parseInt(card.dataset.year || '0', 10);
+
+      let ok = true;
+      if (q && !name.includes(q) && !aliases.includes(q) && !slug.includes(q)) ok = false;
+      if (p === 'lt8' && price > 8.5) ok = false;
+      if (p === '8to18' && (price <= 8.5 || price > 18)) ok = false;
+      if (p === 'gt18' && price <= 18) ok = false;
+      if (sub !== 'all' && cardSub !== sub) ok = false;
+      if (st === 'evidence' && cardEvidence !== 'yes') ok = false;
+      if (st !== 'all' && st !== 'evidence' && cardStatus !== st) ok = false;
+      if (line !== 'all' && !cardLine.includes(line)) ok = false;
+      if (reg !== 'all' && !cardReg.includes(reg)) ok = false;
+      if (yr === 'old' && (cardYr === 0 || cardYr > 2023)) ok = false;
+      if (yr === 'new' && cardYr < 2024) ok = false;
+
+      card.classList.toggle('hidden', !ok);
+      if (ok) visible++;
+    });
+
+    if (countEl) countEl.textContent = String(visible);
+    emptyEl?.classList.toggle('hidden', visible > 0);
+  }
+
+  function resetAll() {
+    if (searchIn) searchIn.value = '';
+    [priceSel, subSel, statusSel, lineSel, regionSel, yearSel].forEach((s) => { if (s) s.value = 'all'; });
+    if (sortSel) sortSel.value = 'order';
+    applyFilters();
+  }
+
+  [searchIn, priceSel, subSel, statusSel, lineSel, regionSel, yearSel, sortSel].forEach((el) => {
+    el?.addEventListener('input', applyFilters);
+    el?.addEventListener('change', applyFilters);
+  });
+  document.getElementById('brand-reset-btn')?.addEventListener('click', resetAll);
+  document.getElementById('brand-empty-reset')?.addEventListener('click', resetAll);
+
+  applyFilters();
+</script>

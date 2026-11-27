@@ -1,0 +1,13 @@
+# Portable 301 redirects for Cloudflare Pages / Netlify alongside Apache .htaccess
+/brands/firefly-yinghuochong /brands/firefly/ 301
+/brands/firefly-yinghuochong/ /brands/firefly/ 301
+/brands/guangsuyun /brands/guangsu/ 301
+/brands/guangsuyun/ /brands/guangsu/ 301
+/brands/laddercloud /brands/tiziyun/ 301
+/brands/laddercloud/ /brands/tiziyun/ 301
+/brands/wavenet /brands/langwang/ 301
+/brands/wavenet/ /brands/langwang/ 301
+/diagnose /diagnostics/ 301
+/diagnose/ /diagnostics/ 301
+/tools /diagnostics/#tools 301
+/tools/ /diagnostics/#tools 301

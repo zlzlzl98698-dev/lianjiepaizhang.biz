@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+
+const title = '关于链接排障（Connection Diagnostics）｜站点定位与架构说明';
+const description = '了解链接排障（lianjiepaizhang.biz）的内容体系：以网络故障诊断百科为入口，结合代理客户端知识库与客观透明的机场品牌数据档案。';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="max-w-4xl mx-auto px-4 pb-16">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '关于本站' }]} />
+    <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 article-prose">
+      <h1 class="text-2xl sm:text-3xl font-bold text-[#173B57] mb-4">关于链接排障（Connection Diagnostics）</h1>
+      <p><strong>核心定位：</strong>故障诊断百科 + 网络客户端技术中心 + 网络服务评测实验室。</p>
+      <p>许多用户遇到「节点全部超时」「订阅更新失败」「显示已连接但无法访问网页」或「手机能连电脑不能连」时，第一反应往往是盲目更换服务商。实际上，超过半数的单端故障源于本地系统时间偏差、代理端口残留、虚拟网卡权限缺失、DNS 劫持环回或客户端内核过旧。<strong>链接排障（lianjiepaizhang.biz）</strong> 坚持“先定位自身环境，再核实线路质量”的顺序，把本地故障排查与商业品牌选型彻底拆分开来。</p>
+
+      <h2>一、三套独立内容体系与页面边界</h2>
+      <ul>
+        <li><strong>教程与故障诊断体系</strong>（<code>/troubleshooting/</code>、<code>/clients/</code>、<code>/guides/</code>、<code>/network/</code>）：按「症状 → 根因定位 → 检查动作 → 修复命令 → 复测验证」输出可直接复制落地的技术手册，不强插无关商业广告横幅。</li>
+        <li><strong>独立品牌评测与商业档案分离体系</strong>（<code>/reviews/</code> 与 <code>/brands/</code>、<code>/compare/</code>）：在 <code>/brands/</code> 结构化详表中完整保留全量价格、月折算成本与 14 项跨文档冲突记录；在 <code>/reviews/</code> 独立评测中心专注真实优缺点、采样时段局限与反直觉定价警告。</li>
+        <li><strong>预算测算与风险预警体系</strong>（<code>/recommend/</code>、<code>/pricing/</code>、<code>/vpn/</code>、<code>/risk/</code>）：在确认需要购买或替换服务商时，用纯本地可校验的数学单价（¥/GB）和第三方客户端兼容度作为主要筛选指标。</li>
+      </ul>
+
+      <h2>二、审校小组分工与内容生产机制</h2>
+      <p>全站内容由内部专业小组按职能交叉审校，而非自动采集或拼凑伪原创文本：</p>
+      <table>
+        <thead>
+          <tr><th>责任小组名称</th><th>主要负责范围</th><th>硬性约束边界</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>链接排障技术编辑组</strong></td><td>六大系统客户端、TUN/防火墙及全站基础排障条目</td><td>强制校验命令可执行性与官方 GitHub 发布渠道一致性</td></tr>
+          <tr><td><strong>链接排障品牌评测组 / 数据审校组</strong></td><td>23 篇独立品牌评测、9 篇横向对比与 32 家品牌档案</td><td>严禁使用虚构五星评分、禁止抹除跨文档价格与流量冲突</td></tr>
+          <tr><td><strong>网络与协议鉴定组 / 风控测试组</strong></td><td>IEPL/Reality/TLS 协议机制及 AI/流媒体解锁检验</td><td>严格区分 CLI 脚本探测与浏览器真人风控实操表现</td></tr>
+          <tr><td><strong>价格审计组 / 合规审校组</strong></td><td>年付折算倒挂核查、优惠码排除条款与外链规范审校</td><td>所有推广跳转 100% 强制附加 <code>rel="nofollow sponsored noopener"</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2>三、技术架构透明与零追踪原则</h2>
+      <p>本站采用纯静态预渲染（Astro Static Build）+ 本地静态分片全文检索（Pagefind）运行，全站 HTML 不注入 Google Analytics、百度统计或商业广告追踪像素，保证读者在访问与检索故障文档时零跨站跟踪。关于数据处理细节，可查阅 <a href="/privacy/">隐私与零追踪声明</a> 与 <a href="/contact/">勘误与联系说明</a>。</p>
+
+      <h2>四、相关站点规范入口</h2>
+      <ul>
+        <li><a href="/methodology/">测试方法与数据状态标准（8 级数据可信度标签）</a></li>
+        <li><a href="/editorial-standards/">编辑准则与冲突数据披露</a></li>
+        <li><a href="/disclosure/">商业合作与推广链接声明</a></li>
+        <li><a href="/corrections/">数据更正与更新机制</a></li>
+        <li><a href="/privacy/">隐私说明与本地无痕检索边界</a></li>
+        <li><a href="/contact/">数据勘误、版权下架与联系反馈</a></li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

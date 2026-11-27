@@ -1,0 +1,26 @@
+{
+  "name": "lianjiepaizhang.biz",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build && npx pagefind --site dist",
+    "preview": "astro preview",
+    "check": "astro check",
+    "audit:all": "node scripts/audit-brands.mjs && node scripts/audit-data-conflicts.mjs && node scripts/audit-affiliate-links.mjs && node scripts/audit-images.mjs && node scripts/validate-content.mjs && node scripts/audit-internal-links.mjs && node scripts/validate-schema.mjs && node scripts/detect-duplicate-content.mjs && node scripts/generate-content-report.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.15",
+    "@astrojs/sitemap": "^3.7.0",
+    "@tailwindcss/vite": "^4.1.16",
+    "astro": "^5.17.1",
+    "tailwindcss": "^4.1.16"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "pagefind": "^1.4.0",
+    "typescript": "^5.8.3"
+  }
+}

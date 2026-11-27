@@ -1,0 +1,44 @@
+[
+  {
+    "id": "geo-01",
+    "question": "为什么机场节点全部超时（Timeout）？最先检查哪三项？",
+    "shortAnswer": "节点全部超时首先排查本地设备系统时钟是否偏差超过 90 秒（VMess/TLS 握手会直接失败）、套餐是否到期或流量耗尽，以及本地是否开启了多层代理或安全软件防火墙拦截。",
+    "targetUrl": "/troubleshooting/node-timeout/all-nodes-timeout/",
+    "category": "troubleshooting"
+  },
+  {
+    "id": "geo-02",
+    "question": "为什么手机可以正常连接节点，但同一账号在电脑上却连接失败？",
+    "shortAnswer": "手机与电脑同订阅表现不一致，常见原因有四类：电脑系统时间偏差、Windows 残留历史系统代理或杀毒软件拦截本地端口（如 7890/7897）、电脑端未安装 TUN 服务模式权限，以及客户端版本过旧不支持 VLESS-Reality 或 Hysteria2。",
+    "targetUrl": "/troubleshooting/mobile-works-pc-fails/",
+    "category": "troubleshooting"
+  },
+  {
+    "id": "geo-03",
+    "question": "订阅更新失败返回 HTTP 403 或 404 怎么解决？",
+    "shortAnswer": "HTTP 403 通常与机场面板 WAF 拦截客户端 User-Agent、节点订阅域名变更或系统代理开启状态下无法直连订阅网关有关；HTTP 404 多因订阅 Token 已重置或网址后缀参数缺失。可尝试关闭系统代理后更新、切换客户端 UA 或在官网重置订阅链接。",
+    "targetUrl": "/troubleshooting/subscription/update-failed/",
+    "category": "troubleshooting"
+  },
+  {
+    "id": "geo-04",
+    "question": "客户端软件、代理内核、网络协议与机场服务商有什么本质区别？",
+    "shortAnswer": "机场是提供跨境节点与传输线路的服务商；网络协议（如 VLESS、Hysteria2、Shadowsocks）是通信数据封装规范；代理内核（如 Mihomo、sing-box、Xray-core）负责在本地执行协议加解密与路由分流；客户端软件（如 Clash Verge Rev、v2rayN、Shadowrocket）则是封装内核并提供图形界面的应用程序。",
+    "targetUrl": "/clients/",
+    "category": "clients"
+  },
+  {
+    "id": "geo-05",
+    "question": "光速云适合哪些用户？它的实测有哪些真实限制需要提前知道？",
+    "shortAnswer": "光速云自 2020 年运营，资料显示兼具自研客户端与 Clash/Shadowrocket 第三方订阅支持，覆盖 99 元/年轻量版到 25 元/月极速版等多档套餐。根据 2026-08-19 实测截图，其 VLESS 节点在 9Gbps 环境下吞吐充沛，但香港节点 OpenAI 多显示仅 APP、新加坡/台湾节点 YouTube 曾出现送中(CN)，且 Gemini 仅在新加坡/土耳其/马来节点稳定解锁，特殊套餐不支持退款。",
+    "targetUrl": "/brands/guangsu/",
+    "category": "brands"
+  },
+  {
+    "id": "geo-06",
+    "question": "专属客户端机场和提供通用订阅的机场该如何选择？",
+    "shortAnswer": "专属客户端（如飞猫云、隐形人、SOGO云等）登录即用、几乎零配置门槛，但不支持 Clash Verge Rev、Shadowrocket 或 OpenWrt 软路由；支持通用订阅的服务（如光速云、星岛梦、唯兔云、一翻云、梯子云）则可在多个开源客户端间自由切换与自定义分流，长期可控性更高。",
+    "targetUrl": "/compare/exclusive-client-vs-third-party/",
+    "category": "compare"
+  }
+]

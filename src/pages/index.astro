@@ -1,0 +1,449 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InteractiveDiagnostics from '../components/InteractiveDiagnostics.astro';
+import BrandCard from '../components/BrandCard.astro';
+import AffiliateCTA from '../components/AffiliateCTA.astro';
+import brandsData from '../data/brands.json';
+import geoQuestions from '../data/geo-questions.json';
+
+const title = '链接排障｜机场节点超时、连接失败、Clash 客户端故障排查与机场推荐';
+const description =
+  '链接排障提供机场连接失败、节点超时、订阅更新失败、DNS 异常、Clash Verge 等客户端故障诊断教程，并整理机场品牌评测、套餐价格、线路特点及网络服务选择指南。';
+
+const featuredBrands = brandsData.slice(0, 6);
+
+const quickFaults = [
+  { title: '节点全部超时（Timeout）', symptom: '延迟测试全部红色超时', cause: '系统时间偏差 / 流量耗尽 / 防火墙拦截', href: '/troubleshooting/node-timeout/all-nodes-timeout/', status: '高频 P0' },
+  { title: '订阅更新失败（403 / 404）', symptom: '拉取配置报错或节点列表为空', cause: '代理回环 / UA 拦截 / Token 过期', href: '/troubleshooting/subscription/update-failed/', status: '高频 P0' },
+  { title: '显示已连接却打不开网页', symptom: '节点有延迟但浏览器无响应', cause: '系统代理未生效 / 端口冲突 / DNS 污染', href: '/troubleshooting/connected-no-internet/', status: '高频 P0' },
+  { title: 'Clash Verge / v2rayN 闪退', symptom: '软件打不开或内核启动失败', cause: '缺少运行库 / YAML 缩进错误 / 架构不匹配', href: '/troubleshooting/client-crash-launch/', status: '客户端' },
+  { title: 'TUN 虚拟网卡与 DNS 异常', symptom: '开启 TUN 断网或域名解析错乱', cause: '未装服务模式 / Fake-IP 网段冲突', href: '/troubleshooting/tun-mode-failure/', status: '进阶排查' },
+  { title: '手机能连但电脑不能连', symptom: '同订阅移动端正常而 PC 失败', cause: '时间差 / 杀软拦截 / 残余历史系统代理', href: '/troubleshooting/mobile-works-pc-fails/', status: '跨端差异' },
+];
+
+const osCards = [
+  { name: 'Windows 客户端', clients: 'Clash Verge Rev · v2rayN · FlClash', href: '/clients/windows/', tag: '桌面主流' },
+  { name: 'Android 客户端', clients: 'v2rayNG · FlClash · Hiddify · Karing', href: '/clients/android/', tag: '移动开源' },
+  { name: 'iOS / iPadOS 客户端', clients: 'Shadowrocket · Stash · Karing · Surge', href: '/clients/ios/', tag: '外区商店' },
+  { name: 'macOS 客户端', clients: 'Clash Verge Rev · Clash Nyanpasu · Surge Mac', href: '/clients/macos/', tag: 'Apple 芯片区分' },
+  { name: 'Linux 客户端', clients: 'Clash Verge Rev · FlClash · v2rayA', href: '/clients/linux/', tag: 'DEB/RPM/AppImage' },
+  { name: 'OpenWrt 软路由', clients: 'OpenClash · PassWall2 · Nikki · HomeProxy', href: '/clients/openwrt/', tag: '网关透明代理' },
+];
+
+const siteSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: '链接排障 Connection Diagnostics',
+    url: 'https://lianjiepaizhang.biz',
+    logo: 'https://lianjiepaizhang.biz/images/site-avatar.jpg',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: '链接排障',
+    alternateName: 'Connection Diagnostics',
+    url: 'https://lianjiepaizhang.biz',
+    description,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: 'https://lianjiepaizhang.biz/search/?q={search_term_string}',
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: geoQuestions.slice(0, 5).map((q) => ({
+      '@type': 'Question',
+      name: q.question,
+      acceptedAnswer: { '@type': 'Answer', text: q.shortAnswer },
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} structuredData={siteSchemas}>
+  <!-- Section 2 & 3: Hero 左侧定位文案搜索 + 右侧原创网络连接诊断示意图 -->
+  <section class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-10 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-medium text-[#173B57]">
+          <span class="w-2 h-2 rounded-full bg-[#16A34A]"></span>
+          <span>故障诊断百科 × 客户端技术中心 × 服务商评测实验室</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-bold text-[#173B57] tracking-tight leading-tight">
+          网络连接故障排查与机场使用指南
+        </h1>
+
+        <p class="text-base font-semibold text-[#2563EB]">
+          「连接有问题，先找到原因。」
+        </p>
+
+        <p class="text-sm text-slate-600 leading-relaxed">
+          节点全部超时、订阅更新报 403、显示已连接却打不开网页、或是手机能连电脑却报错——先定位问题出在设备系统、客户端内核、本地网络还是服务商线路，再决定如何修复或替换服务。
+        </p>
+
+        <!-- 全站搜索框（跳转至 Pagefind 全文检索） -->
+        <form action="/search/" method="get" class="flex flex-col sm:flex-row gap-2 pt-1">
+          <label for="hero-search-input" class="sr-only">搜索故障现象、客户端或机场品牌</label>
+          <input
+            id="hero-search-input"
+            name="q"
+            type="search"
+            placeholder="输入报错或关键词，如：节点超时、403、Clash Verge、光速云..."
+            class="flex-1 px-4 py-2.5 text-sm border border-slate-300 rounded-lg bg-slate-50 focus:bg-white text-slate-900"
+          />
+          <button
+            type="submit"
+            class="px-5 py-2.5 text-sm font-semibold text-white bg-[#173B57] hover:bg-[#0F293D] rounded-lg transition-colors shrink-0"
+          >
+            全站搜索
+          </button>
+        </form>
+
+        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 pt-1">
+          <span>高频直达：</span>
+          <a href="/diagnostics/" class="text-[#2563EB] font-medium hover:underline">5步故障自查台</a>
+          <a href="/troubleshooting/node-timeout/all-nodes-timeout/" class="hover:text-[#173B57] underline">节点全超时</a>
+          <a href="/clients/clash-verge/" class="hover:text-[#173B57] underline">Clash Verge Rev</a>
+          <a href="/brands/" class="hover:text-[#173B57] underline">32家品牌库</a>
+        </div>
+      </div>
+
+      <!-- Hero 右侧：原创网络连接链路诊断示意图 -->
+      <div class="lg:col-span-6">
+        <div class="bg-[#0B1522] border border-[#1E324A] rounded-2xl p-5 text-slate-200 shadow-lg">
+          <div class="flex items-center justify-between border-b border-[#1E324A] pb-3 mb-4">
+            <span class="text-[11px] uppercase tracking-wider text-sky-300 mono-num font-semibold">
+              Connection Diagnostic Chain · 链路分层排障视图
+            </span>
+            <span class="text-[11px] text-emerald-400 mono-num">4-Layer Isolation</span>
+          </div>
+
+          <svg viewBox="0 0 640 280" class="w-full h-auto" role="img" aria-label="网络连接四层排障链路示意图：终端系统与时间、代理客户端与内核、传输线路与中转、目标服务与风控">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+              </marker>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="0" y1="70" x2="640" y2="70" stroke="#1E324A" stroke-dasharray="4 4" />
+            <line x1="0" y1="140" x2="640" y2="140" stroke="#1E324A" stroke-dasharray="4 4" />
+            <line x1="0" y1="210" x2="640" y2="210" stroke="#1E324A" stroke-dasharray="4 4" />
+
+            <!-- Node 1: 设备与时间 -->
+            <rect x="16" y="34" width="136" height="106" rx="10" fill="#101E30" stroke="#2563EB" stroke-width="1.5" />
+            <text x="28" y="56" fill="#94A3B8" font-size="10" font-family="monospace">01 / OS &amp; CLOCK</text>
+            <text x="28" y="78" fill="#FFFFFF" font-size="13" font-weight="bold">终端系统层</text>
+            <text x="28" y="98" fill="#CBD5E1" font-size="10">• 系统时间误差 &lt; 90s</text>
+            <text x="28" y="114" fill="#CBD5E1" font-size="10">• 系统代理/杀软拦截</text>
+            <text x="28" y="130" fill="#38BDF8" font-size="10">→ 排查闪退/跨端差异</text>
+
+            <!-- Arrow 1 -->
+            <line x1="152" y1="87" x2="174" y2="87" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow)" />
+
+            <!-- Node 2: 客户端与内核 -->
+            <rect x="176" y="34" width="136" height="106" rx="10" fill="#101E30" stroke="#16A34A" stroke-width="1.5" />
+            <text x="188" y="56" fill="#94A3B8" font-size="10" font-family="monospace">02 / CLIENT &amp; CORE</text>
+            <text x="188" y="78" fill="#FFFFFF" font-size="13" font-weight="bold">客户端与内核</text>
+            <text x="188" y="98" fill="#CBD5E1" font-size="10">• Mihomo / sing-box</text>
+            <text x="188" y="114" fill="#CBD5E1" font-size="10">• TUN / DNS Fake-IP</text>
+            <text x="188" y="130" fill="#4ADE80" font-size="10">→ 排查订阅/无网/端口</text>
+
+            <!-- Arrow 2 -->
+            <line x1="312" y1="87" x2="334" y2="87" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow)" />
+
+            <!-- Node 3: 线路与机场 -->
+            <rect x="336" y="34" width="136" height="106" rx="10" fill="#101E30" stroke="#D97706" stroke-width="1.5" />
+            <text x="348" y="56" fill="#94A3B8" font-size="10" font-family="monospace">03 / TRANSIT &amp; ISP</text>
+            <text x="348" y="78" fill="#FFFFFF" font-size="13" font-weight="bold">跨境传输层</text>
+            <text x="348" y="98" fill="#CBD5E1" font-size="10">• BGP 入口 / IEPL专线</text>
+            <text x="348" y="114" fill="#CBD5E1" font-size="10">• 套餐余量 / 晚高峰QoS</text>
+            <text x="348" y="130" fill="#FBBF24" font-size="10">→ 排查超时/卡顿/跑路</text>
+
+            <!-- Arrow 3 -->
+            <line x1="472" y1="87" x2="494" y2="87" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow)" />
+
+            <!-- Node 4: 目标与风控 -->
+            <rect x="496" y="34" width="128" height="106" rx="10" fill="#101E30" stroke="#64748B" stroke-width="1.5" />
+            <text x="508" y="56" fill="#94A3B8" font-size="10" font-family="monospace">04 / TARGET IP</text>
+            <text x="508" y="78" fill="#FFFFFF" font-size="13" font-weight="bold">目标服务层</text>
+            <text x="508" y="98" fill="#CBD5E1" font-size="10">• ChatGPT / Gemini</text>
+            <text x="508" y="114" fill="#CBD5E1" font-size="10">• Netflix / YouTube</text>
+            <text x="508" y="130" fill="#E2E8F0" font-size="10">→ 区分IP风控与断网</text>
+
+            <!-- Bottom Diagnostic Verdict Bar -->
+            <rect x="16" y="166" width="608" height="92" rx="10" fill="#0F2336" stroke="#1E324A" />
+            <text x="32" y="190" fill="#38BDF8" font-size="11" font-weight="bold" font-family="monospace">DIAGNOSTIC RULE OF THUMB · 分层隔离原则</text>
+            <text x="32" y="214" fill="#E2E8F0" font-size="11">1. 换手机热点能连 → 排查本地宽带/光猫/路由；  2. 换节点能连 → 单节点维护或落地 IP 被目标风控；</text>
+            <text x="32" y="236" fill="#CBD5E1" font-size="11">3. 全部节点超时且面板正常 → 检查电脑时钟/防火墙/旧内核；  4. 面板失联且多地超时 → 参考风险与替代方案。</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: 六大常见连接故障快速入口 -->
+  <section class="max-w-7xl mx-auto px-4 pt-12">
+    <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] mono-num">01 / Quick Fault Entry</span>
+        <h2 class="text-2xl font-bold text-[#173B57] mt-1">六大常见连接故障快速入口</h2>
+      </div>
+      <a href="/troubleshooting/" class="text-xs font-semibold text-[#2563EB] hover:underline">查看全部故障排查文章 →</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {quickFaults.map((item) => (
+        <a
+          href={item.href}
+          class="group bg-white border border-slate-200 rounded-xl p-5 hover:border-[#2563EB] hover:shadow-xs transition-all flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] px-2 py-0.5 bg-red-50 text-[#DC2626] border border-red-200 rounded font-medium mono-num">
+                {item.status}
+              </span>
+              <span class="text-xs text-slate-400 group-hover:text-[#2563EB]">立即排查 →</span>
+            </div>
+            <h3 class="text-base font-bold text-[#173B57] group-hover:text-[#2563EB]">{item.title}</h3>
+            <p class="text-xs text-slate-600 mt-1.5">典型表现：{item.symptom}</p>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-3 pt-2.5 border-t border-slate-100">
+            高频成因：{item.cause}
+          </p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Section 5: 交互式连接故障诊断中心 -->
+  <section class="max-w-7xl mx-auto px-4 pt-12">
+    <InteractiveDiagnostics compact={true} />
+  </section>
+
+  <!-- Section 6: 热门故障排查文章 -->
+  <section class="max-w-7xl mx-auto px-4 pt-12">
+    <div class="flex items-end justify-between gap-3 mb-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] mono-num">02 / Core Troubleshooting</span>
+        <h2 class="text-2xl font-bold text-[#173B57] mt-1">热门故障排查与深度诊断指南</h2>
+      </div>
+      <a href="/troubleshooting/" class="text-xs font-semibold text-[#2563EB] hover:underline">故障排查百科 →</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      {[
+        { title: '部分节点超时与切换网络后失效', href: '/troubleshooting/node-timeout/partial-timeout/', desc: '区分单节点维护、测速 URL 误报与运营商 QoS。' },
+        { title: 'DNS 解析错误与 Fake-IP 冲突', href: '/troubleshooting/dns/resolution-failure/', desc: '解决域名可解析但无法建立连接的底层 DNS 故障。' },
+        { title: '系统代理残留与 7890/7897 端口冲突', href: '/troubleshooting/system-proxy-conflict/', desc: '修复关闭客户端后电脑整体断网及多软件抢端口问题。' },
+        { title: '网速过慢、晚高峰卡顿与频繁断线', href: '/troubleshooting/slow-speed-evening-peak/', desc: '定位规则未分流、UDP 限速与中转线路过载原因。' },
+      ].map((post) => (
+        <a href={post.href} class="bg-white border border-slate-200 rounded-xl p-4 hover:border-[#2563EB] transition-colors">
+          <h3 class="text-sm font-bold text-[#173B57] mb-1.5">{post.title}</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">{post.desc}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Section 7: 六大操作系统客户端导航 -->
+  <section class="max-w-7xl mx-auto px-4 pt-12">
+    <div class="flex items-end justify-between gap-3 mb-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] mono-num">03 / Client Matrix by OS</span>
+        <h2 class="text-2xl font-bold text-[#173B57] mt-1">六大操作系统代理客户端导航</h2>
+      </div>
+      <a href="/clients/" class="text-xs font-semibold text-[#2563EB] hover:underline">全部客户端软件库 →</a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {osCards.map((os) => (
+        <a href={os.href} class="bg-white border border-slate-200 rounded-xl p-4 hover:border-[#2563EB] transition-all flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-medium text-[#2563EB] bg-blue-50 px-2 py-0.5 rounded">{os.tag}</span>
+            <h3 class="text-base font-bold text-[#173B57] mt-2">{os.name}</h3>
+            <p class="text-xs text-slate-600 mt-1">{os.clients}</p>
+          </div>
+          <span class="text-slate-400 text-sm">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Section 8 & 9: 最新客户端教程 + 网络技术知识专题 -->
+  <section class="max-w-7xl mx-auto px-4 pt-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-[#173B57]">客户端配置与分层使用教程</h2>
+        <a href="/guides/" class="text-xs text-[#2563EB] font-medium hover:underline">全部教程 →</a>
+      </div>
+      <ul class="space-y-3 text-sm">
+        <li><a href="/guides/airport-subscription/" class="font-medium text-slate-800 hover:text-[#2563EB] block">机场订阅导入全流程指南（新手必读）</a><span class="text-xs text-slate-500">区分 Clash YAML、Base64 与专属客户端差异</span></li>
+        <li><a href="/guides/clash-config/" class="font-medium text-slate-800 hover:text-[#2563EB] block">Clash Verge Rev 规则模式与覆写配置</a><span class="text-xs text-slate-500">Mihomo 内核设置、服务模式安装与更新技巧</span></li>
+        <li><a href="/guides/shadowrocket-guide/" class="font-medium text-slate-800 hover:text-[#2563EB] block">Shadowrocket 小火箭 iOS 配置与路由策略</a><span class="text-xs text-slate-500">外区 Apple ID 安全登录提醒与防锁机原则</span></li>
+        <li><a href="/guides/tun-mode/" class="font-medium text-slate-800 hover:text-[#2563EB] block">TUN 虚拟网卡模式原理与适用场景（进阶）</a><span class="text-xs text-slate-500">解决终端命令行、游戏与非系统代理软件无法走代理</span></li>
+      </ul>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-6">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-[#173B57]">网络线路与核心技术百科</h2>
+        <a href="/network/" class="text-xs text-[#2563EB] font-medium hover:underline">技术百科 →</a>
+      </div>
+      <ul class="space-y-3 text-sm">
+        <li><a href="/network/iepl/" class="font-medium text-slate-800 hover:text-[#2563EB] block">IEPL 国际以太网专线原理与公网中转对比</a><span class="text-xs text-slate-500">为什么专线能明显改善晚高峰丢包与抖动</span></li>
+        <li><a href="/network/native-ip/" class="font-medium text-slate-800 hover:text-[#2563EB] block">原生 IP、广播 IP 与机房 IP 的区别</a><span class="text-xs text-slate-500">解释 Netflix 仅自制剧、YouTube 送中与 AI 风控成因</span></li>
+        <li><a href="/network/node-multiplier/" class="font-medium text-slate-800 hover:text-[#2563EB] block">节点倍率（0.5x / 1x / 2x）计算机制</a><span class="text-xs text-slate-500">警惕低月费套餐通过高倍率快速消耗流量</span></li>
+        <li><a href="/network/dns-principle/" class="font-medium text-slate-800 hover:text-[#2563EB] block">DNS 污染、DoH 与 Fake-IP 底层解析原理</a><span class="text-xs text-slate-500">理解客户端如何避免国内网站误走海外链路</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Section 10: 机场品牌数据库精选卡片 -->
+  <section class="max-w-7xl mx-auto px-4 pt-12">
+    <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] mono-num">04 / Airport Brand Database</span>
+        <h2 class="text-2xl font-bold text-[#173B57] mt-1">机场品牌数据库精选档案（已收录 {brandsData.length} 家）</h2>
+        <p class="text-xs text-slate-500 mt-1">前列品牌按商业编辑展示顺序排列，非独立测速排名；所有冲突字段均保留原样标注。</p>
+      </div>
+      <a href="/brands/" class="text-xs font-semibold text-[#2563EB] hover:underline">筛选全部 {brandsData.length} 个品牌 →</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {featuredBrands.map((brand) => (
+        <BrandCard brand={brand} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Section 11: 光速云主推品牌介绍 -->
+  <section class="max-w-7xl mx-auto px-4 pt-12">
+    <div class="observatory-panel rounded-2xl p-6 sm:p-8 shadow-md">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#1E324A]">
+        <div class="flex items-center gap-3">
+          <img src="/brand-logos/guangsu.png" alt="光速云 Logo" width="48" height="48" class="w-12 h-12 rounded-xl object-cover border border-slate-700" />
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-sky-300 mono-num block">Featured Partner Profile · 主推合作服务商</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">光速云（2020 年起运营 · 实测图归档品牌）</h2>
+          </div>
+        </div>
+        <a href="/brands/guangsu/" class="px-4 py-2 text-xs font-semibold text-white bg-[#2563EB] hover:bg-blue-500 rounded-lg transition-colors">
+          查看光速云万字深度档案 →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
+        <div class="lg:col-span-7 space-y-3 text-xs sm:text-sm text-slate-300">
+          <p>
+            光速云主打 <strong class="text-white">IEPL 专线 + 企业级内网专线</strong> 与 VLESS 协议（2026-08-19 MiaoKo 实测包中亦包含 Shadowsocks 与 AnyTLS 节点），兼顾<strong class="text-white">自研客户端</strong>与<strong class="text-white">Clash / Shadowrocket 第三方订阅导入</strong>，覆盖香港、台湾、日本、新加坡、美国等 11+ 地区。
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-300">
+            <li>套餐覆盖 99 元/年轻量版、147 元 247GB 永久包到 25 元/月 168GB 极速版及多档大流量方案。</li>
+            <li>2026-08-19 珠海联通 9Gbps VLESS 测速显示香港节点均速 375–424 MB/s，新加坡 219–315 MB/s。</li>
+            <li>客观限制提示：香港节点 OpenAI 多显示仅 APP(HK)，新加坡/台湾 YouTube 实测曾出现送中，Gemini 仅在新加坡/土耳其/马来节点解锁，且特殊套餐不支持退款。</li>
+          </ul>
+          <p class="text-[11px] text-amber-300">
+            文档冲突已核查记录：主推摘要（59GB/月）与套餐表（69GB/月）、4档与7档数量差异均在详情页透明展示。
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 space-y-3">
+          <div class="observatory-card rounded-xl p-4 text-xs space-y-2">
+            <div class="flex justify-between border-b border-[#1E324A] pb-2">
+              <span class="text-slate-400">新人优惠码</span>
+              <span class="text-amber-300 font-bold mono-num">AMM</span>
+            </div>
+            <div class="flex justify-between border-b border-[#1E324A] pb-2">
+              <span class="text-slate-400">入门年付 / 常规月付</span>
+              <span class="text-white mono-num">¥99/年 · ¥25/月起</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">原始图片证据</span>
+              <span class="text-emerald-400 mono-num">6 份实测截图已归档</span>
+            </div>
+          </div>
+          <AffiliateCTA slug="guangsu" buttonLabel="访问光速云注册页面" compact={true} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 12 & 13 & 14: 对比中心 + 风险情报 + AI与流媒体 -->
+  <section class="max-w-7xl mx-auto px-4 pt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6">
+      <span class="text-xs font-bold text-[#2563EB] mono-num">05 / Comparison Lab</span>
+      <h2 class="text-lg font-bold text-[#173B57] mt-1 mb-3">热门品牌横向对比</h2>
+      <ul class="space-y-2.5 text-xs">
+        <li><a href="/compare/guangsu-vs-feimao/" class="text-[#173B57] font-semibold hover:text-[#2563EB]">光速云 vs 飞猫云：双支持 vs 专属端</a></li>
+        <li><a href="/compare/guangsu-vs-muguang/" class="text-[#173B57] font-semibold hover:text-[#2563EB]">光速云 vs 暮光加速：专线 vs BGP</a></li>
+        <li><a href="/compare/guangsu-vs-xingdaomeng/" class="text-[#173B57] font-semibold hover:text-[#2563EB]">光速云 vs 星岛梦：2020老牌对比</a></li>
+        <li><a href="/compare/guangsu-vs-weifeng/" class="text-[#173B57] font-semibold hover:text-[#2563EB]">光速云 vs 微风网络：入门年付成本</a></li>
+        <li><a href="/compare/guangsu-vs-xiaoming/" class="text-[#173B57] font-semibold hover:text-[#2563EB]">光速云 vs 小明Cloud：实测与重复数据核查</a></li>
+      </ul>
+      <a href="/compare/" class="inline-block mt-4 text-xs font-semibold text-[#2563EB] hover:underline">进入服务对比中心 →</a>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-6">
+      <span class="text-xs font-bold text-[#DC2626] mono-num">06 / Risk &amp; Alternatives</span>
+      <h2 class="text-lg font-bold text-[#173B57] mt-1 mb-3">风险情报与服务替代</h2>
+      <ul class="space-y-2.5 text-xs">
+        <li><a href="/risk/runaway-risk/" class="text-[#173B57] font-semibold hover:text-[#2563EB]">机场跑路前兆与失联应急检查清单</a></li>
+        <li><a href="/risk/annual-plan-risk/" class="text-[#173B57] font-semibold hover:text-[#2563EB]">为什么新机场不建议直接购入大额年付？</a></li>
+        <li><a href="/risk/client-download-security/" class="text-[#173B57] font-semibold hover:text-[#2563EB]">谨防第三方商店仿冒 NekoBox / Clash 客户端</a></li>
+        <li><a href="/risk/alternatives/" class="text-[#173B57] font-semibold hover:text-[#2563EB]">原服务异常时的安全替代筛选原则</a></li>
+      </ul>
+      <a href="/risk/" class="inline-block mt-4 text-xs font-semibold text-[#2563EB] hover:underline">查看风险情报专题 →</a>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-6">
+      <span class="text-xs font-bold text-[#16A34A] mono-num">07 / AI &amp; Streaming</span>
+      <h2 class="text-lg font-bold text-[#173B57] mt-1 mb-3">AI 与流媒体连接专题</h2>
+      <ul class="space-y-2.5 text-xs">
+        <li><a href="/services/chatgpt/" class="text-[#173B57] font-semibold hover:text-[#2563EB]">ChatGPT 无法登录、风控拦截与地区排查</a></li>
+        <li><a href="/services/gemini/" class="text-[#173B57] font-semibold hover:text-[#2563EB]">Gemini Something went wrong 与港台限制</a></li>
+        <li><a href="/services/netflix-unlock/" class="text-[#173B57] font-semibold hover:text-[#2563EB]">Netflix 自制剧 vs 原生全片库识别机制</a></li>
+        <li><a href="/services/youtube-buffering/" class="text-[#173B57] font-semibold hover:text-[#2563EB]">YouTube 送中(CN)成因与缓冲卡顿排查</a></li>
+      </ul>
+      <a href="/services/" class="inline-block mt-4 text-xs font-semibold text-[#2563EB] hover:underline">查看 AI 与流媒体诊断 →</a>
+    </div>
+  </section>
+
+  <!-- Section 15: 常见问题与网站编辑原则 -->
+  <section class="max-w-7xl mx-auto px-4 py-12">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] mono-num">Editorial Principles</span>
+          <h2 class="text-2xl font-bold text-[#173B57] mt-1 mb-3">网站编辑原则与常见问题</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            链接排障坚持「故障诊断优先、实测证据可溯源、冲突数据透明披露」三项底线。我们不把所有连接失败都归因于服务商，也不会编造任何未测速或未核实的参数。
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <a href="/methodology/" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-[#173B57] font-medium rounded-lg">测试与数据状态规范</a>
+            <a href="/disclosure/" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-[#173B57] font-medium rounded-lg">商业推广关系披露</a>
+            <a href="/editorial-standards/" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-[#173B57] font-medium rounded-lg">编辑审校标准</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-3">
+          {geoQuestions.map((item) => (
+            <details class="group border border-slate-200 rounded-xl p-4 bg-slate-50/60">
+              <summary class="font-semibold text-sm text-[#173B57] cursor-pointer list-none flex items-center justify-between gap-2">
+                <span>{item.question}</span>
+                <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">{item.shortAnswer}</p>
+              <a href={item.targetUrl} class="inline-block mt-2 text-xs font-medium text-[#2563EB] hover:underline">
+                查看完整技术解析 →
+              </a>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

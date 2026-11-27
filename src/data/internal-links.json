@@ -1,0 +1,23 @@
+{
+  "hubLinks": {
+    "troubleshooting": [
+      { "label": "交互式故障自查诊断中心", "href": "/diagnostics/" },
+      { "label": "Clash Verge Rev 下载与配置", "href": "/clients/clash-verge/" },
+      { "label": "Fake-IP 与 DNS 配置教程", "href": "/guides/dns-config/" },
+      { "label": "IEPL 与中转线路技术区别", "href": "/network/iepl/" },
+      { "label": "如何选择替代服务商", "href": "/recommend/" }
+    ],
+    "clients": [
+      { "label": "机场订阅导入全流程教程", "href": "/guides/airport-subscription/" },
+      { "label": "TUN 模式异常排查指南", "href": "/troubleshooting/tun-mode-failure/" },
+      { "label": "支持第三方订阅的品牌筛选", "href": "/brands/?sub=third_party" },
+      { "label": "客户端下载安全与假冒预警", "href": "/risk/client-download-security/" }
+    ],
+    "brands": [
+      { "label": "主推：光速云深度档案与实测图", "href": "/brands/guangsu/" },
+      { "label": "跨品牌服务横向对比中心", "href": "/compare/" },
+      { "label": "月付 vs 年付真实成本换算", "href": "/pricing/" },
+      { "label": "机场跑路预警与替代迁移", "href": "/risk/alternatives/" }
+    ]
+  }
+}

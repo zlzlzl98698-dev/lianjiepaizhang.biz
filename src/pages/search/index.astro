@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+
+const title = '全站全文检索｜链接排障';
+const description = '使用 Pagefind 静态全文检索引擎检索链接排障全部故障教程、客户端软件文档、网络技术百科与 32 家机场品牌档案。';
+---
+
+<BaseLayout title={title} description={description} noindex={true}>
+  <div class="max-w-4xl mx-auto px-4 pb-16">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '全站搜索' }]} />
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+      <h1 class="text-2xl font-bold text-[#173B57] mb-2">全站知识库与品牌检索</h1>
+      <p class="text-xs text-slate-500 mb-6">
+        基于 Pagefind 静态索引构建，可检索故障错误代码（如 403、timeout、TUN）、客户端软件与 32 家品牌档案。
+      </p>
+
+      <div id="search-container" class="min-h-[240px]"></div>
+    </div>
+  </div>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof PagefindUI !== 'undefined') {
+        const ui = new PagefindUI({
+          element: '#search-container',
+          showSubResults: true,
+          translations: {
+            placeholder: '搜索故障现象、客户端或品牌名称...',
+            zero_results: '未找到与“[SEARCH_TERM]”相关的页面，请尝试更短的关键词或前往 /diagnostics/ 进行症状自查。',
+          },
+        });
+        const q = new URLSearchParams(window.location.search).get('q');
+        if (q) {
+          ui.triggerSearch(q);
+        }
+      } else {
+        document.getElementById('search-container').innerHTML =
+          '<p class="text-sm text-amber-700 bg-amber-50 p-4 rounded-lg border border-amber-200">本地开发模式未生成 Pagefind 索引，执行 <code>npm run build</code> 构建后即可在预览或 Apache 生产环境完整检索。</p>';
+      }
+    });
+  </script>
+</BaseLayout>

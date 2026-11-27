@@ -1,0 +1,125 @@
+---
+import { getCollection } from 'astro:content';
+import PillarDeepLayout from '../../components/PillarDeepLayout.astro';
+import clientsData from '../../data/clients.json';
+import * as pillarMd from '../../data/pillars/clients.md';
+
+const osGuides = (await getCollection('clients')).sort((a, b) => a.data.order - b.data.order);
+const subLinks = [
+  ...osGuides.map((g) => ({
+    title: g.data.h1,
+    description: g.data.description,
+    href: `/clients/${g.id}/`,
+    badge: g.data.categoryLabel,
+    updatedDate: g.data.updatedDate,
+  })),
+  ...clientsData.slice(0, 12).map((c) => ({
+    title: `${c.name} 技术档案与排错`,
+    description: `${c.entityType} · 支持 ${c.platforms.join('/')} · ${c.versionNote}`,
+    href: `/clients/${c.slug}/`,
+    badge: c.entityType,
+    updatedDate: c.updatedAt,
+  })),
+];
+
+const headings = pillarMd.getHeadings();
+const PillarContent = pillarMd.Content;
+
+const faqs = [
+  {
+    question: '下载安装了 Clash Verge Rev 或 Shadowrocket 就能直接免费翻墙了吗？',
+    answer: '不能。所有第三方开源/商业客户端软件都只是空壳本地调度工具，自身不提供任何服务器节点，必须配合机场服务商提供的兼容订阅链接（或自建节点）才能连接海外网络。',
+  },
+  {
+    question: 'Clash for Windows、ClashX 停更后应该迁移到哪款软件？',
+    answer: 'Windows、macOS 和 Linux 桌面端首选开源活跃的 Clash Verge Rev 或 FlClash（底层均为 Mihomo 内核），旧款停更客户端由于内核过老，已无法加载现代 VLESS-Reality 与 Hysteria2 节点且存在安全风险。',
+  },
+  {
+    question: 'Clash Verge Rev、Mihomo 和 VLESS 之间是什么关系？',
+    answer: 'Clash Verge Rev 是桌面图形客户端软件；Mihomo（原 Clash.Meta）是软件内部调用的核心代理引擎；VLESS 则是节点通信的网络传输协议。三者分属应用层、内核层与协议层，不能混为一谈。',
+  },
+  {
+    question: 'iOS 端的 Shadowrocket、Stash 和 Quantumult X 需要花钱吗？有没有免费的合法替代？',
+    answer: 'Shadowrocket、Stash 和 Quantumult X 在外区 App Store 均为一次性付费软件（Surge 含高阶内购）。如果不想付费，可以选择 Karing、Hiddify、Clash Mi 或 Streisand 等免费上架客户端。',
+  },
+  {
+    question: '用共享外区 Apple ID 下载小火箭时，为什么绝对不能在手机「设置」里登录？',
+    answer: '一旦把他人账号登录进手机主设置（iCloud），账号持有者就能通过“查找我的 iPhone”远程锁定甚至抹除你的设备。正确做法是仅在「App Store」右上角头像内退出原账号登录下载，下完立刻退出。',
+  },
+  {
+    question: 'NekoBox for Android 在 Google Play 里能直接下载吗？',
+    answer: '绝对不要！原项目文档明确警示维护资源有限，且 Google Play 上以 NekoBox 名称存在的版本已被第三方控制。安卓用户建议直接从 GitHub Releases 下载 v2rayNG、FlClash、Hiddify 或 Karing。',
+  },
+  {
+    question: 'OpenWrt 软路由安装 Nikki 为什么一直报依赖或架构错误？',
+    answer: 'Nikki 项目明确要求 OpenWrt 24.10 及以上版本固件（使用新版 fw4/nftables 架构）。若路由器停留在 22.03/23.05 等旧固件，应选择 OpenClash 或 PassWall2，并确认同一路由不要同时启用两个代理插件。',
+  },
+  {
+    question: 'macOS 用户下载安装包总提示“已损坏”或选错芯片包怎么辨别？',
+    answer: '点击左上角苹果图标「关于本机」：M1/M2/M3/M4 芯片下载 arm64/aarch64 包；Intel 芯片下载 x64/x86_64 包。确认下载自官方 GitHub Releases 后，在系统「隐私与安全性」点击“仍要打开”即可。',
+  },
+  {
+    question: '为什么在百度/必应搜到的“Clash 官网”下载软件被杀毒软件报木马？',
+    answer: '开源代理客户端没有国内中文官方下载站，搜索引擎前排大量中文下载站曾多次曝出捆绑窃密木马。请务必通过 GitHub Releases 官方仓库核对发布者后下载。',
+  },
+  {
+    question: '如果我的机场只提供官方自研客户端，还能用本页介绍的这些开源软件吗？',
+    answer: '不行。例如飞猫云、隐形人、Firefly、SOGO云、闪跃、全球云等仅支持专属客户端登录，不提供第三方订阅链接，因此无法导入 Clash Verge Rev、Shadowrocket 或 OpenWrt。',
+  },
+];
+---
+
+<PillarDeepLayout
+  title="代理客户端软件与核心技术库｜Mihomo 与 sing-box"
+  description="覆盖 Windows、Android、iOS、macOS、Linux 与 OpenWrt 六大系统，整理 24 款客户端软件与代理内核实体档案、兼容矩阵、官方获取方式与安全避坑提醒。"
+  h1="代理客户端软件、代理内核与全平台选型技术中心"
+  eyebrow="Pillar 05 · Client Software & Proxy Cores"
+  sectionName="客户端软件"
+  intro="严格区分客户端软件（如 Clash Verge Rev、Shadowrocket）、代理内核（Mihomo、sing-box）、网络协议（VLESS、Hysteria2）与服务品牌。帮助不同操作系统用户快速匹配安全、持续维护的软件工具。"
+  quickAnswer="各平台当前稳妥首选：Windows / macOS / Linux 首推 Clash Verge Rev（Mihomo 内核）或 v2rayN / FlClash（无桌面 Linux 主机首选 v2rayA）；Android 首推 v2rayNG、FlClash、Hiddify 或 Karing（切勿用 Google Play 假冒 NekoBox）；iOS 外区付费选 Shadowrocket/Stash，免费选 Karing/Streisand；OpenWrt 选 OpenClash/PassWall2（24.10+ 可选 Nikki）。"
+  headings={headings}
+  subLinks={subLinks}
+  subLinksHeading="六大操作系统专题与核心客户端实体档案"
+  faqs={faqs}
+  sources={['第三方代理客户端.txt', 'MetaCubeX / SagerNet / 2dust / Clash Verge Rev 官方文档']}
+  ctaLink={{ label: '使用客户端平台兼容性快速查询器', href: '/diagnostics/#tools' }}
+  crossLinks={[
+    { label: '使用教程中心', href: '/guides/', reason: '按新手/进阶/技术层级学习订阅导入、规则分流与 TUN 模式' },
+    { label: '故障排查中心', href: '/troubleshooting/', reason: '解决客户端打不开、闪退、TUN 启动失败与端口占用' },
+    { label: '支持第三方订阅的机场筛选', href: '/brands/?sub=third_party', reason: '排查掉不支持开源客户端的纯专属端机场' },
+  ]}
+>
+  <!-- 保留全部 24 款客户端与内核实体交互总览 -->
+  <section slot="top-module" class="bg-white border border-slate-200 rounded-2xl p-6 mb-6">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <h2 class="text-lg font-bold text-[#173B57]">客户端与核心实体快速直达（共收录 {clientsData.length} 款）</h2>
+      <a href="/risk/client-download-security/" class="text-xs font-semibold text-[#DC2626] hover:underline">
+        必读：防山寨下载站与 NekoBox 安全警告 →
+      </a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      {clientsData.map((c) => (
+        <a
+          href={`/clients/${c.slug}/`}
+          class="border border-slate-200 rounded-xl p-3.5 hover:border-[#2563EB] transition-colors flex flex-col justify-between bg-slate-50/40"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-1.5 mb-1">
+              <span class="text-[10px] font-semibold px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[#173B57]">
+                {c.entityType}
+              </span>
+              <span class={`text-[10px] font-medium ${c.maintenanceStatus === 'active' ? 'text-[#16A34A]' : 'text-[#D97706]'}`}>
+                {c.maintenanceStatus === 'active' ? '活跃维护' : '需核实'}
+              </span>
+            </div>
+            <h3 class="text-sm font-bold text-[#173B57] mt-1">{c.name}</h3>
+            <p class="text-[11px] text-slate-500 mt-0.5 truncate">{c.platforms.join(' / ')}</p>
+          </div>
+          <span class="text-[11px] text-[#2563EB] font-medium mt-2">{c.pricing} · 详情 →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <PillarContent />
+</PillarDeepLayout>

@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import PillarDeepLayout from '../../components/PillarDeepLayout.astro';
+import * as pillarMd from '../../data/pillars/guides.md';
+
+const entries = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const subLinks = entries.map((e) => ({
+  title: e.data.h1,
+  description: e.data.description,
+  href: `/guides/${e.id}/`,
+  badge: e.data.audienceLevel === 'novice' ? '新手层级' : e.data.audienceLevel === 'intermediate' ? '进阶层级' : '技术用户',
+  updatedDate: e.data.updatedDate,
+}));
+
+const headings = pillarMd.getHeadings();
+const PillarContent = pillarMd.Content;
+
+const faqs = [
+  {
+    question: '零基础第一次用代理客户端，最容易出错的第一步是什么？',
+    answer: '最容易出错的是两件事：1）在搜索引擎随意点进仿冒“Clash 中文官网”下载了篡改软件；2）在配置好以后忘记切换为 Rule（规则分流）模式或忘记打开“系统代理”总开关。',
+  },
+  {
+    question: '机场官网给了一堆订阅按钮，Clash、v2ray、Shadowrocket 到底点哪个？',
+    answer: '使用 Clash Verge Rev、FlClash、Stash 或 OpenClash 就复制「Clash 订阅」；使用 v2rayN、v2rayNG 或 Shadowrocket 可选「通用/v2ray 订阅」。注意飞猫云、隐形人等专属端机场不提供任何订阅链接。',
+  },
+  {
+    question: 'Rule（规则）、Global（全局）和 Direct（直连）日常应该长期选哪一个？',
+    answer: '日常长期务必选择 Rule（规则分流）。它让国内网银、淘宝、微信走直连，海外网站自动走节点。Global 全局模式会把国内下载和视频也全部绕道国外，不仅慢还瞬间抽干月流量。',
+  },
+  {
+    question: '什么时候需要开启 TUN 虚拟网卡模式？普通浏览一定要开吗？',
+    answer: '如果只是用 Chrome/Edge 浏览器上网，开启常规「系统代理」就足够了；只有当你需要让命令行终端（git/curl/pip/docker）、部分不读系统代理的桌面软件或游戏走分流时，才需要开启 TUN 模式。',
+  },
+  {
+    question: '为什么在 Windows 的 Clash Verge Rev 点不开 TUN 开关？',
+    answer: '创建虚拟网卡需要系统管理员级驱动权限。请进入软件「设置 → 服务模式（Service Mode）」点击安装并确保状态灯变绿，之后即可正常开关 TUN。',
+  },
+  {
+    question: 'iPhone 小火箭（Shadowrocket）连接后所有国内 App 变慢或打不开怎么办？',
+    answer: '检查小火箭首页的「全局路由」是否被误设成了“代理”。请将全局路由切回「配置（Config）」，并在配置页面启用带大陆直连的规则文件。',
+  },
+  {
+    question: '更新机场订阅时总是失败超时怎么处理？',
+    answer: '当原有节点都连不上时，如果还开着系统代理或 TUN，客户端会试图通过死节点去拉取订阅导致死循环。正确操作是先关闭系统代理和 TUN，在直连网络状态下更新订阅，再重新开启代理。',
+  },
+  {
+    question: '开启 Fake-IP 模式后发现公司内网或本地 NAS 打不开了怎么调？',
+    answer: 'Fake-IP 使用的 198.18.0.0/16 虚拟地址池有时会拦截内网域名解析。可把公司内部域名添加到配置中的 fake-ip-filter 过滤名单，或者直接切换为 Redir-Host 模式。',
+  },
+  {
+    question: '在公共咖啡馆 Wi-Fi 环境下，客户端里的“允许局域网连接（Allow LAN）”能开吗？',
+    answer: '绝对不要开启！开启 Allow LAN 后同一 Wi-Fi 下的其他陌生人只要扫描到你的局域网 IP 和端口，就能直接通过你的客户端免费蹭用你的机场流量甚至关联你的访问行为。',
+  },
+  {
+    question: '把带完整订阅 URL 的配置文件备份到 GitHub 或网盘安全吗？',
+    answer: '如果是公开仓库或公开分享链接极度危险，等于把订阅密码公之于众。请仅备份在本地加密目录或私有认证网盘中，求助排障截图时务必对 URL 末尾的 token 打码脱敏。',
+  },
+];
+---
+
+<PillarDeepLayout
+  title="使用教程中心｜机场订阅导入、Clash配置、TUN模式与DNS设置"
+  description="按新手入门、进阶规则分流与技术配置三层级构建的配置总指南，涵盖 Windows/Android/iOS/macOS 上手路线、订阅导入、TUN 模式、Fake-IP DNS 与多设备管理。"
+  h1="网络客户端配置与分层使用教程中心"
+  eyebrow="Pillar 08 · Step-by-Step Tutorials & Configuration"
+  sectionName="使用教程"
+  intro="教程体系按「新手上手（官方下载与订阅导入）→ 进阶优化（分流策略组与 TUN 虚拟网卡）→ 技术深度（Fake-IP DNS 与多设备协同）」三级组织，本页概览全流程路线与关键操作差异。"
+  quickAnswer="核心操作顺序：先通过官方 GitHub 或外区 App Store 获取对应平台客户端 → 同步系统时间并关闭本地旧代理后导入对应格式订阅 → 将代理模式设为 Rule（规则分流）并开启系统代理（终端/全应用需求再装服务模式开 TUN）→ 最后验证连接面板分流命中并做好配置备份。"
+  headings={headings}
+  subLinks={subLinks}
+  subLinksHeading="按主题与层级拆分的详细配置教程"
+  faqs={faqs}
+  sources={['Clash Verge Rev / Mihomo / v2rayN 官方文档', '第三方代理客户端.txt']}
+  ctaLink={{ label: '先按系统挑选适用客户端软件', href: '/clients/' }}
+  crossLinks={[
+    { label: '客户端软件知识中心', href: '/clients/', reason: '查看 24 款客户端官方来源、系统要求与芯片架构差异' },
+    { label: '故障排查中心', href: '/troubleshooting/', reason: '订阅拉取报 403、TUN 启动失败或开启后无网时立即排查' },
+    { label: 'AI 与流媒体配置：策略组隔离', href: '/services/', reason: '了解如何把 ChatGPT/Gemini 单独指派到日/新/美节点' },
+  ]}
+>
+  <PillarContent />
+</PillarDeepLayout>

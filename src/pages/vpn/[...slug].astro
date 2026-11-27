@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import CollectionArticlePage from '../../components/CollectionArticlePage.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('vpn');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<CollectionArticlePage entry={entry} sectionLabel="VPN 与加速器" sectionHref="/vpn/" />

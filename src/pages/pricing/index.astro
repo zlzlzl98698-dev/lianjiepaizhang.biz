@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content';
+import PillarDeepLayout from '../../components/PillarDeepLayout.astro';
+import brandsData from '../../data/brands.json';
+import * as pillarMd from '../../data/pillars/pricing.md';
+
+const entries = (await getCollection('pricing')).sort((a, b) => a.data.order - b.data.order);
+const subLinks = entries.map((e) => ({
+  title: e.data.h1,
+  description: e.data.description,
+  href: `/pricing/${e.id}/`,
+  badge: e.data.categoryLabel,
+  updatedDate: e.data.updatedDate,
+}));
+
+const headings = pillarMd.getHeadings();
+const PillarContent = pillarMd.Content;
+
+const faqs = [
+  {
+    question: '为什么很多机场页面标着“6元/月”“8元/月”，点进去结账却要一次付 80–100 元？',
+    answer: '因为它们标的是「年付折算月成本」（例如 ¥99/年 ÷ 12 ≈ ¥8.25/月），而非单月月付价格。如果只想先试用一个月，需查看各自的常规月付档（多数集中于 ¥15–¥27/月）。',
+  },
+  {
+    question: '“一元机场”和“一分钱试用”到底能不能用来日常办公？',
+    answer: '不建议。低至一元的价格无法覆盖高品质专线与纯净 IP 成本，通常伴随严重晚高峰拥塞、高倍率扣流或 IP 被 ChatGPT/流媒体全面拉黑，也不建议在其链路上登录重要私人或生产账户。',
+  },
+  {
+    question: '不限时一次性流量包和普通包月套餐有什么根本区别？',
+    answer: '普通月付/年付套餐按月重置流量，月底未用完自动清零；不限时一次性流量包（如光速云 ¥147/247GB、星岛梦/唯兔云/一翻云 ¥100/100GB）则按总容量扣减，不按自然月清零，适合低频使用或备用容灾。',
+  },
+  {
+    question: '节点倍率（如 2x、3x）会如何影响我的实际费用？',
+    answer: '在 2x 倍率节点传输 1GB 真实数据，面板后台会扣除 2GB 配额，相当于实付每 GB 单价翻倍。购前请确认套餐是否承诺全节点 1x 倍率，避免表面流量大但实际迅速见底。',
+  },
+  {
+    question: '为什么微风网络在简介写“约 7 元/月”，套餐详表却写“137 元/年”？',
+    answer: '这是原始资料中的文档数据冲突。按详表清风版 ¥137/年（100GB/月）计算，折算月均成本实为 ¥11.42/月，与介绍文案的“11 元/月起”相符。本站已将该品牌标记为 conflict 提醒以实付结算页为准。',
+  },
+  {
+    question: '新手只用来查资料和用 ChatGPT，一个月买多少 GB 流量合适？',
+    answer: '纯网页搜索、看技术文档与文字 AI 对话每月消耗极低，通常 40GB–70GB/月已足够；只有每天观看 1–2 小时以上 1080p/4K 视频或高频同步大文件，才需要选购 200GB–500GB 以上档位。',
+  },
+  {
+    question: '为什么部分品牌两年付、三年付打 7 折，你们却不建议新手直接买？',
+    answer: '跨境网络服务存在线路变动、域名替换和运营周期不确定性，预付两三年一旦数月后晚高峰降速或不可用，通常难以原路退款。把单次预付控制在月付或一年以内风控更佳。',
+  },
+  {
+    question: 'iOS 用户使用需要另外花钱买客户端吗？',
+    answer: '取决于您选择的机场和软件。若选兼容第三方订阅的机场并选用 Shadowrocket、Stash 或 Quantumult X，需在外区 App Store 一次性付费购买；若选免费的 Karing、Hiddify 或品牌自研 App 则无需额外客户端费用。',
+  },
+  {
+    question: '优惠码怎么用最划算？有哪些品牌存在优惠码冲突？',
+    answer: '月付主力档和季/年正价档一般可用优惠码。需注意隐形人（moon80 vs yxr888）、灵猫（lingmao vs lmao888）、一翻云（1FLYYUN vs yfy6666）、SOGO云（SOGO10000 vs sss777）和全球云（qq88 vs qqy7777）在原始档案中有两套代码记录。',
+  },
+  {
+    question: '购买后如果发现速度不理想，支持几天内无理由退款吗？',
+    answer: '绝大多数机场明确声明虚拟订阅与特价套餐交付后不支持现金退款，亦不提供免费试用。因此强烈建议首单先购月付或百元内小额包验证本地宽带兼容性。',
+  },
+];
+---
+
+<PillarDeepLayout
+  title="价格与套餐分析｜便宜机场、月付/年付折算、不限时流量与优惠码汇总"
+  description="严格区分月付实价、年付总价、年付折算月成本与不限时一次性流量包，深度拆解单位 GB 成本、节点倍率缩水、优惠码限制与购买前退款风控。"
+  h1="机场套餐价格体系、计费周期与真实成本分析"
+  eyebrow="Pillar 02 · Pricing, Plans & Cost Transparency"
+  sectionName="价格与套餐"
+  intro="市面上大量“5.6元/月”“8元/月”的宣传数字其实是年付套餐的月均折算成本，而非单月购买价。本专题帮您算清实际月付门槛、年付回本周期、单位 GB 成本与隐藏倍率条款。"
+  quickAnswer="预算决策核心原则：1) 分清“年付折算价”（¥79–¥137 一次付清）与“单月付费”（集中于 ¥15–¥27/月）；2) 新手或未测通自家宽带前一律首选月付试水；3) 低频查资料或应急备份首选 ¥99–¥147 的不限时一次性包；4) 按「标称流量 ÷ 常用节点倍率」计算真实每 GB 成本，远离无退款保障的大额多年预付。"
+  headings={headings}
+  subLinks={subLinks}
+  subLinksHeading="价格与套餐细分专题指南"
+  faqs={faqs}
+  sources={['推广机场品牌清单.txt', '主推光速云品牌信息.txt', '本站 pricing.json 与 affiliate-links.ts']}
+  ctaLink={{ label: '打开月付/年付成本与倍率计算器', href: '/diagnostics/#tools' }}
+  crossLinks={[
+    { label: '机场推荐选型指南', href: '/recommend/', reason: '确定预算区间后，按场景匹配稳定、易用或多设备方案' },
+    { label: '机场品牌数据库', href: '/brands/', reason: '按入门价格区间筛选全部 32 家品牌完整价目' },
+    { label: '风险与替代专题', href: '/risk/', reason: '深入评估长周期年付风险、退款争议与跑路预警' },
+  ]}
+>
+  <PillarContent />
+
+  <section slot="bottom-module" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+    <h2 class="text-lg font-bold text-[#173B57] mb-3">32 家品牌入门价格与优惠码快速对照总表（静态 HTML 直出）</h2>
+    <p class="text-xs text-slate-500 mb-4">下表直接提取自本站结构化品牌库，待核实与冲突字段均原样展示。</p>
+    <div class="overflow-x-auto">
+      <table class="w-full text-xs text-left border border-slate-200">
+        <thead class="bg-slate-50 text-[#173B57]">
+          <tr>
+            <th class="p-2.5 border-b">品牌</th>
+            <th class="p-2.5 border-b">入门折算/起价</th>
+            <th class="p-2.5 border-b">常规月付起步</th>
+            <th class="p-2.5 border-b">资料优惠码</th>
+            <th class="p-2.5 border-b">订阅支持</th>
+            <th class="p-2.5 border-b">数据状态</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {brandsData.map((b) => (
+            <tr>
+              <td class="p-2.5 font-semibold"><a href={`/brands/${b.slug}/`} class="text-[#2563EB] hover:underline">{b.brandName}</a></td>
+              <td class="p-2.5 mono-num">{b.startingMonthlyEquivalent !== null ? `¥${b.startingMonthlyEquivalent}/月起` : '待核实'}</td>
+              <td class="p-2.5 mono-num">{b.lowestMonthlyPlanPrice !== null ? `¥${b.lowestMonthlyPlanPrice}/月` : '未列出/待核实'}</td>
+              <td class="p-2.5 mono-num">{b.couponCode || '待核实'}</td>
+              <td class="p-2.5">{b.subscriptionSupport === true ? '支持第三方' : b.subscriptionSupport === false ? '仅专属端' : '待核实'}</td>
+              <td class="p-2.5 mono-num">{b.dataStatus}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</PillarDeepLayout>

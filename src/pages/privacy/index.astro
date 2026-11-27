@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+
+const title = '隐私说明与零追踪边界｜链接排障';
+const description = '说明链接排障（lianjiepaizhang.biz）在浏览器端零第三方追踪脚本、纯本地诊断工具运算及外部跳转链接隔离方面的隐私边界。';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="max-w-4xl mx-auto px-4 pb-16">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '隐私说明' }]} />
+    <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 article-prose">
+      <h1 class="text-2xl sm:text-3xl font-bold text-[#173B57] mb-4">隐私说明与无追踪运行边界</h1>
+      <p><strong>核心承诺：</strong>本站为纯静态技术与评测资料站点，不在页面中加载任何第三方广告像素、跨站用户画像追踪脚本或第三方行为统计分析程序。</p>
+
+      <h2>一、本站不会收集或上传的数据</h2>
+      <ul>
+        <li><strong>零第三方统计与追踪脚本</strong>：站点未集成 Google Analytics (GA4)、Google Tag Manager、百度统计（hm.baidu.com）、AdSense 广告脚本、Microsoft Clarity 等任何第三方用户监测 SDK。</li>
+        <li><strong>诊断台与测算器完全在本地运行</strong>：<a href="/diagnostics/">五步连接故障诊断台</a>、<a href="/diagnostics/#tools">延迟/每 GB 成本/倍率换算器</a> 均仅依托您当前浏览器内存中的原生 JavaScript 执行，不会将您输入的套餐金额、节点数量或故障症状上传至任何外部接口。</li>
+        <li><strong>站内全文检索本地执行</strong>：<a href="/search/">全站搜索</a> 基于静态构建生成的 Pagefind 分片索引文件在浏览器端就地匹配关键词，不构建搜索行为档案。</li>
+        <li><strong>剪贴板权限仅限主动点击触发</strong>：技术文档代码块右上角的「复制」按钮仅在您明确点击时调用浏览器 <code>navigator.clipboard.writeText</code> 写入当前代码片段，绝不读取剪贴板原有内容。</li>
+      </ul>
+
+      <h2>二、服务器基础访问日志与缓存</h2>
+      <p>与标准静态 Web 服务一致，托管边缘节点或反向代理可能在短期内按行业惯例记录必要的网络传输日志（如访问时间戳、请求路径与 HTTP 状态码），用于防止恶意 DDoS 攻击与排查 404/5xx 错误，不用于商业营销分发。</p>
+
+      <h2>三、外部链接与推广跳转隔离</h2>
+      <p>当您点击本站在客户端档案中标注的 GitHub / App Store 官方发布页，或点击机场商业详情页中的注册入口离开 <code>lianjiepaizhang.biz</code> 后，目标第三方网站的隐私政策与 Cookie 规则由对应站方独立负责。本站对所有商业合作外部链接统一附带 <code>rel="nofollow sponsored noopener"</code> 与 <code>target="_blank"</code> 安全属性隔离浏览上下文，并优先遵循 <code>strict-origin-when-cross-origin</code> 引荐控制策略。</p>
+
+      <p>相关页面参考：<a href="/disclosure/">商业合作与推广链接披露</a> · <a href="/contact/">联系与纠错渠道</a>。</p>
+    </article>
+  </div>
+</BaseLayout>

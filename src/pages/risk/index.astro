@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import PillarDeepLayout from '../../components/PillarDeepLayout.astro';
+import * as pillarMd from '../../data/pillars/risk.md';
+
+const entries = (await getCollection('risk')).sort((a, b) => a.data.order - b.data.order);
+const subLinks = entries.map((e) => ({
+  title: e.data.h1,
+  description: e.data.description,
+  href: `/risk/${e.id}/`,
+  badge: e.data.categoryLabel,
+  updatedDate: e.data.updatedDate,
+}));
+
+const headings = pillarMd.getHeadings();
+const PillarContent = pillarMd.Content;
+
+const faqs = [
+  {
+    question: '怎么区分机场是“临时维护/换官网域名”还是“真的跑路停止运营”？',
+    answer: '主面板域名打不开不等于跑路（可能只是域名屏蔽），需综合观察备用发布页公告、订阅拉取是否仍返回节点、多地多网络测试是否全红超过 72 小时，以及工单和官方群组是否全线解散失联。',
+  },
+  {
+    question: '哪些促销活动属于典型的高风险信号？',
+    answer: '例如突然上线明显低于带宽硬成本的“三年付/五年付/终身不限流量”超低价大促销、同时长期无真实测速截图、工单响应停摆等情况。普通用户应严格回避超长周期大额预付。',
+  },
+  {
+    question: '不小心在百度或网盘下载了“绿色集成节点 Clash”怎么办？',
+    answer: '立刻停止运行该程序、全面杀毒检查，并立即修改在该环境下输入或浏览器保存过的邮箱、GitHub、支付及钱包账户密码，重新从软件官方 GitHub Releases 获取正版安装包。',
+  },
+  {
+    question: '为什么你们特别提醒不要用 Google Play 上的 NekoBox？',
+    answer: '依据本站采集的第三方代理客户端文档记录，NekoBox 原开源项目已提示维护资源有限，且特别警告不要使用 Google Play 上以该名称上架、已被第三方控制的同名应用。',
+  },
+  {
+    question: '为什么在 iPhone 借用共享 Apple ID 下载小火箭会有锁机风险？',
+    answer: '如果误把共享账号登录进手机「系统设置 → iCloud」，账号持有人就能在后台通过“查找”功能锁定甚至抹除你的手机。下载软件只允许在「App Store」商店页面右上角登录。',
+  },
+  {
+    question: '把订阅链接粘贴到网上的“免费在线订阅转换”工具安全吗？',
+    answer: '存在明显的订阅密钥泄露风险。拿到你完整链接的后端服务器可以记录并盗用你的节点流量。建议优先利用本地支持多格式的开源客户端（如 Hiddify、Karing、v2rayN）直接导入，或在发现异常扣流后立即在官网重置订阅 Token。',
+  },
+  {
+    question: '买了机场年付或永久套餐，发现速度不理想或客户端不兼容能退钱吗？',
+    answer: '行业内绝大多数机场均明确写明虚拟流量商品与特价/永久包一旦交付即不支持现金退款（例如光速云特殊套餐不支持退款，一翻云/隐形人/SOGO云均无试用）。购前核查客户端支持并坚持月付试测是唯一可靠防线。',
+  },
+  {
+    question: '本站如何处理品牌之间的资料冲突或负面反馈？',
+    answer: '本站严格区分已核实事实（如官方文件冲突、测试图内的失败记录、历史档案限制）与未经核实的传闻，在品牌档案中逐条标出冲突字段，不凭单方群聊投诉对任何品牌下达“欺诈/跑路”定论。',
+  },
+  {
+    question: '原用的机场确定停服后，如何用最快速度迁移恢复网络？',
+    answer: '保留好开源客户端（Clash Verge Rev / Shadowrocket 等），退出原异常软件后直接导入预先准备好的不限时备用订阅，或在品牌库筛选具备实测截图与第三方订阅支持的服务商先购 1 个月平滑过渡。',
+  },
+  {
+    question: '如何把购买风险降到接近于零？',
+    answer: '遵循三条原则：1）首单永远只买单月月付或百元内轻量包；2）不把日常主力邮箱和密码用于陌生机场面板注册（使用独立密码）；3）主力之外备一条支持通用订阅的低价不限时流量包作应急冗余。',
+  },
+];
+---
+
+<PillarDeepLayout
+  title="风险情报与替代方案｜跑路识别、年付风险、下载安全与隐私边界"
+  description="客观梳理机场跑路风险前兆、客户端供应链投毒、订阅泄露防护、年付长周期资金风险与服务停服后的安全替代迁移方案。"
+  h1="网络服务风险情报、安全防护与替代方案中心"
+  eyebrow="Pillar 10 · Risk Intelligence & Safe Alternatives"
+  sectionName="风险与替代"
+  intro="在挑选和长期使用跨境网络服务时，避开供应链木马、共享锁机陷阱和高风险大额预付比单纯追求低价更重要。本专题严格区分已核实事实、历史记录与未核实传闻，提供可操作的风控与平滑迁移指南。"
+  quickAnswer="风险防线四原则：1) 开源客户端只认官方 GitHub Releases 与合规 App Store（警惕山寨中文网与 Google Play 第三方接管版 NekoBox）；2) 首单月付试水，避免两年/三年大额预付；3) 严禁泄露完整订阅链接至不明在线转换站；4) 发现节点失联先排查本地环境再核对发布页，确认停服后用第三方开源客户端快速切换替代服务。"
+  headings={headings}
+  subLinks={subLinks}
+  subLinksHeading="风险识别、安全防护与替代迁移专题"
+  faqs={faqs}
+  sources={['第三方代理客户端安全警示', '推广机场品牌清单冲突审计', '本站编辑准则与退款规则档案']}
+  ctaLink={{ label: '进入 32 家品牌数据库核查数据状态', href: '/brands/' }}
+  crossLinks={[
+    { label: '机场品牌数据库：查看冲突与实测状态', href: '/brands/', reason: '筛选出具备实测原图且支持第三方订阅的稳妥候选' },
+    { label: '机场推荐选型指南', href: '/recommend/', reason: '参考不同场景下的替代选型逻辑与备用配置组合' },
+    { label: '故障排查中心', href: '/troubleshooting/', reason: '在怀疑机场跑路前，先排除本地时间、防火墙与域名变动原因' },
+  ]}
+>
+  <PillarContent />
+</PillarDeepLayout>

@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+
+interface TopicEntry {
+  title: string;
+  description: string;
+  href: string;
+  badge?: string;
+  updatedDate?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  eyebrow: string;
+  sectionName: string;
+  items: TopicEntry[];
+  ctaLink?: { label: string; href: string };
+}
+
+const { title, description, h1, intro, eyebrow, sectionName, items, ctaLink } = Astro.props;
+const siteUrl = 'https://lianjiepaizhang.biz';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: h1,
+  description,
+  url: new URL(Astro.url.pathname, siteUrl).toString(),
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: items.length,
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.title,
+      url: new URL(item.href, siteUrl).toString(),
+    })),
+  },
+};
+---
+
+<BaseLayout title={`${title}｜链接排障`} description={description} structuredData={schema}>
+  <div class="max-w-7xl mx-auto px-4 pb-16">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: sectionName }]} />
+
+    <header class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 mb-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] mono-num">
+            {eyebrow}
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-bold text-[#173B57] mt-1">{h1}</h1>
+          <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">{intro}</p>
+        </div>
+        {ctaLink && (
+          <a
+            href={ctaLink.href}
+            class="shrink-0 px-4 py-2.5 text-xs font-semibold text-white bg-[#173B57] hover:bg-[#0F293D] rounded-lg transition-colors"
+          >
+            {ctaLink.label} →
+          </a>
+        )}
+      </div>
+    </header>
+
+    <slot name="before-grid" />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {items.map((item) => (
+        <a
+          href={item.href}
+          class="group bg-white border border-slate-200 rounded-xl p-5 hover:border-[#2563EB] hover:shadow-xs transition-all flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              {item.badge && (
+                <span class="px-2 py-0.5 text-[11px] font-medium bg-slate-100 text-[#173B57] rounded border border-slate-200">
+                  {item.badge}
+                </span>
+              )}
+              <span class="text-xs text-slate-400 group-hover:text-[#2563EB] ml-auto">阅读详情 →</span>
+            </div>
+            <h2 class="text-base font-bold text-[#173B57] group-hover:text-[#2563EB] leading-snug">
+              {item.title}
+            </h2>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">{item.description}</p>
+          </div>
+          {item.updatedDate && (
+            <div class="mt-4 pt-2.5 border-t border-slate-100 text-[11px] text-slate-400 mono-num">
+              更新：{item.updatedDate}
+            </div>
+          )}
+        </a>
+      ))}
+    </div>
+
+    <slot name="after-grid" />
+  </div>
+</BaseLayout>

@@ -1,0 +1,268 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import type { BreadcrumbItem } from './Breadcrumb.astro';
+import brandsData from '../data/brands.json';
+import { renderInlineMarkdown, stripInlineMarkdown } from '../utils/inlineMarkdown';
+
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+interface RelatedLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  quickAnswer: string;
+  breadcrumbs: BreadcrumbItem[];
+  publishDate?: string;
+  updatedDate?: string;
+  author?: string;
+  reviewer?: string;
+  sources?: string[];
+  tags?: string[];
+  headings?: { depth: number; slug: string; text: string }[];
+  faqs?: FAQItem[];
+  relatedLinks?: RelatedLink[];
+  parentTopic?: RelatedLink;
+  schemaType?: 'Article' | 'HowTo' | 'TechArticle';
+  isL3?: boolean;
+  relatedBrands?: string[];
+}
+
+const {
+  title,
+  description,
+  h1,
+  quickAnswer,
+  breadcrumbs,
+  publishDate = '2026-11-27',
+  updatedDate = '2026-11-27',
+  author = '链接排障技术编辑组',
+  reviewer = '网络协议与客户端审校组',
+  sources = ['客户端官方文档', '公开协议规范与实测档案'],
+  tags = [],
+  headings = [],
+  faqs = [],
+  relatedLinks = [],
+  parentTopic,
+  schemaType = 'Article',
+  isL3 = false,
+  relatedBrands = [],
+} = Astro.props;
+
+const reviewEntries = isL3 ? await getCollection('reviews') : [];
+const publishedReviewSet = new Set(reviewEntries.map((r) => r.id));
+const resolvedRelatedBrands = isL3
+  ? (relatedBrands.length > 0 ? relatedBrands : ['guangsu'])
+      .map((slug) => brandsData.find((b) => b.slug === slug))
+      .filter((b): b is NonNullable<typeof b> => Boolean(b))
+      .slice(0, 4)
+  : [];
+
+const siteUrl = 'https://lianjiepaizhang.biz';
+const canonical = new URL(Astro.url.pathname, siteUrl).toString();
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': schemaType,
+    headline: h1,
+    description,
+    url: canonical,
+    datePublished: publishDate,
+    dateModified: updatedDate,
+    author: { '@type': 'Organization', name: author },
+    publisher: { '@type': 'Organization', name: '链接排障 Connection Diagnostics', url: siteUrl },
+  },
+];
+
+if (faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: stripInlineMarkdown(f.question),
+      acceptedAnswer: { '@type': 'Answer', text: stripInlineMarkdown(f.answer) },
+    })),
+  });
+}
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<BaseLayout
+  title={`${title}｜链接排障`}
+  description={description}
+  ogType="article"
+  publishDate={publishDate}
+  modifiedDate={updatedDate}
+  author={author}
+  tags={tags}
+  structuredData={schemas}
+>
+  <div class="max-w-7xl mx-auto px-4 pb-16">
+    <Breadcrumb items={breadcrumbs} />
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-2">
+      <!-- 正文区 -->
+      <article class="lg:col-span-8 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs">
+        <header class="pb-6 border-b border-slate-200">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-3">
+            {parentTopic && (
+              <a href={parentTopic.href} class="px-2 py-0.5 bg-blue-50 text-[#2563EB] font-medium rounded hover:bg-blue-100">
+                上级专题：{parentTopic.label}
+              </a>
+            )}
+            <span class="mono-num">发布：{publishDate}</span>
+            <span class="mono-num">更新：{updatedDate}</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-bold text-[#173B57] tracking-tight leading-snug">
+            {h1}
+          </h1>
+
+          <div class="mt-4 text-xs text-slate-500 flex flex-wrap gap-x-4 gap-y-1">
+            <span>编写：{author}</span>
+            <span>技术复核：{reviewer}</span>
+          </div>
+
+          <!-- Answer-First 直接回答框 -->
+          <div class="mt-5 rounded-xl bg-[#F0F7FF] border border-blue-200 p-4 sm:p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] block mb-1.5">
+              核心结论（Answer-First）
+            </span>
+            <p class="inline-md text-sm text-slate-800 leading-relaxed m-0" set:html={renderInlineMarkdown(quickAnswer)} />
+          </div>
+        </header>
+
+        {isL3 ? (
+          <>
+            <div class="article-prose mt-6" data-l3-prose>
+              <slot />
+            </div>
+            <span data-l3-prose-end hidden></span>
+          </>
+        ) : (
+          <div class="article-prose mt-6">
+            <slot />
+          </div>
+        )}
+
+        {isL3 && resolvedRelatedBrands.length > 0 && (
+          <section class="mt-8 rounded-xl bg-slate-50 border border-slate-200 p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#173B57] mb-1">
+              延伸参考：相关服务商独立评测与套餐核对
+            </div>
+            <p class="text-xs text-slate-600 mb-3">
+              先通过上文完成本地配置或排查定位；如需核查文中所涉服务商的协议开放度、实测截图与冲突明细，可按需查阅对应独立评测页：
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {resolvedRelatedBrands.map((b) => (
+                <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-bold text-[#173B57]">{b.brandName}</div>
+                    <div class="text-[11px] text-slate-500">
+                      {b.subscriptionSupport === true ? '支持第三方订阅' : b.subscriptionSupport === false ? '仅官方专属端' : '订阅支持待核实'}
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    {publishedReviewSet.has(b.slug) && (
+                      <a
+                        href={`/reviews/${b.slug}/`}
+                        class="px-2.5 py-1 text-[11px] font-semibold text-[#173B57] bg-slate-100 hover:bg-slate-200 rounded transition-colors"
+                      >
+                        评测
+                      </a>
+                    )}
+                    <a
+                      href={`/brands/${b.slug}/`}
+                      class="px-2.5 py-1 text-[11px] font-semibold text-[#2563EB] bg-blue-50 hover:bg-blue-100 rounded transition-colors"
+                    >
+                      档案
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {faqs.length > 0 && (
+          <section class="mt-10 pt-6 border-t border-slate-200">
+            <h2 class="text-xl font-bold text-[#173B57] mb-4">常见问题解答（FAQ）</h2>
+            <div class="space-y-3">
+              {faqs.map((faq) => (
+                <details class="group border border-slate-200 rounded-lg p-4 bg-slate-50/70">
+                  <summary class="font-semibold text-sm text-[#173B57] cursor-pointer list-none flex items-center justify-between gap-2">
+                    <span class="inline-md" set:html={renderInlineMarkdown(faq.question)} />
+                    <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform shrink-0">▼</span>
+                  </summary>
+                  <p class="inline-md text-sm text-slate-600 mt-3 leading-relaxed" set:html={renderInlineMarkdown(faq.answer)} />
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <footer class="mt-10 pt-5 border-t border-slate-200 text-xs text-slate-500 space-y-2">
+          <p><strong>信息来源：</strong>{sources.join('；')}</p>
+          <p><strong>最近核查与更新：</strong>{updatedDate} · 如发现客户端版本变动或参数误差，欢迎参考 <a href="/corrections/" class="text-[#2563EB] underline">数据更正机制</a>。</p>
+        </footer>
+      </article>
+
+      <!-- 右侧栏：目录 + 下一步关联 -->
+      <aside class="lg:col-span-4 space-y-5" data-pagefind-ignore>
+        {tocHeadings.length > 0 && (
+          <div class="bg-white border border-slate-200 rounded-xl p-5 sticky top-28">
+            <h2 class="text-sm font-bold text-[#173B57] mb-3 pb-2 border-b border-slate-100">
+              文章目录
+            </h2>
+            <ul class="space-y-1.5 text-xs max-h-[55vh] overflow-y-auto">
+              {tocHeadings.map((h) => (
+                <li class={h.depth === 3 ? 'pl-3' : ''}>
+                  <a href={`#${h.slug}`} class="text-slate-600 hover:text-[#2563EB] block py-0.5 leading-snug">
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            {relatedLinks.length > 0 && (
+              <div class="mt-6 pt-4 border-t border-slate-100">
+                <h3 class="text-xs font-bold text-[#173B57] mb-2.5">下一步排查与关联阅读</h3>
+                <ul class="space-y-2 text-xs">
+                  {relatedLinks.map((link) => (
+                    <li>
+                      <a href={link.href} class="text-[#2563EB] hover:underline flex items-center gap-1.5">
+                        <span aria-hidden="true">→</span>
+                        <span>{link.label}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div class="mt-6 pt-4 border-t border-slate-100">
+              <a
+                href="/diagnostics/"
+                class="block w-full text-center px-3 py-2 text-xs font-semibold text-white bg-[#173B57] hover:bg-[#0F293D] rounded-lg transition-colors"
+              >
+                打开交互式故障自查台
+              </a>
+            </div>
+          </div>
+        )}
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

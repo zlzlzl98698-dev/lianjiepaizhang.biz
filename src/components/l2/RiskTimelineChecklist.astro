@@ -1,0 +1,55 @@
+---
+import brandsData from '../../data/brands.json';
+import dataSources from '../../data/data-sources.json';
+
+interface Props {
+  riskMode?: string;
+}
+
+const { riskMode = 'runaway' } = Astro.props;
+
+const exclusiveCount = brandsData.filter((b) => b.subscriptionSupport === false).length;
+const historicalCount = brandsData.filter((b) => b.dataStatus === 'historical' || b.dataStatus === 'not_tested').length;
+const conflictCount = brandsData.filter((b) => (b.conflictingFields || []).length > 0).length;
+const unverifiedCount = brandsData.filter((b) => b.dataStatus === 'unverified').length;
+
+const auditChecks = [
+  { step: '1. 区分信息证据等级', desc: '先看是否具备带日期工具链的原始测速/解锁截图，还是仅服务商口头宣称或历史文档。' },
+  { step: '2. 核对客户端锁定风险', desc: `当前收录 ${brandsData.length} 家品牌中，有 ${exclusiveCount} 家标注“仅官方专属客户端”，一旦软件停更或失联无法迁出节点配置。` },
+  { step: '3. 警惕跨品牌数据雷同', desc: `数据库已透明记录 ${dataSources.conflicts.length} 项文档冲突（含光速云与小明Cloud 2026-10-19 五地区数值完全重合等案例），不轻信无源测速表。` },
+  { step: '4. 严控预付周期敞口', desc: '任何新换品牌优先以 1 个月以内最小成本试错；长期年付或“永久不限时”均面临主体不可抗力停运风险。' },
+  { step: '5. 校验软件供应链指纹', desc: '客户端只从 GitHub Releases 原仓库或外区正规商店下载，绝对不在搜索引擎中文广告站下载 exe/dmg。' },
+  { step: '6. 分离事件证据性质', desc: '涉及品牌负面评估时，严格区分「已证实停运/故障公告」「用户局部工单反馈」与「论坛未核实传闻」。' },
+];
+---
+
+<section data-l2-module="risk-checklist" class="my-8 rounded-2xl border border-amber-200 bg-amber-50/40 p-5 sm:p-6 not-prose">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+    <div>
+      <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 mono-num">
+        Risk Verification & Evidence Boundaries · Mode: {riskMode}
+      </span>
+      <h2 class="text-lg sm:text-xl font-bold text-[#173B57] mt-0.5">风险核查清单与实库可信度统计基线</h2>
+    </div>
+    <div class="flex flex-wrap gap-2 text-[11px] mono-num">
+      <span class="px-2 py-1 rounded bg-white border border-slate-200 text-slate-700">专属端锁定：{exclusiveCount} 家</span>
+      <span class="px-2 py-1 rounded bg-white border border-red-200 text-red-700">文档冲突：{conflictCount} 家</span>
+      <span class="px-2 py-1 rounded bg-white border border-amber-200 text-amber-800">待核实：{unverifiedCount} 家</span>
+      <span class="px-2 py-1 rounded bg-white border border-slate-300 text-slate-600">历史存档：{historicalCount} 家</span>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+    {auditChecks.map((item) => (
+      <div class="bg-white rounded-xl border border-amber-200/80 p-4">
+        <div class="text-xs font-bold text-[#173B57] mb-1.5">{item.step}</div>
+        <p class="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="mt-4 pt-3 border-t border-amber-200/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+    <span class="text-slate-600">提示：若遇主用机场失联，可按「低门槛月付 + 第三方通用订阅 + 带截图证据」三要素筛选备选。</span>
+    <a href="/risk/alternatives/" class="font-semibold text-[#2563EB] hover:underline">查看客观替代与迁移指南 →</a>
+  </div>
+</section>

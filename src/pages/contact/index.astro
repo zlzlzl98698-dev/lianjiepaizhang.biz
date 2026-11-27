@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+
+const title = '联系反馈、数据勘误与下架通道｜链接排障';
+const description = '说明如何向链接排障（lianjiepaizhang.biz）提交客户端版本纠偏、服务商资费更新、冲突核实证据及品牌信息更正请求。';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="max-w-4xl mx-auto px-4 pb-16">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '联系与勘误' }]} />
+    <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 article-prose">
+      <h1 class="text-2xl sm:text-3xl font-bold text-[#173B57] mb-4">联系与数据勘误响应规范</h1>
+      <p><strong>链接排障（Connection Diagnostics）</strong> 重视一切具备客观依据的技术纠偏与资料更新。无论您是开源客户端贡献者、普通排障用户还是品牌服务方代表，涉及以下四类事项均可按规范清单整理核对依据。</p>
+
+      <h2>一、受理范围与核实前置条件</h2>
+      <table>
+        <thead>
+          <tr><th>反馈类型</th><th>需要提供的公开核验材料</th><th>审校组处理原则</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>客户端仓库/版本变化</strong></td><td>GitHub Releases 官方发布公告或变更通知网址</td><td>核实签名与官方源一致后同步更新客户档案及迁移指引</td></tr>
+          <tr><td><strong>品牌价格/套餐下线调整</strong></td><td>当前官网面板实时价目截图或公开产品公告</td><td>对比历史快照保留差异备注并更新 <code>/brands/[slug]/</code> 与评测页</td></tr>
+          <tr><td><strong>数据冲突澄清</strong></td><td>能推翻原文档不一致描述的一手实测截图（含明确测试工具与时间戳）</td><td>由审校组复验后移出待核实队列并记入 <a href="/corrections/">更正日志</a></td></tr>
+          <tr><td><strong>失联/安全风险紧急预警</strong></td><td>长期无法访问状态、官网停服公告或官方安全通告链接</td><td>优先核查并将状态调整为异常预警或迁移提醒</td></tr>
+        </tbody>
+      </table>
+
+      <h2>二、拒绝受理与不修改原则</h2>
+      <ul>
+        <li><strong>不接受无依据删除客观历史缺陷</strong>：若某品牌历史上曾留存过单价倒挂、不同批次文档口径差异或 <code>0B/超时</code> 测试切片，只要资料采集自客观事实，本站依据 <a href="/editorial-standards/">编辑准则</a> 仅补充「最新已整改说明」，不删除历史对照记录。</li>
+        <li><strong>不出售虚高排名或虚假评分</strong>：全站拒绝为任何推广关系添加五星满分汇总评分或伪造 100% 全绿流媒体状态。</li>
+      </ul>
+
+      <h2>三、规范联系与维护声明</h2>
+      <p>站点域名 <code>lianjiepaizhang.biz</code> 为静态自动化构建项目，当前版本所有数据更新、勘误记录及发布校验均直接记录于 <a href="/corrections/">数据更正日志</a> 与项目发布审计台账。提交核实材料时请附带具体目标页面 URL（如 <code>https://lianjiepaizhang.biz/brands/guangsu/</code>）与可复核事实说明，审校组会在周期迭代中完成核对与发布更新。</p>
+    </article>
+  </div>
+</BaseLayout>

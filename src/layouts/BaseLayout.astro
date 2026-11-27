@@ -1,0 +1,130 @@
+---
+import '../styles/global.css';
+import SEOHead from '../components/SEOHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalUrl?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  publishDate?: string;
+  modifiedDate?: string;
+  author?: string;
+  tags?: string[];
+  noindex?: boolean;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <SEOHead {...props} />
+  </head>
+  <body class="bg-[#F8FAFC] text-slate-900">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#173B57] focus:text-white focus:rounded">
+      跳至正文内容
+    </a>
+    <Header />
+    <main id="main-content" class="flex-1" data-pagefind-body>
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Lightbox modal mount container (populated lazily on user click to keep static DOM free of empty src/href) -->
+    <div id="site-lightbox" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-xs items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="测试截图原图预览"></div>
+
+    <script is:inline>
+      // 1. Auto copy-code button on .article-prose pre blocks
+      document.querySelectorAll('.article-prose pre').forEach((pre) => {
+        if (pre.dataset.copyEnhanced) return;
+        pre.dataset.copyEnhanced = '1';
+        pre.style.position = 'relative';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = '复制';
+        btn.className = 'absolute top-2.5 right-2.5 px-2.5 py-1 text-[11px] font-medium rounded bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-600/80 transition-colors cursor-pointer';
+        btn.addEventListener('click', async () => {
+          const codeEl = pre.querySelector('code');
+          const txt = codeEl ? codeEl.innerText : pre.innerText;
+          try {
+            await navigator.clipboard.writeText(txt);
+            btn.textContent = '已复制 ✓';
+            setTimeout(() => { btn.textContent = '复制'; }, 1600);
+          } catch {
+            btn.textContent = '请手动复制';
+            setTimeout(() => { btn.textContent = '复制'; }, 1600);
+          }
+        });
+        pre.appendChild(btn);
+      });
+
+      // 2. Evidence screenshot lightbox handler (lazy DOM construction)
+      const lb = document.getElementById('site-lightbox');
+      const closeLb = () => {
+        if (!lb) return;
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+        lb.replaceChildren();
+      };
+      document.querySelectorAll('[data-lightbox-src]').forEach((trigger) => {
+        trigger.addEventListener('click', (e) => {
+          e.preventDefault();
+          const src = trigger.getAttribute('data-lightbox-src');
+          const title = trigger.getAttribute('data-lightbox-title') || '';
+          if (!lb || !src) return;
+
+          const wrap = document.createElement('div');
+          wrap.className = 'relative max-w-6xl w-full max-h-[92vh] flex flex-col items-center';
+
+          const bar = document.createElement('div');
+          bar.className = 'w-full flex items-center justify-between gap-4 text-white mb-2 px-1';
+
+          const cap = document.createElement('span');
+          cap.id = 'site-lightbox-caption';
+          cap.className = 'text-xs sm:text-sm font-medium text-slate-200 truncate';
+          cap.textContent = title;
+
+          const actions = document.createElement('div');
+          actions.className = 'flex items-center gap-2 shrink-0';
+
+          const rawLink = document.createElement('a');
+          rawLink.id = 'site-lightbox-raw';
+          rawLink.href = src;
+          rawLink.target = '_blank';
+          rawLink.rel = 'noopener';
+          rawLink.className = 'px-2.5 py-1 text-xs rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700';
+          rawLink.textContent = '新标签页打开 ↗';
+
+          const closeBtn = document.createElement('button');
+          closeBtn.id = 'site-lightbox-close';
+          closeBtn.type = 'button';
+          closeBtn.className = 'px-3 py-1 text-xs font-semibold rounded bg-white text-slate-900 hover:bg-slate-200 cursor-pointer';
+          closeBtn.textContent = '关闭 Esc';
+          closeBtn.addEventListener('click', closeLb);
+
+          actions.append(rawLink, closeBtn);
+          bar.append(cap, actions);
+
+          const img = document.createElement('img');
+          img.id = 'site-lightbox-img';
+          img.src = src;
+          img.alt = title || '实测证据原图';
+          img.className = 'max-h-[82vh] max-w-full rounded-xl border border-slate-700 object-contain bg-slate-900';
+
+          wrap.append(bar, img);
+          lb.replaceChildren(wrap);
+          lb.classList.remove('hidden');
+          lb.classList.add('flex');
+        });
+      });
+      if (lb) lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+    </script>
+  </body>
+</html>

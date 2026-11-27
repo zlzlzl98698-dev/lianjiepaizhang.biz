@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import PillarDeepLayout from '../../components/PillarDeepLayout.astro';
+import * as pillarMd from '../../data/pillars/services.md';
+
+const entries = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const subLinks = entries.map((e) => ({
+  title: e.data.h1,
+  description: e.data.description,
+  href: `/services/${e.id}/`,
+  badge: e.data.categoryLabel,
+  updatedDate: e.data.updatedDate,
+}));
+
+const headings = pillarMd.getHeadings();
+const PillarContent = pillarMd.Content;
+
+const faqs = [
+  {
+    question: '为什么挂上代理能打开 Google 搜索，打开 ChatGPT 或 Gemini 却提示地区不可用？',
+    answer: '因为 Google 搜索在香港可用，但 ChatGPT 与 Gemini 在香港长期受服务政策限制。2026-08-19 实测也显示香港专线 OpenAI 多为仅 APP(HK) 而 Gemini 多数失败。将 AI 策略组切换到日本、新加坡或美国节点即可。',
+  },
+  {
+    question: '同一个机场昨天能用 ChatGPT，今天突然报 Access Denied 或无限转圈怎么解决？',
+    answer: '通常是共享出口 IP 临时触发 Cloudflare 高并发风控，或者浏览器 Cookie 缓存了之前在香港节点登录的受限状态。请先用浏览器无痕窗口切换日本/新加坡/美国另一序号节点重登测试。',
+  },
+  {
+    question: 'Claude 为什么比 ChatGPT 更容易发生突然封号？',
+    answer: 'Anthropic 对跨国 IP 高频跳跃极为敏感。如果客户端把 Claude 挂在自动测速切换（URL-Test）策略组里导致一小时内 IP 在日/新/美来回跳转，极易触发风控拦截。建议手动锁定单一地区的单个稳定节点。',
+  },
+  {
+    question: '为什么我买的是台湾节点，打开 Netflix 却显示英国（GB）或西班牙（ES）片库？',
+    answer: '这是广播 IP（Announced IP）导致的地理位置识别偏差。在 2026-08-19 实测与 2026-07 灵动云历史实测中均记录过台湾节点被 NF/D+ 识别为 GB 或 ES 的现象。如需特定地区片库，请对照实测图选原生落地节点。',
+  },
+  {
+    question: 'YouTube 提示“送中（CN）”是什么原因，怎么处理？',
+    answer: '当同一共享节点 IP 被大量用户在手机端开启定位并频繁上报中国大陆位置时，Google GeoIP 算法会将该节点标为中国大陆，导致无广告或会员缓存异常（例如实测中部分新加坡/台湾节点曾出现送中）。切换至日本、美国或香港正常节点即可恢复。',
+  },
+  {
+    question: '测速速度很快（几百 Mbps），看 YouTube 4K 却频繁缓冲卡顿怎么排查？',
+    answer: '首先右键视频点击「详细统计信息」核查单线程 Connection Speed；若测速数值很高而 YouTube 极慢，通常是运营商对 QUIC（UDP 443）限速导致，在浏览器关闭实验性 QUIC 强制改走 TCP TLS 常能立竿见影。',
+  },
+  {
+    question: 'Netflix 显示能打开，为什么只有原创新剧而搜不到老友记等第三方版权片？',
+    answer: '说明当前节点的出口 IP 被 Netflix 识别为常规数据中心代理 IP，被降级为“仅限自制剧（Originals Only）”。只有原生 IP 或带完整 DNS 解锁的节点才能看完整版权片库。',
+  },
+  {
+    question: 'TikTok 网页能刷，手机 App 一打开却提示“无网络连接”？',
+    answer: 'TikTok 移动 App 会检测手机内插入的境内 SIM 卡运营商代码与系统语言环境，并不单单是节点网络故障。同时需确认代理规则完整覆盖了 tiktokv.com 与 byteoversea.com 域名。',
+  },
+  {
+    question: '普通几十元机场节点适合用来做 TikTok 跨境电商直播或矩阵养号吗？',
+    answer: '普通共享机场主要面向日常浏览和轻量跨区观看，由于多人共用数据中心机房 IP，面对店铺与直播高权重风控往往不够稳定；严肃商业运营建议选择一对一分配独享原生 IP 的高阶定制专线。',
+  },
+  {
+    question: '能否根据某家机场宣传“支持 ChatGPT”，就默认它也稳定支持 Claude 和 Gemini？',
+    answer: '绝对不能！这三大平台的 IP 封锁库与地区策略完全独立，例如光速云 2026-08-19 实测中日本和美国节点能稳定解 OpenAI，却在 Gemini 列多数失败，只有新加坡/土耳其/马来节点通过 Gemini。',
+  },
+];
+---
+
+<PillarDeepLayout
+  title="AI 与流媒体连接诊断｜ChatGPT、Claude、Gemini、Netflix 与 YouTube"
+  description="深入区分服务自身宕机、账号风控、出口 IP 地区政策与本地规则泄漏，结合 2026-08-19 与历史实测数据解析 ChatGPT、Claude、Gemini、Netflix 与 YouTube 的可用性。"
+  h1="AI 工具与海外流媒体网络连接诊断及兼容评估"
+  eyebrow="Pillar 06 · AI Tools & Streaming Availability"
+  sectionName="AI 与流媒体"
+  intro="AI 报错“区域不支持”或流媒体只能看自制剧，往往不是代理通道断了，而是出口 IP 地区政策、共享风控或广播定位识别偏差。本专题严格区分品牌宣称、历史测试与多网实测数据。"
+  quickAnswer="核心兼容结论：1) 香港节点普遍受限于 OpenAI 网页版与 Gemini，AI 生产力应通过策略组定向至日本、新加坡或美国（Gemini 实测新加坡/马来/土耳其通过率更高）；2) Claude 必须固定单一节点避免频繁切换 IP 封号；3) 新加坡/台湾共享节点偶发 YouTube 送中与广播 IP 错位；4) 切勿将“支持 ChatGPT”盲目外推为全 AI 与全流媒体永久解锁。"
+  headings={headings}
+  subLinks={subLinks}
+  subLinksHeading="AI 与流媒体分平台排查指南"
+  faqs={faqs}
+  sources={['2026-08-19 光速云 MiaoKo 70节点/62节点实测图', '2026-07 灵动云历史实测摘要', '推广机场品牌清单.txt']}
+  ctaLink={{ label: '查看光速云 70 节点解锁实测原图', href: '/brands/guangsu/' }}
+  crossLinks={[
+    { label: '线路与节点技术百科', href: '/network/', reason: '理解原生 IP、广播 IP、机房 IP 与 DNS 分流底层原理' },
+    { label: '机场品牌实测筛选', href: '/brands/', reason: '查看不同品牌在 AI 与流媒体矩阵中的真实测试状态' },
+    { label: '使用教程：配置独立 AI 策略组', href: '/guides/clash-config/', reason: '在 Clash Verge 中将 OpenAI/Gemini 与日常节点拆开分流' },
+  ]}
+>
+  <PillarContent />
+</PillarDeepLayout>

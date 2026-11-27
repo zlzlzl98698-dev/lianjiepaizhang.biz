@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { AFFILIATE_DISCLOSURE, AFFILIATE_LINKS } from '../../data/affiliate-links';
+
+const title = '商业合作与推广关系披露｜链接排障';
+const description = '说明链接排障全站推广链接的集中管理机制、rel="nofollow sponsored noopener" 规范及编辑独立性原则。';
+const entries = Object.values(AFFILIATE_LINKS);
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="max-w-4xl mx-auto px-4 pb-16">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '推广关系披露' }]} />
+    <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 article-prose">
+      <h1 class="text-2xl sm:text-3xl font-bold text-[#173B57] mb-4">商业合作与推广链接披露</h1>
+      <blockquote>{AFFILIATE_DISCLOSURE}</blockquote>
+      <p>本站全部合作推广链接集中存储于 <code>src/data/affiliate-links.ts</code>，在 HTML 输出中统一附加 <code>target="_blank" rel="nofollow sponsored noopener"</code> 属性，不在正文中采用隐藏重定向、自动跳转或倒计时催单。无推广合作的品牌仅保留纯档案与技术对比记录。</p>
+      <h2>当前已登记推广状态的品牌清单（共 {entries.length} 家）</h2>
+      <table>
+        <thead><tr><th>品牌名称</th><th>详情页</th><th>优惠码</th><th>链接状态</th></tr></thead>
+        <tbody>
+          {entries.map((e) => (
+            <tr>
+              <td>{e.brandName}</td>
+              <td><a href={`/brands/${e.slug}/`}>/brands/{e.slug}/</a></td>
+              <td><code>{e.couponCode || '待核实'}</code></td>
+              <td><code>{e.linkStatus}</code></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </article>
+  </div>
+</BaseLayout>

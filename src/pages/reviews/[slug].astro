@@ -1,0 +1,250 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import DataStatusBadge from '../../components/DataStatusBadge.astro';
+import BrandObservatory from '../../components/BrandObservatory.astro';
+import AffiliateCTA from '../../components/AffiliateCTA.astro';
+import brandsData from '../../data/brands.json';
+import { renderInlineMarkdown, stripInlineMarkdown } from '../../utils/inlineMarkdown';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('reviews');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const slug = entry.data.brandSlug || entry.id;
+const brand = brandsData.find((b) => b.slug === slug);
+
+const allReviews = await getCollection('reviews');
+const peerReviews = allReviews
+  .filter((r) => r.id !== entry.id)
+  .slice(0, 5)
+  .map((r) => ({
+    slug: r.id,
+    name: brandsData.find((b) => b.slug === r.id)?.brandName || r.data.h1,
+  }));
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const siteUrl = 'https://lianjiepaizhang.biz';
+const canonical = new URL(Astro.url.pathname, siteUrl).toString();
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: entry.data.h1,
+    description: entry.data.description,
+    url: canonical,
+    datePublished: entry.data.pubDate,
+    dateModified: entry.data.updatedDate,
+    author: { '@type': 'Organization', name: entry.data.author },
+    publisher: { '@type': 'Organization', name: '链接排障 Connection Diagnostics', url: siteUrl },
+  },
+];
+
+if (entry.data.faqs && entry.data.faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: entry.data.faqs.map((f: any) => ({
+      '@type': 'Question',
+      name: stripInlineMarkdown(f.question),
+      acceptedAnswer: { '@type': 'Answer', text: stripInlineMarkdown(f.answer) },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={`${entry.data.title}｜链接排障`}
+  description={entry.data.description}
+  ogType="article"
+  publishDate={entry.data.pubDate}
+  modifiedDate={entry.data.updatedDate}
+  author={entry.data.author}
+  tags={entry.data.tags}
+  structuredData={schemas}
+>
+  <div class="max-w-7xl mx-auto px-4 pb-16">
+    <Breadcrumb
+      items={[
+        { label: '首页', href: '/' },
+        { label: '独立品牌评测', href: '/reviews/' },
+        { label: brand ? `${brand.brandName}评测` : entry.data.h1 },
+      ]}
+    />
+
+    {brand && (
+      <header class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div class="flex items-center gap-4">
+            {brand.logo ? (
+              <img
+                src={brand.logo}
+                alt={`${brand.brandName} Logo`}
+                width="56"
+                height="56"
+                class="w-14 h-14 rounded-xl object-cover border border-slate-200 bg-slate-50 shrink-0"
+              />
+            ) : (
+              <div
+                class="w-14 h-14 rounded-xl flex items-center justify-center text-white font-bold text-lg shrink-0"
+                style={`background-color: ${brand.brandColor};`}
+              >
+                {brand.brandName.slice(0, 2)}
+              </div>
+            )}
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2 py-0.5 bg-[#173B57] text-white font-semibold rounded">独立深度评测</span>
+                <DataStatusBadge status={brand.dataStatus} />
+                <span class="text-slate-500 mono-num">商业序 #{brand.commercialOrder}（不等于客观跑分排位）</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-bold text-[#173B57] mt-1.5 leading-snug">
+                {entry.data.h1}
+              </h1>
+            </div>
+          </div>
+
+          <div class="shrink-0">
+            <a
+              href={`/brands/${brand.slug}/`}
+              class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#2563EB] bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg transition-colors whitespace-nowrap"
+            >
+              查看完整套餐价格与注册详情页 →
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-xl bg-[#F0F7FF] border border-blue-200 p-4 sm:p-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] block mb-1">
+            独立评测核心结论（Answer-First）
+          </span>
+          <p class="inline-md text-sm text-slate-800 leading-relaxed" set:html={renderInlineMarkdown(entry.data.quickAnswer)} />
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-500">
+          <span>撰写：{entry.data.author}</span>
+          <span>审校：{entry.data.reviewer}</span>
+          <span class="mono-num">更新：{entry.data.updatedDate}</span>
+          <span>关键词：{entry.data.primaryKeyword || `${brand.brandName}评测`}</span>
+        </div>
+      </header>
+    )}
+
+    {brand && <BrandObservatory brand={brand} />}
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6">
+      <article class="lg:col-span-8 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs">
+        <div class="article-prose" data-review-prose>
+          <Content />
+        </div>
+        <span data-review-prose-end hidden></span>
+
+        {entry.data.faqs && entry.data.faqs.length > 0 && (
+          <section class="mt-10 pt-6 border-t border-slate-200">
+            <h2 class="text-xl font-bold text-[#173B57] mb-4">评测专题常见问题（FAQ）</h2>
+            <div class="space-y-3">
+              {entry.data.faqs.map((faq: any) => (
+                <details class="group border border-slate-200 rounded-lg p-4 bg-slate-50/70">
+                  <summary class="font-semibold text-sm text-[#173B57] cursor-pointer list-none flex items-center justify-between gap-2">
+                    <span class="inline-md" set:html={renderInlineMarkdown(faq.question)} />
+                    <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform shrink-0">▼</span>
+                  </summary>
+                  <p class="inline-md text-sm text-slate-600 mt-3 leading-relaxed" set:html={renderInlineMarkdown(faq.answer)} />
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {brand && (
+          <div class="mt-8 pt-6 border-t border-slate-200 space-y-4">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-sm font-bold text-[#173B57]">完成选型判断？查看 {brand.brandName} 商业资费详情页</div>
+                <p class="text-xs text-slate-600 mt-0.5">对照全部套餐价目、优惠码限制与购买前售后须知。</p>
+              </div>
+              <a
+                href={`/brands/${brand.slug}/`}
+                class="shrink-0 px-4 py-2 text-xs font-semibold text-white bg-[#173B57] hover:bg-[#0F293D] rounded-lg transition-colors text-center"
+              >
+                进入 {brand.brandName} 详情与套餐页 →
+              </a>
+            </div>
+            <AffiliateCTA slug={brand.slug} buttonLabel={`前往 ${brand.brandName} 官方入口`} compact />
+          </div>
+        )}
+
+        <footer class="mt-8 pt-4 border-t border-slate-200 text-xs text-slate-500 space-y-1.5">
+          <p><strong>数据与测试来源：</strong>{entry.data.sources.join('；')}</p>
+          <p><strong>最后核查：</strong>{entry.data.updatedDate} · 若数据过时欢迎提交 <a href="/corrections/" class="text-[#2563EB] underline">纠错记录</a>。</p>
+        </footer>
+      </article>
+
+      <aside class="lg:col-span-4 space-y-5" data-pagefind-ignore>
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sticky top-28 space-y-5">
+          {tocHeadings.length > 0 && (
+            <div>
+              <h2 class="text-sm font-bold text-[#173B57] mb-3 pb-2 border-b border-slate-100">评测目录</h2>
+              <ul class="space-y-1.5 text-xs max-h-[45vh] overflow-y-auto">
+                {tocHeadings.map((h) => (
+                  <li class={h.depth === 3 ? 'pl-3' : ''}>
+                    <a href={`#${h.slug}`} class="text-slate-600 hover:text-[#2563EB] block py-0.5 leading-snug">
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="pt-4 border-t border-slate-100">
+            <h3 class="text-xs font-bold text-[#173B57] mb-2.5">上下游关联与横向比对</h3>
+            <ul class="space-y-2 text-xs">
+              {brand && (
+                <li>
+                  <a href={`/brands/${brand.slug}/`} class="text-[#2563EB] font-semibold hover:underline block">
+                    → {brand.brandName} 商业详情与套餐价目
+                  </a>
+                </li>
+              )}
+              {(entry.data.relatedLinks || []).map((l: any) => (
+                <li>
+                  <a href={l.href} class="text-[#2563EB] hover:underline block">→ {l.label}</a>
+                </li>
+              ))}
+              <li>
+                <a href="/compare/" class="text-slate-600 hover:text-[#2563EB] block">→ 进入品牌两两横向对比中心</a>
+              </li>
+              <li>
+                <a href="/recommend/" class="text-slate-600 hover:text-[#2563EB] block">→ 返回机场推荐多维选型</a>
+              </li>
+            </ul>
+          </div>
+
+          {peerReviews.length > 0 && (
+            <div class="pt-4 border-t border-slate-100">
+              <h3 class="text-xs font-bold text-[#173B57] mb-2.5">其他品牌独立评测</h3>
+              <ul class="space-y-1.5 text-xs">
+                {peerReviews.map((p) => (
+                  <li>
+                    <a href={`/reviews/${p.slug}/`} class="text-slate-600 hover:text-[#2563EB] block">
+                      {p.name} 深度评测 →
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import PillarDeepLayout from '../../components/PillarDeepLayout.astro';
+import AffiliateCTA from '../../components/AffiliateCTA.astro';
+import * as pillarMd from '../../data/pillars/recommend.md';
+
+const entries = (await getCollection('recommend')).sort((a, b) => a.data.order - b.data.order);
+const subLinks = entries.map((e) => ({
+  title: e.data.h1,
+  description: e.data.description,
+  href: `/recommend/${e.id}/`,
+  badge: e.data.categoryLabel,
+  updatedDate: e.data.updatedDate,
+}));
+
+const headings = pillarMd.getHeadings();
+const PillarContent = pillarMd.Content;
+
+const faqs = [
+  {
+    question: '2026 年第一次买机场，应该优先选年付低价还是常规月付？',
+    answer: '优先选常规月付（集中于 ¥15–¥27/月）。不同宽带运营商连接同一条跨境入口的延迟与晚高峰体验差异极大，先用 1 个月实测自家网络和常用 AI/流媒体后再决定是否续费长周期，能把试错成本降到最低。',
+  },
+  {
+    question: '为什么本页最先展示光速云？这是独立测速第一名吗？',
+    answer: '不是。光速云在本站属于首页及推荐专栏的主推合作服务商，展示顺序为商业编辑展示顺序，并非受控同时间跨品牌测速排行。光速云页面同样完整保留了其 2026-08-19 实测中的港节点 OpenAI 限制、新/台 YouTube 送中及文档冲突披露。',
+  },
+  {
+    question: '习惯用 Clash Verge Rev、Shadowrocket 或 OpenWrt 软路由，哪些品牌直接不能选？',
+    answer: '纯官方专属客户端且不提供第三方订阅链接的品牌均不可导入开源软件，包括飞猫云、隐形人、Firefly、灵猫网络、SOGO云、闪跃、全球云与无忧链接（2026-10 资料）。请优先在支持第三方订阅的品牌（如光速云、星岛梦、唯兔云、一翻云、梯子云等）中挑选。',
+  },
+  {
+    question: '什么情况最适合购买“不限时一次性流量包”？',
+    answer: '两种场景最划算：1）每月海外流量消耗极低（如 10GB 以内），买月付浪费；2）已经有一家主力月/年付机场，再买一个支持第三方订阅的 ¥100–¥147 不限时包作为主机场维护或断流时的零月租应急备胎。',
+  },
+  {
+    question: '为什么看到很多机场都写“IEPL 专线”，但价格从 5.6 元到 25 元差距这么大？',
+    answer: '首先 5.6 元/月属于年付折算且流量仅 60GB，其次不同服务商在入口服务器规格、共享人数上限、晚高峰冗余和实测证据透明度上差距明显。对于自称 IEPL/IPLC 却无实测图支撑的方案，务必坚持月付小额自测。',
+  },
+  {
+    question: '需要稳定使用 ChatGPT、Claude 和 Gemini，选点时要注意什么？',
+    answer: '核心注意不要把 AI 流量留在香港节点（香港地区政策受限，实测香港节点 OpenAI 多为仅 APP 且 Gemini 多数失败）。推荐在客户端策略组把 AI 定向到日本、新加坡或美国节点，且 Claude 建议锁定单一地区固定节点避免高频跳跃触发封号。',
+  },
+  {
+    question: '“不限设备数量”套餐可以全宿舍或十几位同事一起合租吗？',
+    answer: '不可以。“不限设备”指个人或同家庭合理范围的多终端在线，若同一订阅在短时间内出现多个跨省市、多基站并发公网 IP，会触发机场后台防滥用审计风控导致封号或停用订阅。',
+  },
+  {
+    question: '看测速报告时，为什么凌晨的 500Mbps 截图不能代表全天都这么快？',
+    answer: '凌晨时段家庭宽带出口几乎空载，即便普通公网中转也能跑满高速；真正考验机场通道容量与抗 QoS 能力的是晚高峰 20:00–23:00。购入后务必在晚 9 点观看 4K 视频或测试单线程下载加以验证。',
+  },
+  {
+    question: '如果买完后发现完全连不上，怎么判断是机场问题还是自己设备问题？',
+    answer: '请勿第一时间下结论，先用本站「交互式故障自查台」排查四件事：电脑系统时间误差是否在 90 秒内、是否开启着旧版 Clash for Windows 内核、手机 5G 热点切换后是否恢复，以及客户端日志是否显示端口被本地杀软/加速器占用了。',
+  },
+  {
+    question: '推荐列表里的优惠码为什么有时在年付小包上用不了？',
+    answer: '百元以内的特价年付轻量包和一次性永久包本身已压缩利润，因此多数服务商（如光速云轻量/147包、Firefly 年付版、闪跃年付版、灵猫年付小包）明确规定不参与额外优惠码叠加折扣。',
+  },
+];
+---
+
+<PillarDeepLayout
+  title="2026 机场推荐与服务选型指南｜稳定、靠谱、新手、多设备与备用方案"
+  description="基于 32 家品牌结构化数据与 2026 年归档实测图，从客户端兼容性、IEPL/BGP 线路、AI/流媒体可用性与月付/年付成本角度提供客观机场推荐与选型决策框架。"
+  h1="机场服务推荐与多维度选型决策指南"
+  eyebrow="Pillar 01 · Service Selection & Recommendations"
+  sectionName="机场推荐"
+  intro="当您已通过排障排除设备系统与客户端本地故障，确实需要评估、选购或替换一家网络服务商时，本指南将基于真实品牌档案与实测证据，帮助您按使用场景做出理性选择。"
+  quickAnswer="选购机场服务首先核对两项约束：1) 是否必须支持 Clash Verge Rev / Shadowrocket / OpenWrt 第三方订阅（仅用官方 App 的新手与规则玩家适配品牌完全不同）；2) 首单优先选择 ¥15–¥27/月付档位实测晚高峰，再决定是否长期年付或叠加 ¥100–¥147 级不限时备用流量包。前排展示以主推合作方光速云为例，顺序属编辑展示而非独立测速排行榜。"
+  headings={headings}
+  subLinks={subLinks}
+  subLinksHeading="机场推荐二级专题与细分场景指南"
+  faqs={faqs}
+  sources={['推广机场品牌清单.txt', '主推光速云品牌信息.txt', '2026-08-11 实测资料包', '2026-08-19 光速云 MiaoKo 实测图']}
+  ctaLink={{ label: '筛选 32 家品牌数据库', href: '/brands/' }}
+  crossLinks={[
+    { label: '价格与套餐分析专题', href: '/pricing/', reason: '对比月付、年付折算价、单 GB 成本与隐藏倍率' },
+    { label: '机场品牌数据库（32 家）', href: '/brands/', reason: '按预算、订阅开放度与实测证据多条件检索品牌' },
+    { label: '线路与节点技术百科', href: '/network/', reason: '弄清 IEPL、IPLC、BGP 与测速指标真实含义' },
+    { label: '服务商两两横向对比中心', href: '/compare/', reason: '查看光速云对比飞猫云、暮光、星岛梦等实证拆解' },
+  ]}
+>
+  <div slot="top-module" class="mb-6">
+    <AffiliateCTA slug="guangsu" buttonLabel="查看主推合作方光速云官方页面" />
+  </div>
+
+  <PillarContent />
+</PillarDeepLayout>

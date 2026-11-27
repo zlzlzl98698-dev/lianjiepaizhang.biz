@@ -1,0 +1,1228 @@
+{
+  "generatedAt": "2026-11-27",
+  "clusterCount": 30,
+  "clusters": {
+    "troubleshooting-level3-longtail": [
+      {
+        "primaryKeyword": "节点超时",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/troubleshooting/node-timeout/all-nodes-timeout/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "部分节点超时",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/troubleshooting/node-timeout/partial-timeout/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "订阅更新失败",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/troubleshooting/subscription/update-failed/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "DNS 错误",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/troubleshooting/dns/resolution-failure/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "v2rayN 测速超时",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/troubleshooting/node-timeout/v2rayn-real-delay-timeout/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "订阅返回空白怎么办",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/troubleshooting/subscription/empty-200-response/",
+        "priority": "P0",
+        "contentStatus": "published"
+      }
+    ],
+    "troubleshooting-connectivity": [
+      {
+        "primaryKeyword": "连接成功但无法访问网络",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/troubleshooting/connected-no-internet/",
+        "priority": "P0",
+        "contentStatus": "published"
+      }
+    ],
+    "troubleshooting-client-crash": [
+      {
+        "primaryKeyword": "客户端无法启动与闪退",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/troubleshooting/client-crash-launch/",
+        "priority": "P0",
+        "contentStatus": "published"
+      }
+    ],
+    "troubleshooting-tun": [
+      {
+        "primaryKeyword": "TUN 模式异常",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/troubleshooting/tun-mode-failure/",
+        "priority": "P0",
+        "contentStatus": "published"
+      }
+    ],
+    "troubleshooting-proxy": [
+      {
+        "primaryKeyword": "系统代理异常与端口冲突",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/troubleshooting/system-proxy-conflict/",
+        "priority": "P1",
+        "contentStatus": "published"
+      }
+    ],
+    "troubleshooting-device-diff": [
+      {
+        "primaryKeyword": "手机能连电脑不能连",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/troubleshooting/mobile-works-pc-fails/",
+        "priority": "P0",
+        "contentStatus": "published"
+      }
+    ],
+    "troubleshooting-performance": [
+      {
+        "primaryKeyword": "网络速度慢与晚高峰卡顿",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/troubleshooting/slow-speed-evening-peak/",
+        "priority": "P0",
+        "contentStatus": "published"
+      }
+    ],
+    "troubleshooting-account": [
+      {
+        "primaryKeyword": "账号与套餐状态异常",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/troubleshooting/quota-exhausted-expired/",
+        "priority": "P1",
+        "contentStatus": "published"
+      }
+    ],
+    "clients-desktop": [
+      {
+        "primaryKeyword": "Clash Verge Rev",
+        "searchIntent": "informational_software",
+        "targetUrl": "/clients/clash-verge/",
+        "priority": "P0",
+        "contentStatus": "published"
+      }
+    ],
+    "services-ai": [
+      {
+        "primaryKeyword": "ChatGPT 网络与登录异常",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/services/chatgpt/",
+        "priority": "P0",
+        "contentStatus": "published"
+      }
+    ],
+    "brands-flagship": [
+      {
+        "primaryKeyword": "光速云",
+        "searchIntent": "commercial_brand",
+        "targetUrl": "/brands/guangsu/",
+        "priority": "P0",
+        "contentStatus": "published"
+      }
+    ],
+    "commercial-recommend": [
+      {
+        "primaryKeyword": "机场推荐",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/recommend/",
+        "priority": "P0",
+        "contentStatus": "published"
+      }
+    ],
+    "recommend-secondary-hub": [
+      {
+        "primaryKeyword": "机场排行",
+        "searchIntent": "commercial_comparison",
+        "targetUrl": "/recommend/ranking/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "靠谱机场",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/recommend/reliable/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "稳定机场",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/recommend/stable/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "好用的机场",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/recommend/easy-to-use/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "新手机场推荐",
+        "searchIntent": "commercial_and_howto",
+        "targetUrl": "/recommend/beginner/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "性价比机场",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/recommend/value/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "2026 机场推荐",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/recommend/2026/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "老牌机场",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/recommend/veteran/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "多设备机场",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/recommend/multi-device/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "备用机场",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/recommend/backup/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "售后服务完善的机场",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/recommend/after-sales/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场客户端易用性",
+        "searchIntent": "commercial_comparison",
+        "targetUrl": "/recommend/client-usability/",
+        "priority": "P0",
+        "contentStatus": "published"
+      }
+    ],
+    "pricing-secondary-hub": [
+      {
+        "primaryKeyword": "便宜机场",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/pricing/cheap/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "一元机场",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/pricing/one-yuan/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "月付机场",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/pricing/monthly/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "不限时机场",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/pricing/unlimited-time/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "性价比机场套餐",
+        "searchIntent": "commercial_comparison",
+        "targetUrl": "/pricing/value-plans/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "年付机场",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/pricing/annual/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "大流量机场",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/pricing/high-traffic/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "多设备机场套餐",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/pricing/multi-device/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场套餐倍率",
+        "searchIntent": "informational_calculation",
+        "targetUrl": "/pricing/multiplier-explained/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场优惠码",
+        "searchIntent": "commercial_transactional",
+        "targetUrl": "/pricing/coupons/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场套餐价格对比",
+        "searchIntent": "commercial_comparison",
+        "targetUrl": "/pricing/plan-comparison/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场退款规则",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/pricing/refund-rules/",
+        "priority": "P0",
+        "contentStatus": "published"
+      }
+    ],
+    "compare-level3-longtail": [
+      {
+        "primaryKeyword": "光速云对比飞猫云",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/compare/guangsu-vs-feimao/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "光速云对比暮光加速",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/compare/guangsu-vs-muguang/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "光速云对比星岛梦",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/compare/guangsu-vs-xingdaomeng/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "光速云对比微风网络",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/compare/guangsu-vs-weifeng/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "光速云对比小明Cloud",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/compare/guangsu-vs-xiaoming/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "自研端 vs 第三方订阅",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/compare/exclusive-client-vs-third-party/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "飞猫云对比星岛梦",
+        "searchIntent": "commercial_comparison",
+        "targetUrl": "/compare/feimao-vs-xingdaomeng/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "光速云对比二猫云",
+        "searchIntent": "commercial_comparison",
+        "targetUrl": "/compare/guangsu-vs-ermao/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "同价位机场对比",
+        "searchIntent": "commercial_comparison",
+        "targetUrl": "/compare/same-price-tier-comparison/",
+        "priority": "P1",
+        "contentStatus": "published"
+      }
+    ],
+    "vpn-secondary-hub": [
+      {
+        "primaryKeyword": "VPN 推荐",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/vpn/vpn-recommend/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "免费 VPN",
+        "searchIntent": "informational_risk",
+        "targetUrl": "/vpn/free-vpn/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "手机 VPN",
+        "searchIntent": "informational_and_commercial",
+        "targetUrl": "/vpn/mobile-vpn/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "Windows VPN",
+        "searchIntent": "informational_and_howto",
+        "targetUrl": "/vpn/windows-vpn/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "VPN 评测",
+        "searchIntent": "commercial_comparison",
+        "targetUrl": "/vpn/vpn-comparison/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "游戏加速器",
+        "searchIntent": "informational_and_commercial",
+        "targetUrl": "/vpn/game-accelerator/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "VPN 和代理的区别",
+        "searchIntent": "informational_definition",
+        "targetUrl": "/vpn/vpn-vs-proxy/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "VPN 连接失败",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/vpn/vpn-connection-failed/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "VPN 速度慢",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/vpn/vpn-slow/",
+        "priority": "P1",
+        "contentStatus": "published"
+      }
+    ],
+    "clients-secondary-hub": [
+      {
+        "primaryKeyword": "Windows 代理客户端",
+        "searchIntent": "informational_and_software",
+        "targetUrl": "/clients/windows/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "安卓代理客户端",
+        "searchIntent": "informational_and_software",
+        "targetUrl": "/clients/android/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "iOS 代理软件",
+        "searchIntent": "informational_and_software",
+        "targetUrl": "/clients/ios/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "macOS 代理软件",
+        "searchIntent": "informational_and_software",
+        "targetUrl": "/clients/macos/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "Linux 代理客户端",
+        "searchIntent": "informational_and_software",
+        "targetUrl": "/clients/linux/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "OpenWrt 代理插件",
+        "searchIntent": "informational_and_software",
+        "targetUrl": "/clients/openwrt/",
+        "priority": "P1",
+        "contentStatus": "published"
+      }
+    ],
+    "services-secondary-hub": [
+      {
+        "primaryKeyword": "Claude 机场",
+        "searchIntent": "informational_and_commercial",
+        "targetUrl": "/services/claude/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "Gemini 机场",
+        "searchIntent": "informational_and_commercial",
+        "targetUrl": "/services/gemini/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "AI 工具无法访问",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/services/ai-env-check/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "Netflix 解锁",
+        "searchIntent": "informational_and_commercial",
+        "targetUrl": "/services/netflix-unlock/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "YouTube 加速",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/services/youtube-buffering/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "Disney+ 解锁",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/services/disney-plus/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "TikTok 网络连接",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/services/tiktok-connection/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "Spotify 连接问题",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/services/spotify-connection/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "流媒体解锁测试",
+        "searchIntent": "informational_methodology",
+        "targetUrl": "/services/streaming-check/",
+        "priority": "P0",
+        "contentStatus": "published"
+      }
+    ],
+    "network-secondary-hub": [
+      {
+        "primaryKeyword": "IEPL",
+        "searchIntent": "informational_technical",
+        "targetUrl": "/network/iepl/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "IPLC",
+        "searchIntent": "informational_technical",
+        "targetUrl": "/network/iplc/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "BGP 网络",
+        "searchIntent": "informational_technical",
+        "targetUrl": "/network/bgp/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "网络中转",
+        "searchIntent": "informational_technical",
+        "targetUrl": "/network/relay-transit/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "香港节点",
+        "searchIntent": "informational_technical",
+        "targetUrl": "/network/hk-nodes/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "美国节点",
+        "searchIntent": "informational_technical",
+        "targetUrl": "/network/us-nodes/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "原生 IP",
+        "searchIntent": "informational_technical",
+        "targetUrl": "/network/native-ip/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "节点倍率",
+        "searchIntent": "informational_calculation",
+        "targetUrl": "/network/node-multiplier/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "低延迟节点",
+        "searchIntent": "informational_technical",
+        "targetUrl": "/network/latency-jitter-loss/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场测速",
+        "searchIntent": "informational_methodology",
+        "targetUrl": "/network/evening-peak/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "DNS 解析原理",
+        "searchIntent": "informational_technical",
+        "targetUrl": "/network/dns-principle/",
+        "priority": "P1",
+        "contentStatus": "published"
+      }
+    ],
+    "guides-secondary-hub": [
+      {
+        "primaryKeyword": "机场订阅教程",
+        "searchIntent": "informational_howto",
+        "targetUrl": "/guides/airport-subscription/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "客户端安装教程",
+        "searchIntent": "informational_howto",
+        "targetUrl": "/guides/client-install/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "Clash 配置教程",
+        "searchIntent": "informational_howto",
+        "targetUrl": "/guides/clash-config/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "Shadowrocket 使用教程",
+        "searchIntent": "informational_howto",
+        "targetUrl": "/guides/shadowrocket-guide/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "v2rayN 教程",
+        "searchIntent": "informational_howto",
+        "targetUrl": "/guides/v2rayn-guide/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "Clash 分流规则",
+        "searchIntent": "informational_howto",
+        "targetUrl": "/guides/routing-rules/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "TUN 模式",
+        "searchIntent": "informational_howto",
+        "targetUrl": "/guides/tun-mode/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "Clash DNS 配置",
+        "searchIntent": "informational_howto",
+        "targetUrl": "/guides/dns-config/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "系统代理设置",
+        "searchIntent": "informational_howto",
+        "targetUrl": "/guides/system-proxy/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场多设备使用",
+        "searchIntent": "informational_howto",
+        "targetUrl": "/guides/multi-device/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "配置文件备份",
+        "searchIntent": "informational_howto",
+        "targetUrl": "/guides/subscription-backup/",
+        "priority": "P1",
+        "contentStatus": "published"
+      }
+    ],
+    "risk-secondary-hub": [
+      {
+        "primaryKeyword": "机场跑路",
+        "searchIntent": "informational_risk",
+        "targetUrl": "/risk/runaway-risk/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场避坑",
+        "searchIntent": "informational_and_commercial",
+        "targetUrl": "/risk/avoid-pitfalls/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场停运",
+        "searchIntent": "informational_risk",
+        "targetUrl": "/risk/shutdown/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场替代",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/risk/alternatives/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "年付套餐风险",
+        "searchIntent": "informational_risk",
+        "targetUrl": "/risk/annual-plan-risk/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "免费节点风险",
+        "searchIntent": "informational_risk",
+        "targetUrl": "/risk/free-node-risk/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "客户端下载安全",
+        "searchIntent": "informational_security",
+        "targetUrl": "/risk/client-download-security/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场安全吗",
+        "searchIntent": "informational_security",
+        "targetUrl": "/risk/subscription-leak/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场退款",
+        "searchIntent": "informational_and_support",
+        "targetUrl": "/risk/refund-issues/",
+        "priority": "P1",
+        "contentStatus": "published"
+      }
+    ],
+    "brand-independent-reviews": [
+      {
+        "primaryKeyword": "边缘节点EdgeNova评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/edgenova/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "二猫云评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/ermao/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "飞猫云评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/feimao/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "Firefly萤火虫机场评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/firefly/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "光速云评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/guangsu/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "灵动云评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/lingdong/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "灵猫网络评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/lingmao/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "暮光加速评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/muguang/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "全球云评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/quanqiu/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "SOGO云评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/sogo/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "U1S1机场评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/u1s1/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "微风网络评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/weifeng/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "唯兔云评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/weitu/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "无忧链接评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/wuyou/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "小明Cloud评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/xiaoming/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "星岛梦评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/xingdaomeng/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "一翻云评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/yifan/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "隐形人机场评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/yinxingren/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "光年梯评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/guangnian/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "极连云评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/jilian/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "可信云评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/kexin/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "速界机场评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/sujie/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "宇宙云机场评测",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/reviews/yuzhou/",
+        "priority": "P1",
+        "contentStatus": "published"
+      }
+    ],
+    "clients-level3-longtail": [
+      {
+        "primaryKeyword": "安卓Clash与v2rayNG对比",
+        "searchIntent": "commercial_comparison",
+        "targetUrl": "/clients/android/v2rayng-vs-cmfa/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "Clash Verge常见错误",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/clients/clash-verge/common-errors/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "Clash Verge Rev Windows 教程",
+        "searchIntent": "informational_how_to",
+        "targetUrl": "/clients/clash-verge/windows/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "Linux Clash TUN权限",
+        "searchIntent": "informational_how_to",
+        "targetUrl": "/clients/linux/tun-permissions-and-packages/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "Mac软件已损坏怎么解决",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/clients/macos/damaged-app-xattr-fix/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "安卓VPN后台断线",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/clients/android/chinese-rom-keepalive-and-per-app/",
+        "priority": "P1",
+        "contentStatus": "published"
+      }
+    ],
+    "guides-level3-longtail": [
+      {
+        "primaryKeyword": "Fake-IP和Redir-Host区别",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/guides/dns-config/fake-ip-vs-redir-host/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "Clash分流规则配置",
+        "searchIntent": "informational_how_to",
+        "targetUrl": "/guides/routing-rules/ai-and-china-direct/",
+        "priority": "P1",
+        "contentStatus": "published"
+      }
+    ],
+    "network-level3-longtail": [
+      {
+        "primaryKeyword": "按运营商选机场节点",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/network/bgp/isp-entry-selection/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "辨别真假IEPL机场",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/network/iepl/how-to-verify-dedicated-line/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "查询IP是否机房",
+        "searchIntent": "informational_how_to",
+        "targetUrl": "/network/native-ip/asn-check-guide/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "URL-Test测速原理",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/network/latency-jitter-loss/url-test-vs-browser-speed-gap/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "VLESS-Reality 直连优势",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/network/relay-transit/vless-reality-light-transit-alternative/",
+        "priority": "P1",
+        "contentStatus": "published"
+      }
+    ],
+    "pricing-level3-longtail": [
+      {
+        "primaryKeyword": "光速云优惠码限制",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/pricing/coupons/guangsu-amm-rules/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场每月需要多少流量",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/pricing/high-traffic/monthly-usage-estimate/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "月付机场首月测试",
+        "searchIntent": "informational_how_to",
+        "targetUrl": "/pricing/monthly/first-month-checklist/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "高倍率节点避坑",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/pricing/multiplier-explained/high-multiplier-pitfalls/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "按量包 vs 包月核算",
+        "searchIntent": "commercial_comparison",
+        "targetUrl": "/pricing/unlimited-time/vs-monthly/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "年付轻量版适合谁",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/pricing/annual/light-annual-vs-high-monthly/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场优惠码核实",
+        "searchIntent": "commercial_comparison",
+        "targetUrl": "/pricing/coupons/cross-doc-coupon-conflicts/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场在线IP数计算",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/pricing/multi-device/wifi-to-hotspot-two-ips/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "一分机场套路",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/pricing/one-yuan/renewal-price-jump-and-limits/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场资费差异核查",
+        "searchIntent": "commercial_comparison",
+        "targetUrl": "/pricing/plan-comparison/price-conflict-reconciliation/",
+        "priority": "P0",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "永久流量包优惠限制",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/pricing/unlimited-time/147-permanent-coupon-exclusions/",
+        "priority": "P0",
+        "contentStatus": "published"
+      }
+    ],
+    "recommend-level3-longtail": [
+      {
+        "primaryKeyword": "机场测速造假识别",
+        "searchIntent": "commercial_comparison",
+        "targetUrl": "/recommend/ranking/speedtest-conflict-audit/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "Clash Fallback 自动切换",
+        "searchIntent": "informational_how_to",
+        "targetUrl": "/recommend/stable/fallback-auto-switch/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "老牌机场辨别",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/recommend/veteran/how-to-verify/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "新手免配置客户端",
+        "searchIntent": "informational_how_to",
+        "targetUrl": "/recommend/easy-to-use/flclash-and-karing-guide/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "MiaoKo测速局限性",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/recommend/ranking/same-day-different-time-limitation/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场资料真伪核对",
+        "searchIntent": "commercial_comparison",
+        "targetUrl": "/recommend/reliable/conflict-audit-methodology/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "老牌机场值得买吗",
+        "searchIntent": "commercial_comparison",
+        "targetUrl": "/recommend/veteran/veteran-vs-new-pricing-premium/",
+        "priority": "P1",
+        "contentStatus": "published"
+      }
+    ],
+    "risk-level3-longtail": [
+      {
+        "primaryKeyword": "换机场怎么迁移配置",
+        "searchIntent": "informational_how_to",
+        "targetUrl": "/risk/alternatives/pre-switch-checklist/",
+        "priority": "P1",
+        "contentStatus": "published"
+      }
+    ],
+    "services-level3-longtail": [
+      {
+        "primaryKeyword": "怎么看MiaoKo解锁图",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/services/streaming-check/miaoko-matrix-guide/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "TikTok防黑屏步骤",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/services/tiktok-connection/anti-blackscreen-steps/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "流媒体解锁结果不准",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/services/streaming-check/browser-vs-cli-mismatch/",
+        "priority": "P1",
+        "contentStatus": "published"
+      }
+    ],
+    "vpn-level3-longtail": [
+      {
+        "primaryKeyword": "靠谱免费VPN限制",
+        "searchIntent": "commercial_investigation",
+        "targetUrl": "/vpn/free-vpn/warp-vs-proton-limits/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "机场支持FullCone吗",
+        "searchIntent": "informational_analysis",
+        "targetUrl": "/vpn/game-accelerator/udp-fullcone-nat/",
+        "priority": "P1",
+        "contentStatus": "published"
+      },
+      {
+        "primaryKeyword": "手机锁屏VPN断开",
+        "searchIntent": "informational_troubleshooting",
+        "targetUrl": "/vpn/mobile-vpn/lockscreen-disconnect-fix/",
+        "priority": "P1",
+        "contentStatus": "published"
+      }
+    ]
+  }
+}

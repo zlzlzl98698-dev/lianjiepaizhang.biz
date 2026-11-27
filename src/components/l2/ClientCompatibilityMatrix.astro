@@ -1,0 +1,123 @@
+---
+import clientsData from '../../data/clients.json';
+import type { ClientFilterPreset } from '../../data/l2/types';
+
+interface Props {
+  preset?: ClientFilterPreset;
+  heading?: string;
+  subheading?: string;
+}
+
+const {
+  preset = 'all',
+  heading = '第三方客户端与代理内核兼容矩阵',
+  subheading = '严格区分客户端软件（应用前端）、代理内核（路由引擎）与网络协议。所有开源项目请通过官方 GitHub Releases 或外区官方应用商店获取。',
+} = Astro.props;
+
+type Client = (typeof clientsData)[number];
+
+function filterClients(list: Client[], mode: ClientFilterPreset): Client[] {
+  switch (mode) {
+    case 'windows':
+      return list.filter((c) => c.platforms.includes('Windows'));
+    case 'android':
+      return list.filter((c) => c.platforms.includes('Android'));
+    case 'ios':
+      return list.filter((c) => c.platforms.some((p) => p.includes('iOS') || p.includes('iPadOS')));
+    case 'macos':
+      return list.filter((c) => c.platforms.includes('macOS'));
+    case 'linux':
+      return list.filter((c) => c.platforms.includes('Linux'));
+    case 'openwrt':
+      return list.filter((c) => c.platforms.some((p) => p.includes('OpenWrt')));
+    case 'cores':
+      return list.filter((c) => c.category === 'proxy_core');
+    case 'clash_family':
+      return list.filter((c) => c.cores.some((x) => x.includes('Mihomo') || x.includes('Clash')));
+    case 'singbox_xray':
+      return list.filter((c) => c.cores.some((x) => x.includes('sing-box') || x.includes('Xray')));
+    default:
+      return list.slice(0, 12);
+  }
+}
+
+const rows = filterClients(clientsData, preset);
+---
+
+<section data-l2-module="client-matrix" class="my-8 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 not-prose">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+    <div>
+      <span class="text-[11px] font-bold uppercase tracking-wider text-[#2563EB] mono-num">
+        Client & Core Compatibility Matrix
+      </span>
+      <h2 class="text-lg sm:text-xl font-bold text-[#173B57] mt-0.5">{heading}</h2>
+      <p class="text-xs text-slate-600 mt-1 leading-relaxed">{subheading}</p>
+    </div>
+    <a href="/clients/" class="shrink-0 text-xs font-semibold text-[#2563EB] hover:underline whitespace-nowrap">
+      查看全部 24 款客户端与内核档案 →
+    </a>
+  </div>
+
+  <div class="overflow-x-auto bg-white border border-slate-200 rounded-xl">
+    <table class="w-full text-left border-collapse text-xs min-w-[720px]">
+      <thead>
+        <tr class="bg-slate-100/80 border-b border-slate-200 text-slate-600 font-semibold">
+          <th class="py-2.5 px-3">软件 / 内核实体</th>
+          <th class="py-2.5 px-3">层级类别</th>
+          <th class="py-2.5 px-3">底层内核</th>
+          <th class="py-2.5 px-3">支持系统平台</th>
+          <th class="py-2.5 px-3">授权与费用</th>
+          <th class="py-2.5 px-3">维护状态与安全边界</th>
+          <th class="py-2.5 px-3 text-right">技术档案</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {rows.map((c) => (
+          <tr class="hover:bg-blue-50/30 transition-colors">
+            <td class="py-3 px-3 align-top">
+              <a href={`/clients/${c.slug}/`} class="font-bold text-[#173B57] hover:text-[#2563EB] block">
+                {c.name}
+              </a>
+              <span class="text-[11px] text-slate-400 mono-num">{c.difficulty}</span>
+            </td>
+            <td class="py-3 px-3 align-top">
+              <span class="px-2 py-0.5 rounded bg-blue-50 text-[#2563EB] border border-blue-200 text-[11px]">
+                {c.entityType}
+              </span>
+            </td>
+            <td class="py-3 px-3 align-top text-slate-700 font-mono text-[11px]">{c.cores.join(' / ')}</td>
+            <td class="py-3 px-3 align-top text-slate-600">{c.platforms.join(' · ')}</td>
+            <td class="py-3 px-3 align-top text-slate-700">
+              <div>{c.pricing}</div>
+              <div class="text-[11px] text-slate-400">{c.license}</div>
+            </td>
+            <td class="py-3 px-3 align-top max-w-[210px]">
+              {c.maintenanceStatus === 'active' ? (
+                <span class="inline-block px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px]">
+                  active · 活跃维护
+                </span>
+              ) : (
+                <span class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[11px]">
+                  {c.maintenanceStatus} · 需注意风险
+                </span>
+              )}
+              <p class="text-[11px] text-slate-500 mt-1 line-clamp-2">{c.versionNote}</p>
+            </td>
+            <td class="py-3 px-3 align-top text-right whitespace-nowrap">
+              <a
+                href={`/clients/${c.slug}/`}
+                class="inline-block px-2.5 py-1 text-[11px] font-semibold text-[#173B57] bg-slate-100 hover:bg-slate-200 rounded transition-colors"
+              >
+                详细配置与报错 →
+              </a>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="mt-3 text-[11px] text-slate-500">
+    安全提示：第三方客户端本身不包含服务器节点，请勿通过百度/必应竞价广告站或 Google Play 假冒安装包（如已停维护的 NekoBox）下载软件；需确认服务商支持通用订阅导入。
+  </p>
+</section>

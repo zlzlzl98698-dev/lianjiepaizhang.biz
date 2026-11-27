@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import InteractiveDiagnostics from '../../components/InteractiveDiagnostics.astro';
+import NetworkToolsSuite from '../../components/NetworkToolsSuite.astro';
+
+const title = '交互式网络故障诊断中心与参数换算工具｜链接排障';
+const description =
+  '通过五步交互式故障自查台按操作系统、客户端和报错现象定位问题原因，并提供延迟换算、Mbps/MB/s 换算、年付折算、流量倍率计算及客户端兼容性查询工具。';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="max-w-7xl mx-auto px-4 pb-16">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '故障诊断中心与工具' }]} />
+
+    <header class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 mb-8">
+      <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] mono-num">
+        Connection Diagnostics &amp; Tools Center
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-bold text-[#173B57] mt-1">
+        交互式连接故障自查中心与网络实用工具
+      </h1>
+      <p class="text-sm text-slate-600 mt-2 max-w-3xl leading-relaxed">
+        本页根据操作系统、客户端类型与具体症状输出分层自查清单（明确标注为本地自查建议，不伪装实时网络探针，也不采集任何订阅地址、账号或令牌）。下方附带 8 项本地实时换算与兼容性查询工具。
+      </p>
+    </header>
+
+    <InteractiveDiagnostics compact={false} />
+    <NetworkToolsSuite />
+  </div>
+</BaseLayout>

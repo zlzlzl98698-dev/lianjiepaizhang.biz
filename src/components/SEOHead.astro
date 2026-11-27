@@ -1,0 +1,93 @@
+---
+import { SITE_VERIFICATION } from '../data/site-verification';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalUrl?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  publishDate?: string;
+  modifiedDate?: string;
+  author?: string;
+  tags?: string[];
+  noindex?: boolean;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalUrl,
+  ogImage = '/images/site-avatar.jpg',
+  ogType = 'website',
+  publishDate,
+  modifiedDate,
+  author = '链接排障技术编辑组',
+  tags = [],
+  noindex = false,
+  structuredData,
+} = Astro.props;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://lianjiepaizhang.biz';
+const resolvedCanonical =
+  canonicalUrl || new URL(Astro.url.pathname, siteUrl).toString();
+const resolvedOgImage = ogImage.startsWith('http')
+  ? ogImage
+  : new URL(ogImage, siteUrl).toString();
+
+const schemas = Array.isArray(structuredData)
+  ? structuredData
+  : structuredData
+  ? [structuredData]
+  : [];
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+{SITE_VERIFICATION.google && <meta name="google-site-verification" content={SITE_VERIFICATION.google} />}
+{SITE_VERIFICATION.bing && <meta name="msvalidate.01" content={SITE_VERIFICATION.bing} />}
+{SITE_VERIFICATION.shenma && <meta name="shenma-site-verification" content={SITE_VERIFICATION.shenma} />}
+{SITE_VERIFICATION.baidu && <meta name="baidu-site-verification" content={SITE_VERIFICATION.baidu} />}
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? (
+  <meta name="robots" content="noindex, follow" />
+) : (
+  <>
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={resolvedCanonical} />
+  </>
+)}
+<link rel="icon" type="image/jpeg" href="/images/site-avatar.jpg" />
+<link rel="apple-touch-icon" href="/images/site-avatar.jpg" />
+<link rel="alternate" type="application/rss+xml" title="链接排障 RSS 订阅" href="/rss.xml" />
+
+<!-- Open Graph -->
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content="链接排障 Connection Diagnostics" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{!noindex && <meta property="og:url" content={resolvedCanonical} />}
+<meta property="og:image" content={resolvedOgImage} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={resolvedOgImage} />
+
+{ogType === 'article' && (
+  <>
+    <meta name="author" content={author} />
+    {publishDate && <meta property="article:published_time" content={publishDate} />}
+    {modifiedDate && <meta property="article:modified_time" content={modifiedDate} />}
+    {tags.map((tag) => <meta property="article:tag" content={tag} />)}
+  </>
+)}
+
+{schemas.map((item) => (
+  <script type="application/ld+json" set:html={JSON.stringify(item)} />
+))}

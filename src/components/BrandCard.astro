@@ -1,0 +1,131 @@
+---
+import DataStatusBadge from './DataStatusBadge.astro';
+
+export interface BrandRecord {
+  brandName: string;
+  brandAliases: string[];
+  slug: string;
+  commercialOrder: number;
+  isFlagship?: boolean;
+  logo: string | null;
+  brandColor: string;
+  foundedYear: number | null;
+  startingMonthlyEquivalent: number | null;
+  lowestMonthlyPlanPrice: number | null;
+  trafficQuota: string;
+  protocols: string[];
+  networkTypes: string[];
+  regions: string[];
+  subscriptionSupport: boolean | null;
+  proprietaryClient: boolean | null;
+  dataStatus: string;
+  updatedAt: string;
+  editorialAngle: string;
+  evidenceImages?: { src: string; title: string; type: string; testedAt: string }[];
+}
+
+interface Props {
+  brand: BrandRecord;
+}
+
+const { brand } = Astro.props;
+const subBadge =
+  brand.subscriptionSupport === true
+    ? '支持第三方订阅'
+    : brand.subscriptionSupport === false
+    ? '仅官方专属端'
+    : '订阅支持待核实';
+---
+
+<article
+  class="brand-item bg-white border border-slate-200 rounded-xl p-5 hover:border-[#2563EB]/50 hover:shadow-sm transition-all flex flex-col justify-between"
+  data-name={brand.brandName.toLowerCase()}
+  data-aliases={brand.brandAliases.join(',').toLowerCase()}
+  data-slug={brand.slug}
+  data-price={brand.startingMonthlyEquivalent ?? 999}
+  data-sub={brand.subscriptionSupport === true ? 'yes' : brand.subscriptionSupport === false ? 'no' : 'unknown'}
+  data-prop={brand.proprietaryClient === true ? 'yes' : 'no'}
+  data-status={brand.dataStatus}
+  data-year={brand.foundedYear ?? 0}
+  data-line={brand.networkTypes.join(',').toLowerCase()}
+  data-regions={brand.regions.join(',').toLowerCase()}
+  data-evidence={brand.evidenceImages && brand.evidenceImages.length > 0 ? 'yes' : 'no'}
+>
+  <div>
+    <div class="flex items-start justify-between gap-3 mb-3">
+      <div class="flex items-center gap-3 min-w-0">
+        {brand.logo ? (
+          <img
+            src={brand.logo}
+            alt={`${brand.brandName} 品牌标识`}
+            width="44"
+            height="44"
+            loading="lazy"
+            class="w-11 h-11 rounded-lg object-cover border border-slate-200 shrink-0 bg-slate-50"
+          />
+        ) : (
+          <div
+            class="w-11 h-11 rounded-lg flex items-center justify-center text-white font-bold text-base shrink-0"
+            style={`background-color: ${brand.brandColor};`}
+            aria-hidden="true"
+          >
+            {brand.brandName.slice(0, 2)}
+          </div>
+        )}
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 class="text-base font-bold text-[#173B57] truncate">
+              <a href={`/brands/${brand.slug}/`} class="hover:text-[#2563EB]">
+                {brand.brandName}
+              </a>
+            </h3>
+            {brand.isFlagship && (
+              <span class="px-1.5 py-0.5 text-[10px] font-bold bg-blue-600 text-white rounded">
+                主推档案
+              </span>
+            )}
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">
+            {brand.foundedYear ? `${brand.foundedYear} 年资料` : '年份待核实'} · 编辑序 #{brand.commercialOrder}
+          </p>
+        </div>
+      </div>
+      <DataStatusBadge status={brand.dataStatus} />
+    </div>
+
+    <p class="text-xs text-slate-600 leading-relaxed mb-3 line-clamp-2">
+      {brand.editorialAngle}
+    </p>
+
+    <dl class="grid grid-cols-2 gap-2 text-xs bg-slate-50 border border-slate-100 rounded-lg p-3 mb-3">
+      <div>
+        <dt class="text-[11px] text-slate-500">入门折算/月费</dt>
+        <dd class="font-bold text-[#173B57] mono-num mt-0.5">
+          {brand.startingMonthlyEquivalent !== null ? `¥${brand.startingMonthlyEquivalent}/月起` : '待核实'}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-[11px] text-slate-500">客户端兼容</dt>
+        <dd class={`font-semibold mt-0.5 ${brand.subscriptionSupport === true ? 'text-[#16A34A]' : brand.subscriptionSupport === false ? 'text-amber-700' : 'text-slate-500'}`}>
+          {subBadge}
+        </dd>
+      </div>
+      <div class="col-span-2">
+        <dt class="text-[11px] text-slate-500">线路与协议</dt>
+        <dd class="text-slate-700 truncate mt-0.5">
+          {brand.networkTypes[0] || '待核实'} · {brand.protocols[0] || '待核实'}
+        </dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+    <span class="text-slate-400 mono-num">更新 {brand.updatedAt}</span>
+    <a
+      href={`/brands/${brand.slug}/`}
+      class="font-semibold text-[#2563EB] hover:text-[#173B57] inline-flex items-center gap-1"
+    >
+      查看深度档案 <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>

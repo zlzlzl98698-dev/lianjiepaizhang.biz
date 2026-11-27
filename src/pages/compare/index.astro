@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import TopicHubLayout from '../../components/TopicHubLayout.astro';
+import BrandComparisonMatrix from '../../components/l2/BrandComparisonMatrix.astro';
+
+const entries = (await getCollection('compare')).sort((a, b) => a.data.order - b.data.order);
+const items = entries.map((e) => ({
+  title: e.data.h1,
+  description: e.data.description,
+  href: `/compare/${e.id}/`,
+  badge: e.data.categoryLabel,
+  updatedDate: e.data.updatedDate,
+}));
+---
+
+<TopicHubLayout
+  title="机场服务横向对比实验室｜光速云对比飞猫云、暮光加速、星岛梦、微风与小明Cloud"
+  description="基于实际付款成本、月流量、计费周期、IEPL/BGP 线路标注、第三方客户端支持、退款规则与实测截图证据进行客观横向对比；不隐藏跨文档冲突。"
+  h1="机场服务商与客户端架构横向对比实验室"
+  intro="对比维度统一采用：年付折算月费、最低月付门槛、计费周期、线路与协议标注、设备并发限制、第三方订阅支持度、退款条件以及可查证图片证据。凡存在跨品牌数值雷同或价格冲突者均按事实披露。"
+  eyebrow="Pillar 03 Sub-Hub · Comparison & Evaluation Lab"
+  sectionName="服务对比与评测"
+  items={items}
+  ctaLink={{ label: '使用实时两两品牌规格对比器', href: '/diagnostics/#tools' }}
+>
+  <div slot="before-grid" class="mb-8 space-y-6">
+    <div class="rounded-2xl bg-[#F0F7FF] border border-blue-200 p-5 sm:p-6">
+      <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] block mb-1">
+        核心对比方法（Answer-First）
+      </span>
+      <p class="text-sm text-slate-800 leading-relaxed">
+        横向评估任何两家机场时，务必先过滤<strong>第一道硬门槛</strong>：是否支持你要用的客户端（特别是 OpenWrt 软路由、Linux 或 Clash Verge Rev，仅官方专属端服务商如飞猫云、Firefly 无法导入）；再看<strong>第二道证据门槛</strong>：是否具备带时间与工具信息的实测截图档案（如 <a href="/brands/guangsu/" class="text-[#2563EB] underline font-semibold">光速云</a>、<a href="/brands/xingdaomeng/" class="text-[#2563EB] underline font-semibold">星岛梦</a>、<a href="/brands/weitu/" class="text-[#2563EB] underline font-semibold">唯兔云</a>）；最后按最低月付试错成本验证本地宽带兼容性。
+      </p>
+    </div>
+
+    <BrandComparisonMatrix
+      preset="ranking"
+      heading="含实测图档案主力候选横向参比表"
+      subheading="下列条目均来自真实品牌库与 2026-08-11 / 2026-08-19 归档图片清单，点击可对比任意单项与跨文档冲突备注。"
+      limit={8}
+    />
+  </div>
+</TopicHubLayout>

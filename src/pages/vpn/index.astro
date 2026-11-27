@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import PillarDeepLayout from '../../components/PillarDeepLayout.astro';
+import * as pillarMd from '../../data/pillars/vpn.md';
+
+const entries = (await getCollection('vpn')).sort((a, b) => a.data.order - b.data.order);
+const subLinks = entries.map((e) => ({
+  title: e.data.h1,
+  description: e.data.description,
+  href: `/vpn/${e.id}/`,
+  badge: e.data.categoryLabel,
+  updatedDate: e.data.updatedDate,
+}));
+
+const headings = pillarMd.getHeadings();
+const PillarContent = pillarMd.Content;
+
+const faqs = [
+  {
+    question: '传统 VPN 和大家常说的“机场 / Clash 代理”是同一种东西吗？',
+    answer: '不是。传统 VPN（如 WireGuard、OpenVPN）在系统层建立三层全局虚拟网口，握手特征明显且默认全局转发；机场搭配 Clash Verge Rev/v2rayN/Shadowrocket 则基于规则分流协议（VLESS/SS/Hy2）与国内中转专线，能让国内网站直连、海外按需走不同地区节点。',
+  },
+  {
+    question: '为什么很多海外著名的付费商业 VPN 在国内宽带经常连不上？',
+    answer: '绝大多数面向全球市场的传统商业 VPN 没有部署中国大陆三网优化入口（BGP/IEPL），直接从家用宽带连接海外机房极易在高峰期被国际出口拥塞或特征探测拦截。',
+  },
+  {
+    question: '免费 VPN 能用来日常登录邮箱或工作账号吗？',
+    answer: '强烈不建议。免费 VPN 往往存在出口 IP 极度污浊（触发平台风控）、注入广告、记录访问域名甚至在隐私条款中将用户宽带转卖为 P2P 住宅出口节点的安全隐患。',
+  },
+  {
+    question: '为什么手机开着 Shadowrocket 或 Clash 时，状态栏顶上也显示着“VPN”图标？',
+    answer: '这是 iOS（NetworkExtension）和 Android（VpnService）系统的底层机制要求：任何想在系统层接管全局网络请求的应用都必须通过系统级 VPN 框架注册接口，图标本身不代表它使用的是传统 OpenVPN 协议。',
+  },
+  {
+    question: '游戏加速器和代理机场能同时开着吗？',
+    answer: '切勿同时开启网游加速器的驱动加速和代理软件的 TUN 虚拟网卡模式，两者会争抢系统路由表导致数据环路或双双断网。打游戏开加速器时请先关闭 Clash 的 TUN 模式。',
+  },
+  {
+    question: '安卓手机和 iPhone 选 VPN/代理软件最大的区别是什么？',
+    answer: 'Android 可以直接从 GitHub 安装开源 APK（v2rayNG/FlClash/Hiddify），重点是关闭系统省电杀后台；iPhone 必须使用外区 App Store 下载（如付费的 Shadowrocket 或免费的 Karing），且需防范共享 iCloud 锁机风险。',
+  },
+  {
+    question: 'WireGuard 界面亮了绿灯显示已连接，但网页完全打不开怎么排查？',
+    answer: 'WireGuard 是无状态 UDP 协议，点激活就会显示已连接。请查看详情里的接收流量 rx 是否为 0 B——如果始终为 0，说明 UDP 握手包被本地网络或运营商防火墙拦截丢弃。',
+  },
+  {
+    question: '电脑开启 VPN 后整体网速变慢很多，跟 MTU 设置有关系吗？',
+    answer: '有很大关系。在 PPPoE 光猫拨号或移动蜂窝网络下，外层网络可用载荷小于默认 1500 字节，过大的 VPN 加密包会引发分片丢包重传。把 WireGuard MTU 调低到 1280–1360 往往能明显改善速度。',
+  },
+  {
+    question: 'Windows 电脑关闭过公司 VPN 或卸载软件后依然上不了网怎么办？',
+    answer: '检查任务管理器是否有残留守护进程、核对 Windows「设置 → 网络和 Internet → 代理」是否误留着手动代理端口，以及检查设备管理器是否存在异常虚拟网卡。',
+  },
+  {
+    question: '只是偶尔用来查英文文献或拉 GitHub 代码，应该选 VPN 还是其他方案？',
+    answer: '如果公司没有内网专线接入要求，建议选择开源客户端配合百元级不限时流量包（按用量扣费），国内直连不影响办公效率，远比传统全局商业 VPN 省心。',
+  },
+];
+---
+
+<PillarDeepLayout
+  title="VPN 与游戏加速器技术指南｜VPN与代理区别、免费VPN风险与连接排查"
+  description="系统厘清传统 VPN（WireGuard/OpenVPN）、规则代理（Clash/v2rayN）与网游加速器的底层技术差异，深入剖析免费 VPN 风险、移动端限制与连接故障排查。"
+  h1="VPN、规则代理与游戏加速器技术对比及故障排查"
+  eyebrow="Pillar 04 · VPN, Proxies & Network Accelerators"
+  sectionName="VPN 与加速器"
+  intro="市面上常把商业 VPN、规则代理机场与游戏加速器统称为“加速器”，导致用户在选型和排障时频频踩坑。本专题从网络协议层级、分流逻辑与跨平台约束出发帮您精准区分产品边界。"
+  quickAnswer="产品边界核心结论：传统商业/企业 VPN 适用于公司内网与 NAS 异地组网；游戏加速器专用于游戏服务器 UDP 降抖动；个人跨境查资料、AI 工具与流媒体应优先选用支持国内直连分流（Rule）与优化入口的规则代理客户端（如 Clash Verge Rev、v2rayN、Shadowrocket）。同时严禁在免费 VPN 下登录敏感账户，亦不可混开多个虚拟网卡工具。"
+  headings={headings}
+  subLinks={subLinks}
+  subLinksHeading="VPN 与加速器专题子页面"
+  faqs={faqs}
+  sources={['WireGuard / OpenVPN 协议规范', '第三方代理客户端.txt', '本站网络排障知识库']}
+  ctaLink={{ label: '进入交互式连接故障诊断台', href: '/diagnostics/' }}
+  crossLinks={[
+    { label: '客户端软件知识中心', href: '/clients/', reason: '获取 Windows/Android/iOS/macOS/Linux/OpenWrt 开源客户端清单' },
+    { label: '使用教程中心', href: '/guides/', reason: '学习如何正确设置规则分流、系统代理与 TUN 虚拟网卡' },
+    { label: '价格与套餐专题', href: '/pricing/', reason: '对比免费方案隐患与低成本按量计费方案' },
+  ]}
+>
+  <PillarContent />
+</PillarDeepLayout>

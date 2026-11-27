@@ -1,0 +1,347 @@
+---
+import clientsData from '../data/clients.json';
+import brandsData from '../data/brands.json';
+---
+
+<section id="tools" class="space-y-6 mt-10" aria-label="网络参数换算与兼容查询实用工具">
+  <div class="border-b border-slate-200 pb-3">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] mono-num">
+      Diagnostic & Planning Calculators · 8 Working Utilities
+    </span>
+    <h2 class="text-2xl font-bold text-[#173B57] mt-1">
+      网络参数换算、客户端兼容与套餐对比工具箱
+    </h2>
+    <p class="text-xs text-slate-600 mt-1">
+      全部计算均在浏览器本地实时完成，不向服务端上传任何个人信息或订阅数据。
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <!-- 工具 1：延迟单位换算 -->
+    <div class="bg-white border border-slate-200 rounded-xl p-5">
+      <h3 class="text-sm font-bold text-[#173B57] mb-1">1. 延迟单位换算（ms / s / μs）</h3>
+      <p class="text-xs text-slate-500 mb-3">对照节点测速 RTT 与 HTTPS 请求响应耗时。</p>
+      <div class="grid grid-cols-3 gap-2 text-xs">
+        <div>
+          <label for="tool-lat-ms" class="block text-slate-500 mb-1">毫秒 (ms)</label>
+          <input id="tool-lat-ms" type="number" value="45" min="0" step="0.1" class="w-full px-2.5 py-1.5 border border-slate-300 rounded mono-num" />
+        </div>
+        <div>
+          <label for="tool-lat-s" class="block text-slate-500 mb-1">秒 (s)</label>
+          <input id="tool-lat-s" type="number" value="0.045" min="0" step="0.001" class="w-full px-2.5 py-1.5 border border-slate-300 rounded mono-num" />
+        </div>
+        <div>
+          <label for="tool-lat-us" class="block text-slate-500 mb-1">微秒 (μs)</label>
+          <input id="tool-lat-us" type="number" value="45000" min="0" step="100" class="w-full px-2.5 py-1.5 border border-slate-300 rounded mono-num" />
+        </div>
+      </div>
+      <p id="tool-lat-note" class="text-[11px] text-slate-600 mt-3 bg-slate-50 p-2 rounded border border-slate-100">
+        参考：45ms 处于亚太 IEPL 专线典型低延迟区间，网页与实时交互体感流畅。
+      </p>
+    </div>
+
+    <!-- 工具 2：Mbps 与 MB/s 换算 -->
+    <div class="bg-white border border-slate-200 rounded-xl p-5">
+      <h3 class="text-sm font-bold text-[#173B57] mb-1">2. 带宽速率换算（Mbps ↔ MB/s）</h3>
+      <p class="text-xs text-slate-500 mb-3">测速表常见 Mbps（兆比特）与实际下载 MB/s（兆字节）按 1:8 换算。</p>
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <div>
+          <label for="tool-mbps" class="block text-slate-500 mb-1">Mbps（宽带/测速值）</label>
+          <input id="tool-mbps" type="number" value="500" min="0" step="1" class="w-full px-2.5 py-1.5 border border-slate-300 rounded mono-num" />
+        </div>
+        <div>
+          <label for="tool-mbs" class="block text-slate-500 mb-1">MB/s（实际文件下载）</label>
+          <input id="tool-mbs" type="number" value="62.5" min="0" step="0.1" class="w-full px-2.5 py-1.5 border border-slate-300 rounded mono-num" />
+        </div>
+      </div>
+      <p id="tool-bw-note" class="text-[11px] text-slate-600 mt-3 bg-slate-50 p-2 rounded border border-slate-100">
+        500 Mbps 理论峰值下载约 62.5 MB/s，可满足多台设备同时观看 4K 流媒体（约需 25 Mbps/路）。
+      </p>
+    </div>
+
+    <!-- 工具 3：月付与年付价格换算 -->
+    <div class="bg-white border border-slate-200 rounded-xl p-5">
+      <h3 class="text-sm font-bold text-[#173B57] mb-1">3. 月付与年付折算月成本计算器</h3>
+      <p class="text-xs text-slate-500 mb-3">识别年付总价、折扣优惠码后的真实月均成本与回本周期。</p>
+      <div class="grid grid-cols-3 gap-2 text-xs">
+        <div>
+          <label for="tool-annual-price" class="block text-slate-500 mb-1">年付标价(元)</label>
+          <input id="tool-annual-price" type="number" value="99" min="1" class="w-full px-2.5 py-1.5 border border-slate-300 rounded mono-num" />
+        </div>
+        <div>
+          <label for="tool-monthly-price" class="block text-slate-500 mb-1">同档月付(元)</label>
+          <input id="tool-monthly-price" type="number" value="20" min="1" class="w-full px-2.5 py-1.5 border border-slate-300 rounded mono-num" />
+        </div>
+        <div>
+          <label for="tool-discount" class="block text-slate-500 mb-1">折扣(如 0.8)</label>
+          <input id="tool-discount" type="number" value="1" min="0.1" max="1" step="0.05" class="w-full px-2.5 py-1.5 border border-slate-300 rounded mono-num" />
+        </div>
+      </div>
+      <p id="tool-price-res" class="text-[11px] text-[#173B57] font-medium mt-3 bg-blue-50 p-2 rounded border border-blue-100 mono-num">
+        折算月成本：¥8.25/月 · 相比月付连续买 12 个月节省 ¥141.00（约 5.0 个月回本）
+      </p>
+    </div>
+
+    <!-- 工具 4 & 5：套餐流量消耗估算 + 网络倍率计算 -->
+    <div class="bg-white border border-slate-200 rounded-xl p-5">
+      <h3 class="text-sm font-bold text-[#173B57] mb-1">4 & 5. 流量消耗估算与节点倍率计算</h3>
+      <p class="text-xs text-slate-500 mb-3">按日常视频/AI/办公习惯估算月耗，并计算节点倍率对实际可用流量的缩水影响。</p>
+      <div class="grid grid-cols-3 gap-2 text-xs">
+        <div>
+          <label for="tool-quota-gb" class="block text-slate-500 mb-1">套餐标称(GB)</label>
+          <input id="tool-quota-gb" type="number" value="150" min="1" class="w-full px-2.5 py-1.5 border border-slate-300 rounded mono-num" />
+        </div>
+        <div>
+          <label for="tool-mult" class="block text-slate-500 mb-1">节点倍率(x)</label>
+          <input id="tool-mult" type="number" value="1" min="0.1" step="0.1" class="w-full px-2.5 py-1.5 border border-slate-300 rounded mono-num" />
+        </div>
+        <div>
+          <label for="tool-video-hrs" class="block text-slate-500 mb-1">日均高清视频(h)</label>
+          <input id="tool-video-hrs" type="number" value="1.5" min="0" step="0.5" class="w-full px-2.5 py-1.5 border border-slate-300 rounded mono-num" />
+        </div>
+      </div>
+      <p id="tool-quota-res" class="text-[11px] text-slate-700 mt-3 bg-slate-50 p-2 rounded border border-slate-100 mono-num">
+        真实可用流量：150.0 GB · 估算月耗约 117 GB（1080p 视频按 2.2GB/h + 日常网页 AI 约 18GB/月）
+      </p>
+    </div>
+
+    <!-- 工具 6：客户端平台兼容性查询 -->
+    <div class="bg-white border border-slate-200 rounded-xl p-5">
+      <h3 class="text-sm font-bold text-[#173B57] mb-1">6. 客户端平台与协议兼容性查询</h3>
+      <p class="text-xs text-slate-500 mb-3">按操作系统或协议筛选当前活跃维护的开源/商业客户端。</p>
+      <div class="grid grid-cols-2 gap-2 text-xs mb-3">
+        <select id="tool-client-os" class="px-2.5 py-1.5 border border-slate-300 rounded bg-white">
+          <option value="all">全部平台</option>
+          <option value="Windows">Windows</option>
+          <option value="macOS">macOS</option>
+          <option value="Android">Android</option>
+          <option value="iOS">iOS</option>
+          <option value="Linux">Linux</option>
+          <option value="OpenWrt">OpenWrt 软路由</option>
+        </select>
+        <select id="tool-client-proto" class="px-2.5 py-1.5 border border-slate-300 rounded bg-white">
+          <option value="all">全部协议</option>
+          <option value="VLESS">VLESS</option>
+          <option value="Hysteria2">Hysteria2</option>
+          <option value="Trojan">Trojan</option>
+          <option value="Shadowsocks">Shadowsocks</option>
+        </select>
+      </div>
+      <div id="tool-client-results" class="space-y-1.5 max-h-44 overflow-y-auto text-xs"></div>
+    </div>
+
+    <!-- 工具 7：网络故障分类速查 -->
+    <div class="bg-white border border-slate-200 rounded-xl p-5">
+      <h3 class="text-sm font-bold text-[#173B57] mb-1">7. 网络故障现象与错误代码速查</h3>
+      <p class="text-xs text-slate-500 mb-3">输入报错关键词（如 403、timeout、TUN、DNS、闪退）直达排障指南。</p>
+      <input
+        id="tool-fault-search"
+        type="search"
+        placeholder="输入报错关键词，例如：403 / timeout / TUN / DNS"
+        class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded mb-3"
+      />
+      <div id="tool-fault-results" class="space-y-1.5 max-h-44 overflow-y-auto text-xs"></div>
+    </div>
+
+    <!-- 工具 8：服务商套餐与兼容性快速对比 -->
+    <div class="md:col-span-2 bg-white border border-slate-200 rounded-xl p-5">
+      <h3 class="text-sm font-bold text-[#173B57] mb-1">8. 机场服务商规格快速对比器（基于真实数据库）</h3>
+      <p class="text-xs text-slate-500 mb-3">选择两个品牌对比起步价格、线路声明、第三方订阅支持与数据可信状态。</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 text-xs">
+        <select id="tool-cmp-a" class="px-3 py-2 border border-slate-300 rounded bg-white">
+          {brandsData.map((b: any) => (
+            <option value={b.slug} selected={b.slug === 'guangsu'}>{b.brandName}</option>
+          ))}
+        </select>
+        <select id="tool-cmp-b" class="px-3 py-2 border border-slate-300 rounded bg-white">
+          {brandsData.map((b: any) => (
+            <option value={b.slug} selected={b.slug === 'feimao'}>{b.brandName}</option>
+          ))}
+        </select>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs border border-slate-200 text-left">
+          <thead class="bg-slate-50 text-[#173B57]">
+            <tr>
+              <th class="p-2.5 border-b border-slate-200">对比维度</th>
+              <th class="p-2.5 border-b border-slate-200" id="cmp-head-a">光速云</th>
+              <th class="p-2.5 border-b border-slate-200" id="cmp-head-b">飞猫云</th>
+            </tr>
+          </thead>
+          <tbody id="tool-cmp-body" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ clientsPayload: clientsData, brandsPayload: brandsData }}>
+  // 1. 延迟换算
+  const latMs = document.getElementById('tool-lat-ms');
+  const latS = document.getElementById('tool-lat-s');
+  const latUs = document.getElementById('tool-lat-us');
+  const latNote = document.getElementById('tool-lat-note');
+  const updateLat = (source) => {
+    let ms = 0;
+    if (source === 'ms') ms = parseFloat(latMs.value) || 0;
+    if (source === 's') ms = (parseFloat(latS.value) || 0) * 1000;
+    if (source === 'us') ms = (parseFloat(latUs.value) || 0) / 1000;
+    if (source !== 'ms') latMs.value = Number(ms.toFixed(3));
+    if (source !== 's') latS.value = Number((ms / 1000).toFixed(4));
+    if (source !== 'us') latUs.value = Math.round(ms * 1000);
+    latNote.textContent =
+      ms <= 60
+        ? `参考：${ms}ms 属于亚太直连/专线低延迟区间，网页与语音响应快。`
+        : ms <= 180
+        ? `参考：${ms}ms 属于跨境中远距离或跨太平洋常规延迟，可正常使用但实时游戏略高。`
+        : `参考：${ms}ms 延迟偏高（或为 HTTPS 首包体感延迟），建议排查是否绕路或晚高峰拥塞。`;
+  };
+  latMs?.addEventListener('input', () => updateLat('ms'));
+  latS?.addEventListener('input', () => updateLat('s'));
+  latUs?.addEventListener('input', () => updateLat('us'));
+
+  // 2. 带宽换算
+  const bwMbps = document.getElementById('tool-mbps');
+  const bwMbs = document.getElementById('tool-mbs');
+  const bwNote = document.getElementById('tool-bw-note');
+  bwMbps?.addEventListener('input', () => {
+    const v = parseFloat(bwMbps.value) || 0;
+    const mbs = v / 8;
+    bwMbs.value = Number(mbs.toFixed(2));
+    bwNote.textContent = `${v} Mbps 理论下载峰值约为 ${mbs.toFixed(2)} MB/s；实际吞吐还受线程数、MTU 与节点负载影响。`;
+  });
+  bwMbs?.addEventListener('input', () => {
+    const v = parseFloat(bwMbs.value) || 0;
+    const mbps = v * 8;
+    bwMbps.value = Number(mbps.toFixed(1));
+    bwNote.textContent = `${v} MB/s 对应约 ${mbps.toFixed(1)} Mbps 带宽。`;
+  });
+
+  // 3. 月付/年付折算
+  const annInput = document.getElementById('tool-annual-price');
+  const monInput = document.getElementById('tool-monthly-price');
+  const discInput = document.getElementById('tool-discount');
+  const priceRes = document.getElementById('tool-price-res');
+  const updatePrice = () => {
+    const ann = (parseFloat(annInput.value) || 0) * (parseFloat(discInput.value) || 1);
+    const mon = parseFloat(monInput.value) || 1;
+    const eq = ann / 12;
+    const save = mon * 12 - ann;
+    const breakeven = ann / mon;
+    priceRes.textContent = `折后年付总价：¥${ann.toFixed(2)}（折合 ¥${eq.toFixed(2)}/月） · 相比连买12个月月付${save >= 0 ? '节省 ¥' + save.toFixed(2) : '多支出 ¥' + Math.abs(save).toFixed(2)}（约 ${breakeven.toFixed(1)} 个月回本）`;
+  };
+  [annInput, monInput, discInput].forEach((el) => el?.addEventListener('input', updatePrice));
+
+  // 4 & 5. 流量与倍率计算
+  const qGb = document.getElementById('tool-quota-gb');
+  const qMult = document.getElementById('tool-mult');
+  const qHrs = document.getElementById('tool-video-hrs');
+  const qRes = document.getElementById('tool-quota-res');
+  const updateQuota = () => {
+    const gb = parseFloat(qGb.value) || 0;
+    const m = Math.max(0.1, parseFloat(qMult.value) || 1);
+    const hrs = parseFloat(qHrs.value) || 0;
+    const realGb = gb / m;
+    const estUse = hrs * 2.2 * 30 + 18;
+    qRes.textContent = `在 ${m}x 倍率下实际可用流量：${realGb.toFixed(1)} GB · 按日均 ${hrs}h 视频+日常网页估算月耗约 ${estUse.toFixed(0)} GB（${realGb >= estUse ? '余量充足' : '流量偏紧，建议选更高档或 1x 倍率节点'}）`;
+  };
+  [qGb, qMult, qHrs].forEach((el) => el?.addEventListener('input', updateQuota));
+
+  // 6. 客户端兼容性查询
+  const osSel = document.getElementById('tool-client-os');
+  const protoSel = document.getElementById('tool-client-proto');
+  const clientRes = document.getElementById('tool-client-results');
+  const renderClients = () => {
+    const os = osSel.value;
+    const proto = protoSel.value;
+    const filtered = clientsPayload.filter((c) => {
+      const okOs = os === 'all' || c.platforms.includes(os);
+      const okProto = proto === 'all' || c.protocols.some((p) => p.toLowerCase().includes(proto.toLowerCase()));
+      return okOs && okProto;
+    });
+    if (!filtered.length) {
+      clientRes.innerHTML = '<p class="text-slate-500 py-2">暂无完全匹配记录。</p>';
+      return;
+    }
+    clientRes.innerHTML = filtered
+      .map(
+        (c) =>
+          `<div class="flex items-center justify-between gap-2 p-2 bg-slate-50 border border-slate-100 rounded">
+            <div>
+              <a href="/clients/${c.slug}/" class="font-semibold text-[#173B57] hover:text-[#2563EB]">${c.name}</a>
+              <span class="text-[11px] text-slate-500 ml-1">(${c.entityType})</span>
+            </div>
+            <span class="text-[11px] text-slate-500 shrink-0">${c.pricing}</span>
+          </div>`
+      )
+      .join('');
+  };
+  osSel?.addEventListener('change', renderClients);
+  protoSel?.addEventListener('change', renderClients);
+  renderClients();
+
+  // 7. 故障分类速查
+  const faultCatalog = [
+    { kw: 'timeout 全部超时 红了 节点超时', title: '全部节点超时（Timeout）', href: '/troubleshooting/node-timeout/all-nodes-timeout/' },
+    { kw: '部分超时 高延迟 切换网络', title: '部分节点超时与波动', href: '/troubleshooting/node-timeout/partial-timeout/' },
+    { kw: '403 404 订阅失败 更新失败 空内容', title: '订阅更新失败与 HTTP 403/404', href: '/troubleshooting/subscription/update-failed/' },
+    { kw: '连接成功 打不开网页 无网络', title: '显示已连接但无法访问网页', href: '/troubleshooting/connected-no-internet/' },
+    { kw: '打不开 闪退 启动失败 crash mihomo', title: '客户端打不开与闪退修复', href: '/troubleshooting/client-crash-launch/' },
+    { kw: 'dns 解析失败 fake-ip 污染', title: 'DNS 解析错误与缓存冲突', href: '/troubleshooting/dns/resolution-failure/' },
+    { kw: 'tun 虚拟网卡 服务模式 断网', title: 'TUN 模式异常与权限故障', href: '/troubleshooting/tun-mode-failure/' },
+    { kw: '系统代理 端口冲突 7890 残留', title: '系统代理残留与端口冲突', href: '/troubleshooting/system-proxy-conflict/' },
+    { kw: '手机能连 电脑不能 wifi 移动网络', title: '手机能连但电脑连不上排查', href: '/troubleshooting/mobile-works-pc-fails/' },
+    { kw: '慢 卡顿 晚高峰 断线 丢包', title: '网速过慢与晚高峰频繁断线', href: '/troubleshooting/slow-speed-evening-peak/' },
+    { kw: '流量耗尽 过期 失效 跑路', title: '流量耗尽、套餐过期与服务异常', href: '/troubleshooting/quota-exhausted-expired/' },
+  ];
+  const faultInput = document.getElementById('tool-fault-search');
+  const faultRes = document.getElementById('tool-fault-results');
+  const renderFaults = () => {
+    const q = (faultInput.value || '').trim().toLowerCase();
+    const list = q ? faultCatalog.filter((f) => f.kw.includes(q) || f.title.toLowerCase().includes(q)) : faultCatalog;
+    faultRes.innerHTML = list.length
+      ? list
+          .map(
+            (f) =>
+              `<a href="${f.href}" class="block p-2 bg-slate-50 border border-slate-100 rounded hover:border-blue-300 text-[#173B57] font-medium flex justify-between"><span>${f.title}</span><span class="text-[#2563EB]">→</span></a>`
+          )
+          .join('')
+      : '<p class="text-slate-500 py-2">未找到匹配项，可使用右上角 Pagefind 全站检索或提交交互式自查。</p>';
+  };
+  faultInput?.addEventListener('input', renderFaults);
+  renderFaults();
+
+  // 8. 服务商对比器
+  const cmpA = document.getElementById('tool-cmp-a');
+  const cmpB = document.getElementById('tool-cmp-b');
+  const headA = document.getElementById('cmp-head-a');
+  const headB = document.getElementById('cmp-head-b');
+  const cmpBody = document.getElementById('tool-cmp-body');
+  const renderCompare = () => {
+    const a = brandsPayload.find((b) => b.slug === cmpA.value) || brandsPayload[0];
+    const b = brandsPayload.find((b) => b.slug === cmpB.value) || brandsPayload[1];
+    headA.innerHTML = `<a href="/brands/${a.slug}/" class="underline">${a.brandName}</a>`;
+    headB.innerHTML = `<a href="/brands/${b.slug}/" class="underline">${b.brandName}</a>`;
+    const subTxt = (x) => (x.subscriptionSupport === true ? '支持第三方订阅' : x.subscriptionSupport === false ? '仅官方专属客户端' : '待核实');
+    const rows = [
+      ['数据状态', a.dataStatus, b.dataStatus],
+      ['运营/资料年份', a.foundedYear ? `${a.foundedYear}年` : '待核实', b.foundedYear ? `${b.foundedYear}年` : '待核实'],
+      ['入门折算月费', a.startingMonthlyEquivalent !== null ? `¥${a.startingMonthlyEquivalent}/月起` : '待核实', b.startingMonthlyEquivalent !== null ? `¥${b.startingMonthlyEquivalent}/月起` : '待核实'],
+      ['最低月付套餐', a.lowestMonthlyPlanPrice !== null ? `¥${a.lowestMonthlyPlanPrice}/月` : '未列出/待核实', b.lowestMonthlyPlanPrice !== null ? `¥${b.lowestMonthlyPlanPrice}/月` : '未列出/待核实'],
+      ['线路技术声明', a.networkTypes.join(' / '), b.networkTypes.join(' / ')],
+      ['协议记录', a.protocols.join(' / '), b.protocols.join(' / ')],
+      ['客户端与订阅', subTxt(a), subTxt(b)],
+      ['退款与试用提示', a.refundPolicy, b.refundPolicy],
+      ['截图实测证据', `${a.evidenceImages?.length || 0} 张原图`, `${b.evidenceImages?.length || 0} 张原图`],
+    ];
+    cmpBody.innerHTML = rows
+      .map(
+        (r) =>
+          `<tr><td class="p-2.5 font-semibold text-[#173B57] bg-slate-50/50 whitespace-nowrap">${r[0]}</td><td class="p-2.5 text-slate-700">${r[1]}</td><td class="p-2.5 text-slate-700">${r[2]}</td></tr>`
+      )
+      .join('');
+  };
+  cmpA?.addEventListener('change', renderCompare);
+  cmpB?.addEventListener('change', renderCompare);
+  renderCompare();
+</script>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /search/?
+Disallow: /pagefind/
+
+Sitemap: https://lianjiepaizhang.biz/sitemap.xml
+Sitemap: https://lianjiepaizhang.biz/sitemap-index.xml

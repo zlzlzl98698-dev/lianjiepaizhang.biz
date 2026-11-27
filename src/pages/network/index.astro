@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import PillarDeepLayout from '../../components/PillarDeepLayout.astro';
+import * as pillarMd from '../../data/pillars/network.md';
+
+const entries = (await getCollection('network')).sort((a, b) => a.data.order - b.data.order);
+const subLinks = entries.map((e) => ({
+  title: e.data.h1,
+  description: e.data.description,
+  href: `/network/${e.id}/`,
+  badge: e.data.categoryLabel,
+  updatedDate: e.data.updatedDate,
+}));
+
+const headings = pillarMd.getHeadings();
+const PillarContent = pillarMd.Content;
+
+const faqs = [
+  {
+    question: 'IEPL 专线和 IPLC 专线在实际使用中差别大吗？',
+    answer: '两者均属于点对点绕开普通公网国际边界的私有专线架构，对普通用户而言体验差异极小，核心都在于是否真实采用私有传输通道、国内入口带宽是否充足以及海外落地服务器是否负载过重。',
+  },
+  {
+    question: '既然都写了 IEPL 专线，为什么还要看晚高峰实测？',
+    answer: '因为专线只覆盖国内机房到海外机房这一段。如果服务商把太多用户挤进同一台小带宽国内入口机，或海外落地服务器出口拥塞，晚上 21:00 依然会掉速和卡顿。',
+  },
+  {
+    question: '测速图里的 TLS RTT 和 HTTPS 延迟有什么区别，看哪个更准？',
+    answer: 'TLS RTT 反映终端到节点完成加密握手的速度（衡量线路物理距离与是否绕路），通常香港节点在 20–50ms；HTTPS 延迟包含节点再去请求目标海外网站的完整应答耗时，更贴近人眼打开网页的真实体感。',
+  },
+  {
+    question: '为什么香港节点延迟只有 25ms，用 ChatGPT 或 Gemini 却总报错？',
+    answer: '这是地区政策限制而不是网络质量问题。香港物理距离最近所以延迟最低，但 OpenAI 网页端与 Google Gemini 未对香港区域开放常规服务，AI 场景应切换到日本、新加坡或美国节点。',
+  },
+  {
+    question: '150ms 延迟的美国节点看高清视频会很卡吗？',
+    answer: '不会。150ms 是跨太平洋光缆的正常物理下限。只要线路不丢包且单线程吞吐够大，看 4K 视频与使用 ChatGPT 均非常流畅，仅比香港在点击新链接的首包响应慢约 0.1 秒。',
+  },
+  {
+    question: '什么叫“原生 IP”和“广播 IP”？机房 IP 就一定不能解锁流媒体吗？',
+    answer: '原生 IP 指 IP 归属组织注册国与物理机房所在国一致；广播 IP 则是把别国 IP 广播到当地（常导致台湾节点被 NF 识别为 GB 或 ES）。常规机房 IP 配合有效 DNS 解锁分流依然可以解锁 Netflix，只是应对高严苛 AI/电商风控不如真实住宅原生 IP。',
+  },
+  {
+    question: '测速截图里的“平均速度”和“最高速度”应该以哪个为准？',
+    answer: '看「平均速度」以及单线程下载表现更有参考意义。突发最高速度容易受瞬间缓冲影响，且不少测速器采用 32 线程并发压测，日常看视频更依赖平稳无丢包的持续平均吞吐。',
+  },
+  {
+    question: '怎么计算节点倍率（如 2x、0.5x）对套餐流量的真实影响？',
+    answer: '真实可传输数据量 = 套餐标称总流量 ÷ 节点倍率。例如 100GB 月套餐如果全走 2x 节点，实际只能用 50GB；使用 0.5x 节点则可用 200GB。可在本站工具箱直接换算。',
+  },
+  {
+    question: '为什么看 2026-08-11 实测资料包里的 16 家截图不能直接按速度排第一第二？',
+    answer: '因为资料包说明书明确记录了 16 家机场是在凌晨 00:21、上午 08:52、下午 14:32 和晚间 22:46 等完全不同的时段分别测试的，且存在不同测试工具后端版本差异，非控制变量横向排名。',
+  },
+  {
+    question: '什么叫 FullCone UDP？普通浏览需要关心这个参数吗？',
+    answer: 'FullCone 是对 NAT 穿透最友好的 UDP 类型。如果你只是用浏览器看网页和视频，无需过多纠结；如果你需要联机游戏、语音通话（Discord/Zoom）或使用 QUIC 类协议，FullCone 会明显降低丢包断连。',
+  },
+];
+---
+
+<PillarDeepLayout
+  title="线路与节点技术百科｜IEPL/IPLC专线、BGP中转、原生IP与延迟测量"
+  description="系统解析 IEPL、IPLC、BGP 智能调度、公网中转与直连架构差异，科普香港/日本/新加坡/美国节点特征、原生IP、节点倍率与 2026 实测图读图方法。"
+  h1="网络传输线路、节点地区与实测指标技术百科"
+  eyebrow="Pillar 07 · Network Infrastructure & Routing"
+  sectionName="线路与节点"
+  intro="在判断一家服务商“快不快、稳不稳”之前，先理清传输线路架构、物理延迟下限、IP 归属类型以及测速工具的测量口径，拒绝被脱离测试条件的宣传跑分误导。"
+  quickAnswer="技术核心结论：1) IEPL/IPLC 专线决定晚高峰抗公网拥塞下限，但必须配合充足入口带宽与实测检验；2) 亚太日常低延迟选香港（20–50ms），AI 生产力选日本/新加坡/美国，切勿因单一测试时间点的跑分推断全天表现；3) 读懂 TLS RTT、HTTPS 延迟、FullCone UDP 与节点倍率是避免买错套餐的关键。"
+  headings={headings}
+  subLinks={subLinks}
+  subLinksHeading="线路与节点细分技术百科"
+  faqs={faqs}
+  sources={['2026-08-11 实测资料包 README 与 manifest', '2026-08-19 光速云 MiaoKo 实测图', '网络传输协议技术规范']}
+  ctaLink={{ label: '使用延迟、带宽与倍率换算工具', href: '/diagnostics/#tools' }}
+  crossLinks={[
+    { label: 'AI 与流媒体兼容专题', href: '/services/', reason: '查看各地区节点在 ChatGPT、Gemini、Netflix 与 YouTube 上的真实解锁规律' },
+    { label: '机场品牌实测数据库', href: '/brands/', reason: '查看各品牌标注的线路架构与原始测速 PNG/JPG 证据' },
+    { label: '价格与套餐：节点倍率核算', href: '/pricing/multiplier-explained/', reason: '计算高倍率节点对单位 GB 成本的实际影响' },
+  ]}
+>
+  <PillarContent />
+</PillarDeepLayout>

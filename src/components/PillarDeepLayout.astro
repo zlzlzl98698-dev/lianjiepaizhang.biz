@@ -1,0 +1,300 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import { renderInlineMarkdown, stripInlineMarkdown } from '../utils/inlineMarkdown';
+
+interface SubLink {
+  title: string;
+  description: string;
+  href: string;
+  badge?: string;
+  updatedDate?: string;
+}
+
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+interface HeadingItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  eyebrow: string;
+  sectionName: string;
+  intro: string;
+  quickAnswerTitle?: string;
+  quickAnswer: string;
+  updatedDate?: string;
+  sources?: string[];
+  headings?: HeadingItem[];
+  subLinks?: SubLink[];
+  subLinksHeading?: string;
+  faqs?: FAQItem[];
+  crossLinks?: { label: string; href: string; reason: string }[];
+  ctaLink?: { label: string; href: string };
+  schemaExtra?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  h1,
+  eyebrow,
+  sectionName,
+  intro,
+  quickAnswerTitle = '核心结论（Answer-First）',
+  quickAnswer,
+  updatedDate = '2026-11-27',
+  sources = ['本站实测归档数据', '第三方客户端官方发布仓库', '网络协议技术规范'],
+  headings = [],
+  subLinks = [],
+  subLinksHeading = '下级二级专题与深度指南入口',
+  faqs = [],
+  crossLinks = [],
+  ctaLink,
+  schemaExtra = [],
+} = Astro.props;
+
+const siteUrl = 'https://lianjiepaizhang.biz';
+const canonical = new URL(Astro.url.pathname, siteUrl).toString();
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: h1,
+    description,
+    url: canonical,
+    dateModified: updatedDate,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: subLinks.length,
+      itemListElement: subLinks.map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: item.title,
+        url: new URL(item.href, siteUrl).toString(),
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: h1,
+    description,
+    url: canonical,
+    datePublished: '2026-11-27',
+    dateModified: updatedDate,
+    author: { '@type': 'Organization', name: '链接排障技术编辑组' },
+    publisher: { '@type': 'Organization', name: '链接排障 Connection Diagnostics', url: siteUrl },
+  },
+  ...schemaExtra,
+];
+
+if (faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: stripInlineMarkdown(f.question),
+      acceptedAnswer: { '@type': 'Answer', text: stripInlineMarkdown(f.answer) },
+    })),
+  });
+}
+
+const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<BaseLayout
+  title={`${title}｜链接排障`}
+  description={description}
+  modifiedDate={updatedDate}
+  structuredData={schemas}
+>
+  <div class="max-w-7xl mx-auto px-4 pb-16">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: sectionName }]} />
+
+    <!-- Pillar Header + Answer-First -->
+    <header class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 mb-6 shadow-xs">
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
+        <div class="max-w-4xl">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-2">
+            <span class="font-bold uppercase tracking-wider text-[#2563EB] mono-num">{eyebrow}</span>
+            <span>·</span>
+            <span class="mono-num">核查更新：{updatedDate}</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-[#173B57] leading-snug">{h1}</h1>
+          <p class="inline-md text-sm text-slate-600 mt-2.5 leading-relaxed" set:html={renderInlineMarkdown(intro)} />
+        </div>
+        {ctaLink && (
+          <a
+            href={ctaLink.href}
+            class="shrink-0 inline-flex items-center justify-center px-4 py-2.5 text-xs font-semibold text-white bg-[#173B57] hover:bg-[#0F293D] rounded-lg transition-colors whitespace-nowrap"
+          >
+            {ctaLink.label} →
+          </a>
+        )}
+      </div>
+
+      <div class="mt-5 rounded-xl bg-[#F0F7FF] border border-blue-200 p-4 sm:p-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] block mb-1.5">
+          {quickAnswerTitle}
+        </span>
+        <p class="inline-md text-sm text-slate-800 leading-relaxed" set:html={renderInlineMarkdown(quickAnswer)} />
+      </div>
+    </header>
+
+    <!-- 主题专属前置交互/工具插槽 -->
+    <slot name="top-module" />
+
+    <!-- 移动端折叠目录 -->
+    {tocItems.length > 0 && (
+      <details class="lg:hidden bg-white border border-slate-200 rounded-xl p-4 mb-6">
+        <summary class="text-sm font-bold text-[#173B57] cursor-pointer">
+          本专题目录导航（{tocItems.length} 节）
+        </summary>
+        <ul class="mt-3 space-y-1.5 text-xs max-h-64 overflow-y-auto">
+          {tocItems.map((h) => (
+            <li class={h.depth === 3 ? 'pl-3' : ''}>
+              <a href={`#${h.slug}`} class="text-slate-600 hover:text-[#2563EB] block py-0.5">
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
+
+    <!-- 主栏深度正文 + 右侧目录 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-8 space-y-8 min-w-0">
+        <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs">
+          <div class="article-prose" data-pillar-prose>
+            <slot />
+            <!-- END_PILLAR_PROSE -->
+          </div>
+
+          {faqs.length > 0 && (
+            <section id="pillar-faq" class="mt-10 pt-8 border-t border-slate-200">
+              <h2 class="text-xl font-bold text-[#173B57] mb-4">本专题高频问题解答（FAQ）</h2>
+              <div class="space-y-3">
+                {faqs.map((faq) => (
+                  <details class="group border border-slate-200 rounded-xl p-4 bg-slate-50/70">
+                    <summary class="font-semibold text-sm text-[#173B57] cursor-pointer list-none flex items-center justify-between gap-2">
+                      <span class="inline-md" set:html={renderInlineMarkdown(faq.question)} />
+                      <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform shrink-0">▼</span>
+                    </summary>
+                    <p class="inline-md text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed" set:html={renderInlineMarkdown(faq.answer)} />
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <footer class="mt-8 pt-5 border-t border-slate-200 text-xs text-slate-500 space-y-1.5">
+            <p><strong>数据来源与引用规范：</strong>{sources.join('；')}。</p>
+            <p><strong>更新与纠偏：</strong>{updatedDate} · 请参阅 <a href="/methodology/" class="text-[#2563EB] underline">测试与八级数据状态标准</a> 及 <a href="/corrections/" class="text-[#2563EB] underline">数据更正日志</a>。</p>
+          </footer>
+        </article>
+
+        <!-- 下级二级/三级专题卡片 -->
+        {subLinks.length > 0 && (
+          <section id="subtopics" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+            <h2 class="text-lg font-bold text-[#173B57] mb-4">{subLinksHeading}（{subLinks.length} 篇）</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {subLinks.map((item) => (
+                <a
+                  href={item.href}
+                  class="group border border-slate-200 rounded-xl p-4 hover:border-[#2563EB] transition-colors flex flex-col justify-between"
+                >
+                  <div>
+                    {item.badge && (
+                      <span class="inline-block px-2 py-0.5 text-[11px] font-medium bg-slate-100 text-[#173B57] rounded mb-2">
+                        {item.badge}
+                      </span>
+                    )}
+                    <h3 class="text-sm font-bold text-[#173B57] group-hover:text-[#2563EB] leading-snug">
+                      {item.title}
+                    </h3>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">{stripInlineMarkdown(item.description)}</p>
+                  </div>
+                  <span class="text-[11px] text-[#2563EB] font-medium mt-3">进入专题详情 →</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <slot name="bottom-module" />
+      </div>
+
+      <!-- 右侧栏：页内目录 + 跨专题关联 -->
+      <aside class="lg:col-span-4 space-y-5" data-pagefind-ignore>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 lg:sticky lg:top-28 space-y-5">
+          {tocItems.length > 0 && (
+            <div>
+              <h2 class="text-sm font-bold text-[#173B57] pb-2 border-b border-slate-100 mb-3">
+                专题深度目录
+              </h2>
+              <ul class="space-y-1.5 text-xs max-h-[50vh] overflow-y-auto pr-1">
+                {tocItems.map((h) => (
+                  <li class={h.depth === 3 ? 'pl-3' : ''}>
+                    <a href={`#${h.slug}`} class="text-slate-600 hover:text-[#2563EB] block py-0.5 leading-snug">
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+                {faqs.length > 0 && (
+                  <li>
+                    <a href="#pillar-faq" class="text-[#173B57] font-semibold hover:text-[#2563EB] block py-0.5">
+                      高频问答（{faqs.length} 问）
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
+          )}
+
+          {crossLinks.length > 0 && (
+            <div class="pt-4 border-t border-slate-100">
+              <h3 class="text-xs font-bold text-[#173B57] mb-2.5">下一步专题路径推荐</h3>
+              <ul class="space-y-2.5 text-xs">
+                {crossLinks.map((cl) => (
+                  <li>
+                    <a href={cl.href} class="font-semibold text-[#2563EB] hover:underline block">
+                      {cl.label} →
+                    </a>
+                    <span class="text-[11px] text-slate-500 block mt-0.5">{cl.reason}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="pt-4 border-t border-slate-100 space-y-2">
+            <a
+              href="/diagnostics/"
+              class="block w-full text-center px-3 py-2 text-xs font-semibold text-white bg-[#173B57] hover:bg-[#0F293D] rounded-lg transition-colors"
+            >
+              进入交互式故障诊断台
+            </a>
+            <a
+              href="/brands/"
+              class="block w-full text-center px-3 py-2 text-xs font-medium text-[#173B57] bg-slate-100 hover:bg-slate-200 rounded-lg border border-slate-200 transition-colors"
+            >
+              检索 32 家机场品牌库
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
